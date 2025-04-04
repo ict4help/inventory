@@ -24,7 +24,7 @@
     }
 </style>
 
-<div class="container-fluid shadow p-2 text-start"> 
+<div class="shadow p-2 text-start"> 
 
 <div class="text-left fs-4"><b>{{ __('general.Ilabels') }} | {{ __('general.View') }}</b></div><hr>
 	<div class="page">

@@ -8,7 +8,7 @@
 
 <title>{{ __('general.Label') }}</title>
 
-<div class="container-fluid shadow p-4 text-start"> 
+<div class="shadow p-4 text-start"> 
 
     <div class="row">
         <div class="col-md-6">

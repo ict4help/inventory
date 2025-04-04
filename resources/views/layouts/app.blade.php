@@ -155,7 +155,7 @@
                 </div>
                 @else
                 @endauth
-                <main class="content col px-0  ps-md-4 pt-2 p-2 shadow-sm">
+                <main class="content col px-0 mt-2 ps-md-4 pt-2 p-2 shadow-sm">
                     @include('partials.messagess')
                     @yield('content')
                 </main>
