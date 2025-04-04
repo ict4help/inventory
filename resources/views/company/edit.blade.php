@@ -4,7 +4,7 @@
 
 <?php use App\Models\Company;?>
 
-@if(Company::isUser() OR Company::isAdmin())
+@if(Company::isAdmin())
 
 <title>{{ __('general.Company') }}</title>
 

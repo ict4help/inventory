@@ -22,7 +22,7 @@
                     <th>{{ __('VAT No.') }}</th>
                     <th>{{ __('CUI') }}</th>
                     <th>{{ __('CIF') }}</th>
-                    <th>{{ __('Phone Number') }}</th>
+                    <!-- <th>{{ __('Phone Number') }}</th>
                     <th>{{ __('Country') }}</th>
                     <th>{{ __('City') }}</th>
                     <th>{{ __('ZIP') }}</th>
@@ -31,7 +31,7 @@
                     <th>{{ __('Address') }}</th>
                     <th>{{ __('Bank Name') }}</th>
                     <th>{{ __('Bank Account') }}</th>
-                    <th>{{ __('Website') }}</th>
+                    <th>{{ __('Website') }}</th> -->
                     <th>{{ __('Curency') }}</th>
                     <th>{{ __('Status') }}</th>                    
                     <th>{{ __('Created By') }}</th>
@@ -49,7 +49,7 @@
                             <td>{{ $company->vatnr }}</td>
                             <td>{{ $company->cuinr }}</td>
                             <td>{{ $company->cifnr }}</td>
-                            <td>{{ $company->phonenumber }}</td>
+                            <!-- <td>{{ $company->phonenumber }}</td>
                             <td>{{ $company->country_id }}</td>
                             <td>{{ $company->city }}</td>
                             <td>{{ $company->zip }}</td>
@@ -58,7 +58,7 @@
                             <td>{{ $company->address }}</td>
                             <td>{{ $company->bank_name }}</td>
                             <td>{{ $company->bank_account }}</td>
-                            <td>{{ $company->website }}</td>
+                            <td>{{ $company->website }}</td> -->
                             <td>{{ $company->default_currency }}</td>
                             <td>{{ $company->status }}</td>                            
                             <td>{!! $company->companyUserName['name'] ?? ''!!}</td>

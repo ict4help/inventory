@@ -18,10 +18,15 @@ class UsersController extends Controller
     public function index()
     {
         //
-        $users = User::orderBy('id', 'desc')->get();
         $iconview = DB::table('icons')->value('icon_view');
         $iconedit = DB::table('icons')->value('icon_edit');
         $icondelete = DB::table('icons')->value('icon_delete');
+
+        if (User::isAdmin()) {
+            $users = User::orderBy('id', 'desc')->get();
+        }else{
+            $users = User::where('id', Auth::user()->id)->orderBy('id', 'desc')->get();
+        }
 
         return view('user.index', compact('users', 'iconview', 'iconedit', 'icondelete'));
     }
@@ -80,7 +85,12 @@ class UsersController extends Controller
     public function show(string $id)
     {
         //
-        $users = User::findOrFail($id);
+        if (User::isAdmin()) {
+            $users = User::findOrFail($id);
+        }else{
+            $users = User::findOrFail(Auth::user()->id); //We push user to edit only his/her account
+        }
+        
 
         return view('user.show', compact('users'));
     }
@@ -91,7 +101,11 @@ class UsersController extends Controller
     public function edit(string $id)
     {
         //
-        $users = User::findOrFail($id);
+        if (User::isAdmin()) {
+            $users = User::findOrFail($id);
+        }else{
+            $users = User::findOrFail(Auth::user()->id); //We push user to edit only his/her account
+        }
 
         return view('user.edit', compact('users'));
     }
