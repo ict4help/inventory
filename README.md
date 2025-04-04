@@ -8,13 +8,13 @@
 <h3>Demo</h3>
 
 <p>
-    <a href="{{url('https://inventory.allinsidemarket.eu')}}" target="_blank">https://inventory.allinsidemarket.eu</a>
+    <a href="https://inventory.allinsidemarket.eu'" target="_blank">https://inventory.allinsidemarket.eu</a>
 </p>
 
 <h3>Documentation</h3>
 
 <p>
-    <a href="{{url('documentation')}}" target="_blank">https://inventory.allinsidemarket.eu/documentation</a>
+    <a href="https://inventory.allinsidemarket.eu/public/documentation" target="_blank">https://inventory.allinsidemarket.eu/documentation</a>
 
 <h3>Features</h3>
 <hr>
