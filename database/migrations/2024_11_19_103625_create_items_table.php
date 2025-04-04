@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('items', function (Blueprint $table) {
             $table->id();
             $table->string('item_name', 45);
-            $table->string('item_code', 45);
-            $table->string('item_serial', 45);
+            $table->string('item_code', 45)->unique();
+            $table->string('item_serial', 45)->unique();
             $table->string('item_description', 255);
             $table->string('item_producer', 255);
             $table->decimal('price', 15, 2);

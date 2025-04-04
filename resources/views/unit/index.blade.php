@@ -39,6 +39,7 @@
                                 <div class="input-group">
                                     <!-- <a href="{{ route('unit.show',[$unit->id]) }}" class="btn btn-sm btn-outline-info"><div class="{{ $iconview }}"></div></img></a> -->
                                     <a href="{{ route('unit.edit',[$unit->id]) }}" class="btn btn-sm btn-outline-success"><div class="{{ $iconedit }}"></div></img></a>
+                                    <a href="{{ route('unit.copy', $unit->id) }}" class="btn btn-sm btn-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Copy')}}"><i class="bi bi-copy"></i></a>
                                     <form method="POST" action="{{ route('unit.destroy',[$unit->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
                                     @csrf
                                     @method ('DELETE')

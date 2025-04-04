@@ -58,9 +58,11 @@ Route::middleware('auth')->group(function () {
 
     //Group
     Route::resource('group', 'App\Http\Controllers\GroupsController');
+    Route::get('/group/{id}/copy', [GroupsController::class, 'copyGroup'])->name('group.copy');
 
     //Unit
     Route::resource('unit', 'App\Http\Controllers\UnitsController');
+    Route::get('/unit/{id}/copy', [UnitsController::class, 'copyUnit'])->name('unit.copy');
 
     //Label
     Route::resource('label', 'App\Http\Controllers\LabelsController');

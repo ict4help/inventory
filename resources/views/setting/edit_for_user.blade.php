@@ -53,7 +53,8 @@
                         <form action="{{ route('keygenerate') }}" method="post" enctype="multipart/form-data">
                             @csrf
                             <label for="keyGenerate">Key Generate:</label>
-                            <i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('Keygenerate_Information') }}"></i>
+                            <!-- <i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('general.Keygenerate_Information') }}"></i> -->
+                            <i class="btn bi bi-exclamation-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="{{ __('general.Keygenerate_Information') }}"></i>                            
                             <br>
                             <br>
                             <button type="submit" class="btn btn-sm btn-success">Action</button>

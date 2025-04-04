@@ -95,10 +95,42 @@ class ItemsController extends Controller
     {
         // Find the item
         $item = Item::findOrFail($id);
+        //dd($item->item_name);
 
         // Create a duplicate
-        $newItem = $item->replicate();
-        $newItem->save();
+        //$newItem = $items->replicate();
+        //$newItem->save();
+
+        // Create a duplicate
+        $item_name = $item->item_name . '_copied';
+        $item_code = $item->item_code . '_copied';
+        $item_serial = $item->item_serial . '_copied';
+        $created_by = auth()->id();
+
+        Item::create([
+            'item_name' => $item_name,
+            'item_code' => $item_code,
+            'item_serial' => $item_serial,
+            'item_description' => $item->item_description,
+            'item_producer' => $item->item_producer,
+            'price' => $item->price,
+            'unit_id' => $item->unit_id,
+            'group_id' => $item->group_id,
+            'location_id' => $item->location_id,
+            'warranty' => $item->warranty,
+            'warranty_lifetime' => $item->warranty_lifetime,
+            'warranty_expires' => $item->warranty_expires,
+            'warranty_details' => $item->warranty_details,
+            'item_sold_to' => $item->item_sold_to,
+            'item_sold_date' => $item->item_sold_date,
+            'item_sold_price' => $item->item_sold_price,
+            'item_note' => $item->item_note,
+            'status' => $item->status,
+            'created_by' => $created_by,
+            'updated_by' => $created_by,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
 
         return redirect()->route('item.index')->with('success', __('general.Record_Copied'));
     }

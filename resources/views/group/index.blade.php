@@ -39,6 +39,7 @@
                                 <div class="input-group">
                                     <a href="{{ route('group.show',[$group->id]) }}" class="btn btn-sm btn-outline-info"><div class="{{ $iconview }}"></div></img></a>
                                     <a href="{{ route('group.edit',[$group->id]) }}" class="btn btn-sm btn-outline-success"><div class="{{ $iconedit }}"></div></img></a>
+                                    <a href="{{ route('group.copy', $group->id) }}" class="btn btn-sm btn-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Copy')}}"><i class="bi bi-copy"></i></a>
                                     <form method="POST" action="{{ route('group.destroy',[$group->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
                                     @csrf
                                     @method ('DELETE')

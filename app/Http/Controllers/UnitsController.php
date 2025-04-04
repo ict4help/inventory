@@ -90,6 +90,31 @@ class UnitsController extends Controller
         return redirect()->route('unit.index')->with('success', __('general.Record_Updated'));
     }
 
+    public function copyUnit($id)
+    {
+        // Find the unit
+        $unit = Unit::findOrFail($id);
+
+        // Create a duplicate
+        //$newUnit = $group->replicate();
+        //$newUnit->save();
+
+        // Create a duplicate
+        $unitname = $unit->unitname . '_copied';
+        $created_by = auth()->id();
+
+        Unit::create([
+            'unitname' => $unitname,
+            'status' => $unit->status,
+            'created_by' => $created_by,
+            'updated_by' => $created_by,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return redirect()->back()->with('success', __('general.Record_Copied'));
+    }
+
     /**
      * Remove the specified resource from storage.
      */

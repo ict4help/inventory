@@ -96,8 +96,21 @@ class ItemLocationsController extends Controller
         $itemlocation = ItemLocation::findOrFail($id);
 
         // Create a duplicate
-        $newItemlocation = $itemlocation->replicate();
-        $newItemlocation->save();
+        //$newItemlocation = $itemlocation->replicate();
+        //$newItemlocation->save();
+
+        // Create a duplicate
+        $itemlocation_name = $itemlocation->itemlocation_name . '_copied';
+        $created_by = auth()->id();
+
+        ItemLocation::create([
+            'itemlocation_name' => $itemlocation_name,
+            'status' => $itemlocation->status,
+            'created_by' => $created_by,
+            'updated_by' => $created_by,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
 
         return redirect()->back()->with('success', __('general.Record_Copied'));
     }

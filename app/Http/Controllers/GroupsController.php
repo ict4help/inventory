@@ -91,6 +91,31 @@ class GroupsController extends Controller
         return redirect()->route('group.index')->with('success', __('general.Record_Updated'));
     }
 
+    public function copyGroup($id)
+    {
+        // Find the group
+        $group = Group::findOrFail($id);
+
+        // Create a duplicate
+        //$newGroup = $group->replicate();
+        //$newGroup->save();
+
+        // Create a duplicate
+        $group_name = $group->group_name . '_copied';
+        $created_by = auth()->id();
+
+        Group::create([
+            'group_name' => $group_name,
+            'status' => $group->status,
+            'created_by' => $created_by,
+            'updated_by' => $created_by,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return redirect()->back()->with('success', __('general.Record_Copied'));
+    }
+
     /**
      * Remove the specified resource from storage.
      */
