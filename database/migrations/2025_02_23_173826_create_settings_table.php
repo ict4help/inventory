@@ -1,0 +1,102 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('settings', function (Blueprint $table) {
+            $table->id();
+            $table->string('appname', 50)->nullable();
+            $table->string('license', 100)->nullable();
+            $table->string('imgheight', 5);
+            $table->string('imgwidth', 5);
+            $table->string('sitepath', 100);
+            $table->string('showdoc', 3);
+            $table->string('showdescr', 3);
+            $table->longText('googleanalytic')->nullable();
+            $table->string('googleanalyticstatus', 8)->nullable();
+            $table->string('menustylesheetshowstatus', 8)->nullable();
+            $table->longText('menustylesheetshow')->nullable();
+            $table->string('created_by', 4);
+            $table->string('updated_by', 4)->nullable();
+            $table->timestamps();
+        });
+
+        // Insert some stuff
+        DB::table('settings')->insert(
+            array(
+                'appname' => 'Project Management System',
+                'license' => '0',
+                'imgheight' => '40',
+                'imgwidth' => '90',
+                'sitepath' => 'https://allinsidemarket.eu',
+                'showdoc' => 'YES',
+                'showdescr' => 'YES',
+                'googleanalyticstatus' => 'Disabled',
+                'menustylesheetshowstatus' => 'Enabled',
+                'menustylesheetshow' => '<style type="text/css">
+                @media (min-width: 768px) {
+                #sidebar-nav {
+                    width: 200px;
+                    transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease-in-out;
+                    opacity: 1;
+                    overflow: hidden;
+                }
+
+                /* Full width for larger screens */
+                @media (min-width: 768px) {
+                    #sidebar-nav {
+                        width: 200px; /* Wide sidebar */
+                        display: block !important; /* Always visible */
+                        opacity: 1;
+                    }
+
+                    #sidebar-nav.collapse:not(.show) {
+                        width: 200px; /* Prevent hiding on large screens */
+                        overflow: visible;
+                        opacity: 1;
+                    }
+                }</style>',
+                'menustylesheetnotshow' => '<style type="text/css">\n
+                #sidebar-nav {
+                    width: 200px;
+                    transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease-in-out;
+                    opacity: 1;
+                    overflow: hidden;
+                }
+
+                /* Full width for larger screens */
+                @media (min-width: 768px) {
+                    #sidebar-nav {
+                        width: 200px; /* Wide sidebar */
+                        /*display: block !important;*/ /* Always visible */
+                        opacity: 1;
+                    }
+
+                    #sidebar-nav.collapse:not(.show) {
+                        width: 200px; /* Prevent hiding on large screens */
+                        overflow: visible;
+                        opacity: 1;
+                    }
+                }</style>',
+                'created_by' => '1',
+                'created_at' => Now()
+            )
+        );
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('generals');
+    }
+};

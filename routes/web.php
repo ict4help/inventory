@@ -1,0 +1,124 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+use App\Http\Controllers\LanguagesController;
+use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\CompaniesController;
+use App\Http\Controllers\GroupsController;
+use App\Http\Controllers\ItemsController;
+use App\Http\Controllers\ItemLocationsController;
+use App\Http\Controllers\LabelsController;
+use App\Http\Controllers\PrintLabelsController;
+use App\Http\Controllers\UnitsController;
+use App\Http\Controllers\UsersController;
+
+/*Route::get('/', function () {
+    return view('home');
+});*/
+
+Route::post('/locale', LanguagesController::class)->name('language.switch');
+Route::get('/applogo/{file}', 'App\Http\Controllers\FilesController@getLogo')->name('appLogo');
+
+Auth::routes();
+
+Route::middleware('auth')->group(function () {
+    Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+    Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    //Route::post('/language-switch', [LanguagesController::class, 'languageSwitch'])->name('language.switch');
+
+    Route::get('/documentation', function () { return view('documentation');});
+    Route::get('/description', function () { return view('description');});
+
+    //Users
+    Route::resource('user', 'App\Http\Controllers\UsersController');
+    Route::post('user_mass_destroy', [UsersController::class, 'massDestroy'])->name('user.mass_destroy');
+
+    //Settings
+    Route::resource('setting', 'App\Http\Controllers\SettingsController');
+
+    //Company
+    Route::resource('company', 'App\Http\Controllers\CompaniesController');
+
+    //Item
+    Route::resource('item', 'App\Http\Controllers\ItemsController');
+    //Route::get('/getItemDetails/{id}', 'App\Http\Controllers\ItemsController@getItemDetails');
+    Route::get('/getitemdetails/{id}', [ItemsController::class, 'getItemDetails']);
+    Route::post('newgroup', [ItemsController::class, 'itemGroupStore'])->name('itemGroup.store');
+    Route::get('/item/{id}/copy', [ItemsController::class, 'copyItem'])->name('item.copy');
+
+    //ItemLocation
+    Route::resource('itemlocation', 'App\Http\Controllers\ItemLocationsController');
+    Route::get('/itemlocation/{id}/copy', [ItemLocationsController::class, 'copyLocation'])->name('itemlocation.copy');
+
+    //Group
+    Route::resource('group', 'App\Http\Controllers\GroupsController');
+
+    //Unit
+    Route::resource('unit', 'App\Http\Controllers\UnitsController');
+
+    //Label
+    Route::resource('label', 'App\Http\Controllers\LabelsController');
+    Route::get('/label/{id}/copy', [LabelsController::class, 'copyLabel'])->name('label.copy');
+
+    //PrintLabel
+    Route::resource('printlabel', 'App\Http\Controllers\PrintLabelsController');
+    Route::get('/printlabel/{id}/copy', [PrintLabelsController::class, 'copyPrintLabel'])->name('printlabel.copy');
+    Route::get('/items', [PrintLabelsController::class, 'getItems']);
+    Route::get('/labels', [PrintLabelsController::class, 'getLabels']);
+    Route::post('/saveLabelConfig', [PrintLabelsController::class, 'saveLabelConfig'])->name('saveLabelConfig');
+    Route::get('/printlabel/{id}/export', [PrintLabelsController::class, 'exportToPDF'])->name('printlabel.export');
+
+    //Setting-Commands
+    Route::post('cacheclear', function () {
+        if (Auth::user()->role_id == 1) {
+            Artisan::call('cache:clear');
+            return redirect()->back()->with('success', __('general.Completed_With_Success'));
+        }else{
+            return redirect()->back()->with('error', __('general.This_ommand_Is_Prohibited'));
+        }
+    })->name('cacheclear');
+    Route::post('configclear', function () {
+        if (Auth::user()->role_id == 1) {
+            Artisan::call('config:clear');
+            return redirect()->back()->with('success', __('general.Completed_With_Success'));
+        }else{
+            return redirect()->back()->with('error', __('general.This_ommand_Is_Prohibited'));
+        }
+    })->middleware(['auth', 'verified'])->name('configclear');
+    Route::post('composer-dump-autoload', function () {
+        if (Auth::user()->role_id == 1) {
+            system('composer dump-autoload');
+            exec('composer dump-autoload');
+            passthru('composer dump-autoload');
+            shell_exec('php artisan dump-autoload');
+            shell_exec('composer dump-autoload');
+            return redirect()->back()->with('success', __('general.Completed_With_Success'));
+        }else{
+            return redirect()->back()->with('error', __('general.This_ommand_Is_Prohibited'));
+        }
+    })->middleware(['auth', 'verified'])->name('composer-dump-autoload');
+    Route::post('routeclear', function () {
+        if (Auth::user()->role_id == 1) {
+            Artisan::call('route:clear');
+            return redirect()->back()->with('success', __('general.Completed_With_Success'));
+        }else{
+            return redirect()->back()->with('error', __('general.This_ommand_Is_Prohibited'));
+        }
+    })->middleware(['auth', 'verified'])->name('routeclear');
+    Route::post('keygenerate', function () {
+        if (Auth::user()->role_id == 1) {
+            Artisan::call('key:generate');
+            Auth::guard('web')->logout();
+            return redirect('/');
+        }else{
+            return redirect()->back()->with('error', __('general.This_ommand_Is_Prohibited'));
+        }
+    })->middleware(['auth', 'verified'])->name('keygenerate');
+
+});

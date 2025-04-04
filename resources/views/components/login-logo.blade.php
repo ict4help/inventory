@@ -1,0 +1,1 @@
+<img height="150" width="150" src="{{route('appLogo', 'logo.png')}}" class="shadow mx-auto d-block" alt="Inventory">

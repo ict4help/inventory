@@ -1,0 +1,63 @@
+@extends('layouts.app')
+
+@section('content')
+
+<?php use App\Models\ItemLocation;?>
+
+@if(ItemLocation::isUser() OR ItemLocation::isAdmin())
+
+<title>{{ __('general.Location') }} | {{ __('general.View') }}</title>
+
+<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
+
+    <div class="text-left fs-4"><b>{{ __('general.Location') }}</b>
+        <i class="bi bi-arrow-right-circle"></i>
+    <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('itemlocation.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('general.Create') }} {{ __('general.Location') }}</b></a></button></div><hr>
+
+    <div class="p-3">
+        <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($itemlocations) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
+            <thead>
+                <tr class="text-bg-secondary">
+                    <th>{{ __('general.Name') }}</th>
+                    <th>{{ __('general.Status') }}</th>
+                    <th>{{ __('general.Created_By') }}</th>
+                    <th>{{ __('general.Updated_By') }}</th>
+                    <th>{{ __('general.Options') }}</th>
+                </tr>
+            </thead>
+            
+            <tbody>
+                @if (count($itemlocations) > 0)
+                    @foreach ($itemlocations as $itemlocation)
+                    
+                        <tr data-entry-id="{{ $itemlocation->id }}">
+                            <td>{{ $itemlocation->itemlocation_name }}</td>
+                            <td>{{ $itemlocation->status }}</td>
+                            <td>{!! $itemlocation->itemlocationUserName['name'] ?? ''!!}</td>
+                            <td>{!! $itemlocation->itemlocationUpdatedUserName['name'] ?? ''!!}</td>
+                            <td>
+                                <div class="input-itemlocation">
+                                    <a href="{{ route('itemlocation.show',[$itemlocation->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><div class="{{ $iconview }}"></div></img></a>
+                                    <a href="{{ route('itemlocation.edit',[$itemlocation->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}"><div class="{{ $iconedit }}"></div></img></a>
+                                    <a href="{{ route('itemlocation.copy', $itemlocation->id) }}" class="btn btn-sm btn-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Copy')}}"><i class="bi bi-copy"></i></a>
+                                    <form method="POST" action="{{ route('itemlocation.destroy',[$itemlocation->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
+                                    @csrf
+                                    @method ('DELETE')
+                                    <button class="btn btn-sm btn-outline-danger" type="submit"><div class="{{ $icondelete }}"></div></img></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>                                            
+                    @endforeach
+                @else
+                @endif
+            </tbody>
+        </table>
+    </div>
+</div>
+@else
+    <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
+    {{__('Forbiden_access')}}
+    </div>
+@endif
+@stop
