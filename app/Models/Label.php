@@ -12,6 +12,13 @@ class Label extends Model
     protected $table = 'labels';
     protected $fillable = ['lname', 'lstart', 'lend', 'lmeasure', 'lheight', 'lwidth', 'lsbottom', 'lsleft', 'pheight', 'pwidth', 'padtop', 'padbottom', 'padleft', 'padright', 'status', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Label::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function labelUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

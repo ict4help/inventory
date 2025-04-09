@@ -4,6 +4,10 @@ namespace App\Http\Controllers;
 
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
+use Illuminate\Validation\Rules;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Imports\ItemsImport;
+use App\Exports\ItemsTemplateExport;
 use App\Models\Item;
 use App\Models\Company;
 use App\Models\Group;
@@ -91,68 +95,6 @@ class ItemsController extends Controller
         /*return redirect()->route('item.create');*/
     }
 
-    public function copyItem($id)
-    {
-        // Find the item
-        $item = Item::findOrFail($id);
-        //dd($item->item_name);
-
-        // Create a duplicate
-        //$newItem = $items->replicate();
-        //$newItem->save();
-
-        // Create a duplicate
-        $item_name = $item->item_name . '_copied';
-        $item_code = $item->item_code . '_copied';
-        $item_serial = $item->item_serial . '_copied';
-        $created_by = auth()->id();
-
-        Item::create([
-            'item_name' => $item_name,
-            'item_code' => $item_code,
-            'item_serial' => $item_serial,
-            'item_description' => $item->item_description,
-            'item_producer' => $item->item_producer,
-            'price' => $item->price,
-            'unit_id' => $item->unit_id,
-            'group_id' => $item->group_id,
-            'location_id' => $item->location_id,
-            'warranty' => $item->warranty,
-            'warranty_lifetime' => $item->warranty_lifetime,
-            'warranty_expires' => $item->warranty_expires,
-            'warranty_details' => $item->warranty_details,
-            'item_sold_to' => $item->item_sold_to,
-            'item_sold_date' => $item->item_sold_date,
-            'item_sold_price' => $item->item_sold_price,
-            'item_note' => $item->item_note,
-            'status' => $item->status,
-            'created_by' => $created_by,
-            'updated_by' => $created_by,
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
-
-        return redirect()->route('item.index')->with('success', __('general.Record_Copied'));
-    }
-
-    public function getItemDetails($id)
-    {
-        $item = Item::find($id);
-
-        if (!$item) {
-            return response()->json(['error' => 'Item not found'], 404);
-        }
-
-        return response()->json([
-            'id' => $item->id,
-            'name' => $item->item_name,
-            'itemcode' => $item->item_code,
-            'itemserial' => $item->item_serial,
-            'location_id' => $item->location_id, // Store ID
-            'itemlocation' => $item->itemLocation ? $item->itemLocation->itemlocation_name : 'Unknown', // Get Name
-        ]);
-    }
-
     /**
      * Display the specified resource.
      */
@@ -216,6 +158,84 @@ class ItemsController extends Controller
         $request->save();
 
         return redirect()->route('item.index')->with('success', __('general.Record_Updated'));
+    }
+
+    public function copyItem($id)
+    {
+        // Find the item
+        $item = Item::findOrFail($id);
+        //dd($item->item_name);
+
+        // Create a duplicate
+        //$newItem = $items->replicate();
+        //$newItem->save();
+
+        // Create a duplicate
+        $item_name = $item->item_name . '_copied';
+        $item_code = $item->item_code . '_copied';
+        $item_serial = $item->item_serial . '_copied';
+        $created_by = auth()->id();
+
+        Item::create([
+            'item_name' => $item_name,
+            'item_code' => $item_code,
+            'item_serial' => $item_serial,
+            'item_description' => $item->item_description,
+            'item_producer' => $item->item_producer,
+            'price' => $item->price,
+            'unit_id' => $item->unit_id,
+            'group_id' => $item->group_id,
+            'location_id' => $item->location_id,
+            'warranty' => $item->warranty,
+            'warranty_lifetime' => $item->warranty_lifetime,
+            'warranty_expires' => $item->warranty_expires,
+            'warranty_details' => $item->warranty_details,
+            'item_sold_to' => $item->item_sold_to,
+            'item_sold_date' => $item->item_sold_date,
+            'item_sold_price' => $item->item_sold_price,
+            'item_note' => $item->item_note,
+            'status' => $item->status,
+            'created_by' => $created_by,
+            'updated_by' => $created_by,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return redirect()->route('item.index')->with('success', __('general.Record_Copied'));
+    }
+
+    public function getItemDetails($id)
+    {
+        $item = Item::find($id);
+
+        if (!$item) {
+            return response()->json(['error' => 'Item not found'], 404);
+        }
+
+        return response()->json([
+            'id' => $item->id,
+            'name' => $item->item_name,
+            'itemcode' => $item->item_code,
+            'itemserial' => $item->item_serial,
+            'location_id' => $item->location_id, // Store ID
+            'itemlocation' => $item->itemLocation ? $item->itemLocation->itemlocation_name : 'Unknown', // Get Name
+        ]);
+    }
+
+    public function importItems(Request $request)
+    {
+        Request::validate([
+            'file' => 'required|file|mimes:xlsx,csv',
+        ]);
+
+        Excel::import(new ItemsImport, Request::file('file'));
+
+        return back()->with('success', __('general.Items_Imported_Successfully'));
+    }
+
+    public function downloadTemplate()
+    {
+        return Excel::download(new ItemsTemplateExport, 'items_template.xlsx');
     }
 
     /**

@@ -4,6 +4,9 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Http\Request;
+use App\Models\UserAction;
+use Auth;
 
 class LoginController extends Controller
 {
@@ -36,5 +39,36 @@ class LoginController extends Controller
     {
         $this->middleware('guest')->except('logout');
         $this->middleware('auth')->only('logout');
+    }
+
+    protected function authenticated(Request $request, $user)
+    {
+        // Log the 'logged' action directly when the user logs in
+        UserAction::create([
+            'user_id'    => $user->id,
+            'user_name'  => $user->username, // Adjust according to your model field
+            'action'     => 'logged in',
+            'app_table'  => 'users', // If your user table is 'users'
+            'ip'         => $request->ip(),
+            'model_id'   => $user->id
+        ]);
+    }
+
+    protected function logout(Request $request)
+    {
+        // Log the 'logged out' action when the user logs out
+        UserAction::create([
+            'user_id'    => Auth::user()->id,
+            'user_name'  => Auth::user()->username, // Adjust according to your model field
+            'action'     => 'logged out',
+            'app_table'  => 'users', // If your user table is 'users'
+            'ip'         => $request->ip(),
+            'model_id'   => Auth::user()->id
+        ]);
+        // Proceed with Laravel's default logout functionality
+        Auth::logout();
+
+        // Redirect the user or any other necessary action
+        return redirect()->route('login'); // Or your desired route
     }
 }

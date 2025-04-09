@@ -1,0 +1,62 @@
+@extends('layouts.app')
+
+@section('content')
+
+<?php use App\Models\UserAction;?>
+
+@if(UserAction::isAdmin())
+
+<title>{{ __('general.UserAction') }}  {{ __('general.View') }}</title>
+
+<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
+
+    <div class="text-left fs-4"><b>{{ __('general.UserAction')}}</b>
+        <i class="bi bi-arrow-right-circle"></i>
+        <a href="{{ route('useraction.DeleteAll') }}" class="btn btn-danger" onclick="return confirm('{{__('general.Delete_Confirm')}}');">{{__('general.Delete_All')}}</a>
+    </div><hr>
+
+    <div class="p-3">
+        <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($useractions) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
+            <thead>
+                    <tr>
+                        <!-- <th style="text-align:center;"><input type="checkbox" id="select-all" /></th> -->
+                        <th>{{ __('general.ID') }}</th>
+                        <th>{{ __('general.User') }}</th>
+                        <th>{{ __('general.Username') }}</th>
+                        <th>{{ __('general.Action') }}</th>
+                        <th>{{ __('general.App_Table') }}</th>
+                        <th>{{ __('general.Model_Rec_ID') }}</th>
+                        <th>{{ __('general.Record_IP') }}</th>
+                        <th>{{ __('general.Created_At') }}</th>
+                        
+                    </tr>
+                </thead>
+                
+                <tbody>
+                    @if (count($useractions) > 0)
+                        @foreach ($useractions as $useraction)
+                            <tr data-entry-id="{{ $useraction->id }}">
+                                <td>{{ $useraction->id }}</td>
+                                <td>{{ $useraction->user_id }}</td>
+                                <td>{{ $useraction->user_name }}</td>
+                                <td>{{ $useraction->action }}</td>
+                                <td>{{ $useraction->app_table }}</td>
+                                <td>{{ $useraction->model_id }}</td>
+                                <td>{{ $useraction->ip }}</td>
+                                <td>{{ $useraction->created_at }}</td>
+                                
+                            </tr>
+                        @endforeach
+                    @else
+                    @endif
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+@else
+    <div class="badge col-md-12">
+    {{ __('general.Forbiden_access') }}
+    </div>
+@endif
+@stop

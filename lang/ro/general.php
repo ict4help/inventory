@@ -29,6 +29,7 @@ return [
     'Click_Here_To_Request_Another' => "faceti clic aici pentru a solicita altul",
 
     //General
+    'ID' => 'ID',
     'Start' => "Start",
     'End' => "Sfarsit",
     'Measure' => "Masura",
@@ -60,6 +61,7 @@ return [
     'Record_Saved' => "Inregistrarea a fost salvata!",
     'Record_Updated' => "Inregistrarea a fost actualizata!",
     'Record_Deleted' => "Inregistrarea a fost stearsa!",
+    'Records_Deleted' => "Inregistrarile au fost sterse!",
     'Record_Copied' => "Inregistrarea a fost copiata!",
     'Delete_Not_Allowed' => "Stergerea inregistrarii nu este permisa daca nu este creata de dvs.!",
     'Available' => "Disponibil(a)",
@@ -68,6 +70,11 @@ return [
     'Completed_With_Success' => "S-a rulat cu succes!",
     'Delete_Admin_User_Not_Allowed' => "Contul Admin sau User nu se poate sterge!",
     'Delete_Admin_User_Not_Allowed_If_No_Admin' => "Nu puteti sterge un cont daca nu sunteti Admin!",
+    'Delete_All' => "Sterge toate inregistrarile",
+    'Record_IP' => 'Activitate IP',
+    'Created_At' => 'Creat la',
+    'Updated_At' => 'Actualizat la',
+    'Leave_Blank' => 'Nu completa nimic daca nu modifici...',
 
     //Menu
     'Menu' => "Meniu",
@@ -102,6 +109,10 @@ return [
     'Item_Sold_To' => "Vandut catre",
     'Item_Sold_Date' => "Vandut la data",
     'Item_Sold_Price' => "Vandut cu pretul",
+    'Items_Imported_Successfully' => 'Produsele au fost importate cu succes!',
+    'Upload_Items' => 'Incarca',
+    'Download_Excel_Template' => 'Descarca sablon excel',
+    'Upload_Template_Information' => "Mai întai descarcati sablonul excel și completați randurile cu detaliile articolelor. Pentru coloanele <group_id>, <unit_id>, <item_sold_to> si <location_id>, puteti gasi ID-urile în coloana numită ID din meniurile Grupuri si Articole. Campurile <warranty> si <warranty_lifetime> vor fi completatea cu <on> sau lasate goale.Campurile <warranty_expires> va avea data in fornmat <yyyy-mm-dd> iar <item_sold_price> va fi de lungimea a 15 cifre si punct in loc de virgula (ex. 2.5 ron in loc de 2,5)",
 
     //Index Page
     'Status' => "Status",
@@ -186,6 +197,14 @@ return [
     'Users' => "Utilizatori",
     'Role' => "Rol",
     'Username' => "Nume scurt",
-    'One_Word' => 'Trebuie sa fie un singur cuvant!'
+    'One_Word' => 'Trebuie sa fie un singur cuvant!',
+
+    //UserAction
+    'UserAction' => 'User Activitate',
+    'Action' => 'Actiune',
+    'App_Table' => 'Aplicatie Tabel',
+    'Model_Rec_ID' => 'Aplicatie Inreg. ID',
+    'Record_IP' => 'Activitate IP',
+    'Change_Password' => 'Schimba parola',
 
 ];

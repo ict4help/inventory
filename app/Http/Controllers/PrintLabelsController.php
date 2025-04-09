@@ -198,66 +198,6 @@ class PrintLabelsController extends Controller
         return response()->json(['message' => 'Label updated successfully!']);
     }
 
-    /*public function copyPrintLabel($id)
-    {
-        // Find the label
-        $printlabel = PrintLabel::findOrFail($id);
-
-        // Create a PrintLabel duplicate
-        $newLabel = $printlabel->replicate();
-        $newLabel->save();
-
-        // Create a Item Data duplicate
-        $printItemDatas = ItemData::where('pl_id', $id)->get();
-        $plid = PrintLabel::orderBy('id', 'desc')->max('id');
-
-        foreach ($printItemDatas as $printItemData) {
-            ItemData::create([
-                'pl_id' => $plid,
-                'itemdata' => $printItemData->itemdata,
-                'left' => $printItemData->left,
-                'top' => $printItemData->top,
-                'width' => $printItemData->width,
-                'height' => $printItemData->height,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
-        }
-
-        return redirect()->back()->with('success', 'PrintLabel copied successfully!');
-    }*/
-
-    /*public function exportToPDF($id)
-    {
-        $printLabel = PrintLabel::findOrFail($id);
-        $label = Label::findOrFail($printLabel->label_id); // Get label settings
-        $fields = ItemData::where('pl_id', $id)->get(); // Get item data
-
-        // Define the label and page settings
-        $lstart = $label->lstart;
-        $lend = $label->lend;
-        $lmeasure = $label->lmeasure; // 'in' or 'cm'
-        $labelWidth = $label->lwidth . $lmeasure;
-        $labelHeight = $label->lheight . $lmeasure;
-        $pageWidth = $label->pwidth . $lmeasure;
-        $pageHeight = $label->pheight . $lmeasure;
-        $paddingTop = $label->padtop . $lmeasure;
-        $paddingBottom = $label->padbottom . $lmeasure;
-        $paddingLeft = $label->padleft . $lmeasure;
-        $paddingRight = $label->padright . $lmeasure;
-
-        //dd($labelWidth);
-
-        // Pass variables to the view
-        $pdf = Pdf::loadView('printlabel.pdf', compact(
-            'printLabel', 'fields', 'lstart', 'lend',
-            'labelWidth', 'labelHeight', 'pageWidth', 'pageHeight',
-            'paddingTop', 'paddingBottom', 'paddingLeft', 'paddingRight'
-        ));
-
-        return $pdf->download('Label_' . $printLabel->id . '.pdf');
-    }*/
-
     public function exportToPDF($id)
     {
         $printLabel = PrintLabel::findOrFail($id);
@@ -302,13 +242,7 @@ class PrintLabelsController extends Controller
             'printLabel', 'fields', 'lstart', 'lend',
             'labelWidth', 'labelHeight', 'labelSpaceBottom', 'labelSpaceLeft', 'pageWidth', 'pageHeight',
             'paddingTop', 'paddingBottom', 'paddingLeft', 'paddingRight'
-        ))/*->setPaper('a4', 'portrait')*/;
-
-        /*$pdf = SnappyPdf::loadView('printlabel.pdf', compact('printLabel', 'fields', 'lstart', 'lend',
-            'labelWidth', 'labelHeight', 'pageWidth', 'pageHeight',
-            'paddingTop', 'paddingBottom', 'paddingLeft', 'paddingRight'))
-        ->setPaper('a4') // Set custom size if needed
-        ->setOption('enable-local-file-access', true); // Allow local files*/
+        ))
 
         return $pdf->download('Label_' . $id . '.pdf');
         //return $pdf->stream();

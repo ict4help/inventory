@@ -55,7 +55,16 @@
           The license code will be provided by the seller. For any help, please do not hesitate to contact us <a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a>
         </ul>
         <h4 id="list-item-5">License</h4>
-        <ul>There are two types of licenses available:</p><ul><li><strong>Regular License:</strong><ul><li>For use in a single end product where end users are charged to access or use.</li></ul></li><li><strong>Support License:</strong><ul><li>For use in a single end product where end users are charged to access or use and get support. The support payment is yearly charged.</li></ul></li></ul><div class="warning custom-block"><p class="custom-block-title">Warning</p><p>One license is valid for one client/domain. If you intend to use it for multiple clients/domains, you must purchase additional licenses.</p></div><p>
+        <ul>There are two types of licenses available:
+          <li><strong>Regular License:</strong></li>
+          <li>For use in a single end product where end users are charged to access or use.</li>
+          <li><strong>Support License:</strong></li>
+          <li>For use in a single end product where end users are charged to access or use and get support. The support payment is yearly charged.
+          </li>
+          <li><strong><div class="warning custom-block"><p class="custom-block-title">Warning</strong></div>
+            One license is valid for one client/domain. If you intend to use it for multiple clients/domains, you must purchase additional licenses.
+          </li>
+        </ul>
         <h4 id="list-item-6">Site & DB & Email Configuration</h4>
         <ul>Update the .env file with the App name, Timezone data
           <div class="card bg-tertiar p-2">

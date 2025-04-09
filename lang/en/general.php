@@ -29,6 +29,7 @@ return [
     'Click_Here_To_Request_Another' => "click here to request another",
 
     //General
+    'ID' => 'ID',
     'Start' => "Start",
     'End' => "End",
     'Measure' => "Measure",
@@ -60,6 +61,7 @@ return [
     'Record_Saved' => "Record Saved!",
     'Record_Updated' => "Record Updated!",
     'Record_Deleted' => "Record Deleted!",
+    'Records_Deleted' => "Records Deleted!",
     'Record_Copied' => "Record Copied!",
     'Delete_Not_Allowed' => "Delete record is not allowed if is not created by you!",
     'Available' => "Available",
@@ -68,6 +70,10 @@ return [
     'Completed_With_Success' => "Completed with success!",
     'Delete_Admin_User_Not_Allowed' => "Delete Admin or User account is not allowed!",
     'Delete_Admin_User_Not_Allowed_If_No_Admin' => "Delete record is not allowed if you are not Admin!",
+    'Delete_All' => "Delete All",
+    'Created_At' => 'Created At',
+    'Updated_At' => 'Updated At',
+    'Leave_Blank' => 'Leave blank if you do not change it...',
 
     //Menu
     'Menu' => "Menu",
@@ -103,6 +109,10 @@ return [
     'Item_Sold_To' => "Item Sold To",
     'Item_Sold_Date' => "Item Sold Date",
     'Item_Sold_Price' => "Item Sold Price",
+    'Items_Imported_Successfully' => 'Items imported successfully!',
+    'Upload_Items' => 'Upload Items',
+    'Download_Excel_Template' => 'Download Excel Template',
+    'Upload_Template_Information' => "First download the excel template and fill up the rows with the items details data. For <group_id>, <unit_id>, <item_sold_to> and <location_id> columns you can find the IDs on the column named ID under the Groups and Items menus. The <warranty> and <warranty_lifetime> fields will be filled with <on> or left empty. The <warranty_expires> fields will have the date in the format <yyyy-mm-dd> and <item_sold_price> will be 15 digits long and a period instead of a comma (e.g. 2.5 instead of 2,5)",
 
     //Index Page
     'Status' => "Status",
@@ -115,7 +125,7 @@ return [
     'Show' => "Show",
     'Copy' => "Copy",
     'Delete' => "Delete",
-    'Delete_Confirm' => "Delete_Confirm",
+    'Delete_Confirm' => "Delete Confirm",
 
     //Label
     'Label_Designer' => "Label Designer",
@@ -187,6 +197,14 @@ return [
     'Users' => "Users",
     'Role' => "Role",
     'Username' => "Username",
-    'One_Word' => 'Please enter only one word!'
+    'One_Word' => 'Please enter only one word!',
+
+    //UserAction
+    'UserAction' => 'UserAction',
+    'Action' => 'Action',
+    'App_Table' => 'App Table',
+    'Model_Rec_ID' => 'Model Record ID',
+    'Record_IP' => 'Record IP',
+    'Change_Password' => 'Change Password',
 
 ];

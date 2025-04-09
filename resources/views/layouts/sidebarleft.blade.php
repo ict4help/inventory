@@ -34,6 +34,9 @@
                     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                         @csrf
                     </form>
+                    <button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#profileModal">
+                      {{ __('general.Profile') }}
+                    </button>
                 </div>
             </div>
             @else
@@ -68,6 +71,7 @@
                 <li><i class="bi bi-tag"></i><a href="{{route('printlabel.index')}}" class="ms-2">{{ __('general.PrintLabels') }}</a></li>
                 <li><hr></li>
                 <li><i class="bi bi-gear"></i><a href="{{route('setting.index')}}" class="ms-2">{{ __('general.Settings') }}</a></li>
+                <li><i class="bi bi-gear"></i><a href="{{route('useraction.index')}}" class="ms-2">{{ __('general.UserAction') }}</a></li>
                 <li><hr></li>
                 <li><i class="bi bi-people"></i><a href="{{route('user.index')}}" class="ms-2">{{ __('general.Users') }}</a></li>
                 <hr>

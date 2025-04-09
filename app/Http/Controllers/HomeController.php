@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+//use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Request;
+use Illuminate\Support\Facades\Hash;
+use App\Models\User;
 use App\Models\Item;
 use App\Models\Company;
 use App\Models\Group;
@@ -45,5 +48,39 @@ class HomeController extends Controller
         //dd($items);
 
         return view('home', compact('items', 'itemscount', 'groups', 'groupscount', 'labels', 'labelscount', 'itemlocations', 'itemlocationscount', 'iconview', 'iconedit', 'icondelete'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function updateUser(Request $request)
+    {
+        //
+
+        $passwordcheck = Request::get('password');
+        //dd($passwordcheck);
+
+        if (!$passwordcheck) {
+                $user = User::where('id', Auth::user()->id)->update([
+                'role_id' => Request::get('role_id'),
+                'name' => Request::get('name'),
+                'username' => Request::get('username'),
+                'email' => Request::get('email'),
+                'status' => Request::get('status'),
+                'updated_by' => Auth::user()->id,
+            ]);
+        }else{
+            $user = User::where('id', Auth::user()->id)->update([
+                'role_id' => Request::get('role_id'),
+                'name' => Request::get('name'),
+                'username' => Request::get('username'),
+                'email' => Request::get('email'),
+                'status' => Request::get('status'),
+                'password' => Hash::make(Request::get('password')),
+                'updated_by' => Auth::user()->id,
+            ]);
+        }
+
+        return redirect()->back()->with('success', __('general.Record_Updated'));
     }
 }

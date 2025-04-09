@@ -101,7 +101,8 @@ class GroupsController extends Controller
         //$newGroup->save();
 
         // Create a duplicate
-        $group_name = $group->group_name . '_copied';
+        $maxid = Group::orderBy('id', 'desc')->max('id');
+        $group_name = $group->group_name . '_copied' . $maxid;
         $created_by = auth()->id();
 
         Group::create([

@@ -100,7 +100,8 @@ class ItemLocationsController extends Controller
         //$newItemlocation->save();
 
         // Create a duplicate
-        $itemlocation_name = $itemlocation->itemlocation_name . '_copied';
+        $maxid = ItemLocation::orderBy('id', 'desc')->max('id');
+        $itemlocation_name = $itemlocation->itemlocation_name . '_copied' . $maxid;
         $created_by = auth()->id();
 
         ItemLocation::create([

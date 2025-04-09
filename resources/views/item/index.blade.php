@@ -12,12 +12,23 @@
 
     <div class="text-left fs-4"><b>{{ __('general.Item')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
-    <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('item.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('general.Create') }} {{ __('general.Item') }}</b></a></button></div><hr>
+        <form action="{{ route('items.import') }}" method="POST" enctype="multipart/form-data" class="d-inline">
+            @csrf
+            <input type="file" name="file" class="btn btn-sm btn-secondary" required>
+            <button type="submit" class="btn btn-sm btn-outline-success">{{ __('general.Upload_Items') }}</button>
+            <i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('general.Upload_Template_Information') }}"></i>
+        </form>
+        <form action="{{ route('items.template') }}" method="GET" class="d-inline">
+            <button type="submit" class="btn btn-sm btn-outline-success">{{ __('general.Download_Excel_Template') }}</button>
+        </form>
+        <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('item.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('general.Create') }} {{ __('general.Item') }}</b></a></button>
+    </div><hr>
 
     <div class="p-3">
         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($items) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr class="text-bg-secondary">
+                    <th>{{ __('general.ID') }}</th>
                     <th>{{ __('general.Name') }}</th>
                     <th>{{ __('general.Code') }}</th>
                     <th>{{ __('general.Serial') }}</th>
@@ -36,6 +47,7 @@
                     @foreach ($items as $item)
                     
                         <tr data-entry-id="{{ $item->id }}">
+                            <td>{{ $item->id }}</td>
                             <td>{{ $item->item_name }}</td>
                             <td>{{ $item->item_code }}</td>
                             <td>{{ $item->item_serial }}</td>

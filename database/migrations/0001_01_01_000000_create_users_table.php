@@ -22,6 +22,8 @@ return new class extends Migration
             $table->string('status', 8);
             $table->string('created_by', 4);
             $table->string('updated_by', 4)->nullable();
+            $table->string('last_login_at', 4)->nullable();
+            $table->string('last_login_ip', 4)->nullable();
             $table->timestamps();
         });
 
@@ -36,6 +38,8 @@ return new class extends Migration
                 'email' => 'admin@admin.com',
                 'password' => '$2y$12$4JqIW4q8DFoEoBVyAFo2jO2RcojWK4gfR93NeInXmatXRl2k9Yp4K', //admin123456
                 'created_by' => '1',
+                'last_login_at' => Carbon::now()->toDateTimeString(),
+                'last_login_ip' => $request->getClientIp(),
                 ],
                 [
                 'role_id' => '2',
@@ -45,6 +49,8 @@ return new class extends Migration
                 'email' => 'user@admin.com',
                 'password' => '$2y$12$Lkt9QD7MOOHsNfRG4GOPIObHfNppOMp9siHrAkPv9tD.X/KX/BXwy', //user123456
                 'created_by' => '1',
+                'last_login_at' => Carbon::now()->toDateTimeString(),
+                'last_login_ip' => $request->getClientIp(),
                 ],
             )
         );

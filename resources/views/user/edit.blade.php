@@ -49,13 +49,13 @@
             </div>
 
             <div class="col-sm-3 mb-4">
-                <label class="input-group mb-1" for="passwordUser">{{ __('general.Password') }} {{ __('general.Min_04') }} {{ __('general.Min_08') }}</label>
-                <input type="password" name="password" id="passwordUser" class="form-control" aria-label="passwordUser" placeholder="leave blank if you don't change it...">
+                <label class="input-group mb-1" for="userPassword">{{ __('general.Password') }} {{ __('general.Min_04') }}</label>
+                <input type="password" name="password" id="userPassword" class="form-control" aria-label="userPassword" placeholder="{{ __('general.Leave_Blank') }}">
             </div>
 
             <div class="col-sm-2 mb-4">
-                <label class="input-group mb-1" for="unitStatus">{{ __('general.Status') }}</label>
-                <select class="form-select" name="status" id="unitStatus" aria-label="unitStatus" required>
+                <label class="input-group mb-1" for="userStatus">{{ __('general.Status') }}</label>
+                <select class="form-select" name="status" id="userStatus" aria-label="userStatus" required>
                     <option value="{{ $users->status }}" selected>{{ $users->status }}</option>
                     <option value="Active">{{ __('Active') }}</option>
                     <option value="Inactive">{{ __('Inactive') }}</option>

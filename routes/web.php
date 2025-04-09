@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\LanguagesController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\CompaniesController;
@@ -12,6 +14,7 @@ use App\Http\Controllers\LabelsController;
 use App\Http\Controllers\PrintLabelsController;
 use App\Http\Controllers\UnitsController;
 use App\Http\Controllers\UsersController;
+use App\Http\Controllers\UserActionsController;
 
 /*Route::get('/', function () {
     return view('home');
@@ -35,6 +38,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/documentation', function () { return view('documentation');});
     Route::get('/description', function () { return view('description');});
 
+    //Home
+    Route::post('updateuser', [HomeController::class, 'updateUser'])->name('updateUser');
+
     //Users
     Route::resource('user', 'App\Http\Controllers\UsersController');
     Route::post('user_mass_destroy', [UsersController::class, 'massDestroy'])->name('user.mass_destroy');
@@ -51,6 +57,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/getitemdetails/{id}', [ItemsController::class, 'getItemDetails']);
     Route::post('newgroup', [ItemsController::class, 'itemGroupStore'])->name('itemGroup.store');
     Route::get('/item/{id}/copy', [ItemsController::class, 'copyItem'])->name('item.copy');
+    Route::post('/items/import', [ItemsController::class, 'importItems'])->name('items.import');
+    Route::get('/items/template', [ItemsController::class, 'downloadTemplate'])->name('items.template');
 
     //ItemLocation
     Route::resource('itemlocation', 'App\Http\Controllers\ItemLocationsController');
@@ -75,6 +83,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/labels', [PrintLabelsController::class, 'getLabels']);
     Route::post('/saveLabelConfig', [PrintLabelsController::class, 'saveLabelConfig'])->name('saveLabelConfig');
     Route::get('/printlabel/{id}/export', [PrintLabelsController::class, 'exportToPDF'])->name('printlabel.export');
+
+    Route::resource('useraction', 'App\Http\Controllers\UserActionsController');
+    Route::post('useraction_mass_destroy', ['uses' => 'App\Http\Controllers\UserActionsController@massDestroy', 'as' => 'useraction.mass_destroy']);
+    Route::get('useraction_deleteall', [UserActionsController::class, 'DeleteAll'])->name('useraction.DeleteAll');
 
     //Setting-Commands
     Route::post('cacheclear', function () {

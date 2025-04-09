@@ -11,6 +11,13 @@ class Setting extends Model
     protected $table = 'settings';
     protected $fillable = ['appname', 'license', 'imgheight', 'imgwidth', 'sitepath', 'showdoc', 'showdescr', 'googleanalyticstatus', 'googleanalytic', 'menustylesheetshowstatus', 'menustylesheetshow', 'menustylesheetnotshow', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Setting::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function settingUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

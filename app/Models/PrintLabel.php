@@ -14,6 +14,13 @@ class PrintLabel extends Model
     protected $table = 'print_labels';
     protected $fillable = ['item_id', 'label_id', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        PrintLabel::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function printLabelUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

@@ -43,13 +43,13 @@
             </div>
 
             <div class="col-sm-3 mb-4">
-                <label class="input-group mb-1" for="passwordUser">{{ __('general.Password') }} {{ __('general.Min_08') }}</label>
-                <input type="password" name="password" minlength="4" maxlength="100" pattern="^\S+$" title="{{ __('general.One_Word') }}" id="passwordUser" class="form-control" aria-label="passwordUser" required>
+                <label class="input-group mb-1" for="userPassword">{{ __('general.Password') }}</label>
+                <input type="password" name="password" minlength="4" maxlength="100" pattern="^\S+$" title="{{ __('general.One_Word') }}" id="userPassword" class="form-control" aria-label="userPassword" required>
             </div>
 
             <div class="col-sm-2 mb-4">
-                <label class="input-group mb-1" for="unitStatus">{{ __('general.Status') }}</label>
-                <select class="form-select" name="status" id="unitStatus" aria-label="unitStatus" required>
+                <label class="input-group mb-1" for="userStatus">{{ __('general.Status') }}</label>
+                <select class="form-select" name="status" id="userStatus" aria-label="userStatus" required>
                     <option value="Active">{{ __('Active') }}</option>
                     <option value="Inactive">{{ __('Inactive') }}</option>
                 </select>

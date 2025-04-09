@@ -18,25 +18,26 @@
         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($companies) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr class="text-bg-secondary">
-                    <th>{{ __('Company') }}</th>
-                    <th>{{ __('VAT No.') }}</th>
-                    <th>{{ __('CUI') }}</th>
-                    <th>{{ __('CIF') }}</th>
-                    <!-- <th>{{ __('Phone Number') }}</th>
-                    <th>{{ __('Country') }}</th>
-                    <th>{{ __('City') }}</th>
-                    <th>{{ __('ZIP') }}</th>
-                    <th>{{ __('Email') }}</th>
-                    <th>{{ __('County/Area') }}</th>
-                    <th>{{ __('Address') }}</th>
-                    <th>{{ __('Bank Name') }}</th>
-                    <th>{{ __('Bank Account') }}</th>
-                    <th>{{ __('Website') }}</th> -->
-                    <th>{{ __('Curency') }}</th>
-                    <th>{{ __('Status') }}</th>                    
-                    <th>{{ __('Created By') }}</th>
-                    <th>{{ __('Updated By') }}</th>
-                    <th>{{__('Options') }}</th>
+                    <th>{{ __('general.ID') }}</th>
+                    <th>{{ __('general.Company') }}</th>
+                    <th>{{ __('general.VAT_Number') }}</th>
+                    <th>{{ __('general.CUI_Number') }}</th>
+                    <th>{{ __('general.CIF_Number') }}</th>
+                    <!-- <th>{{ __('general.Phone_Number') }}</th>
+                    <th>{{ __('general.Country') }}</th>
+                    <th>{{ __('general.City') }}</th>
+                    <th>{{ __('general.ZIP') }}</th>
+                    <th>{{ __('general.Email') }}</th>
+                    <th>{{ __('general.County/Area') }}</th>
+                    <th>{{ __('general.Address') }}</th>
+                    <th>{{ __('general.Bank_Name') }}</th>
+                    <th>{{ __('general.Bank_Account') }}</th>
+                    <th>{{ __('general.Website') }}</th> -->
+                    <th>{{ __('general.Curency') }}</th>
+                    <th>{{ __('general.Status') }}</th>                    
+                    <th>{{ __('general.Created_By') }}</th>
+                    <th>{{ __('general.Updated_By') }}</th>
+                    <th>{{__('general.Options') }}</th>
                 </tr>
             </thead>
             
@@ -45,6 +46,7 @@
                     @foreach ($companies as $company)
                     
                         <tr data-entry-id="{{ $company->id }}">
+                            <td>{{ $company->id }}</td>
                             <td>{{ $company->name }}</td>
                             <td>{{ $company->vatnr }}</td>
                             <td>{{ $company->cuinr }}</td>

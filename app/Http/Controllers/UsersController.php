@@ -104,18 +104,31 @@ class UsersController extends Controller
     public function update(Request $request, string $id)
     {
         //
+        $passwordcheck = Request::get('password');
+        //dd($passwordcheck);
 
-        $user = User::where('id', $id)->update([
-            'role_id' => Request::get('role_id'),
-            'name' => Request::get('name'),
-            'username' => Request::get('username'),
-            'email' => Request::get('email'),
-            'status' => Request::get('status'),
-            'password' => Hash::make(Request::get('password')),
-            'updated_by' => Auth::user()->id,
-        ]);
+        if (!$passwordcheck) {
+                $user = User::where('id', $id)->update([
+                'role_id' => Request::get('role_id'),
+                'name' => Request::get('name'),
+                'username' => Request::get('username'),
+                'email' => Request::get('email'),
+                'status' => Request::get('status'),
+                'updated_by' => Auth::user()->id,
+            ]);
+        }else{
+            $user = User::where('id', $id)->update([
+                'role_id' => Request::get('role_id'),
+                'name' => Request::get('name'),
+                'username' => Request::get('username'),
+                'email' => Request::get('email'),
+                'status' => Request::get('status'),
+                'password' => Hash::make(Request::get('password')),
+                'updated_by' => Auth::user()->id,
+            ]);
+        }
 
-        return redirect()->route('user.index')->with('success', __('general.Record_Saved'));
+        return redirect()->route('user.index')->with('success', __('general.Record_Updated'));
     }
 
     /**

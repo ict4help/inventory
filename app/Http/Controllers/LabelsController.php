@@ -87,8 +87,35 @@ class LabelsController extends Controller
         $label = Label::findOrFail($id);
 
         // Create a duplicate
-        $newLabel = $label->replicate();
-        $newLabel->save();
+        //$newLabel = $label->replicate();
+        //$newLabel->save();
+
+        // Create a duplicate
+        $maxid = Label::orderBy('id', 'desc')->max('id');
+        $label_name = $label->lname . '_copied' . $maxid;
+        $created_by = auth()->id();
+
+        Label::create([
+            'lname' => $label_name,
+            'lstart' => $label->lstart,
+            'lend' => $label->lend,
+            'lmeasure' => $label->lmeasure,
+            'lheight' => $label->lheight,
+            'lwidth' => $label->lwidth,
+            'lsbottom' => $label->lsbottom,
+            'lsleft' => $label->lsleft,
+            'pheight' => $label->pheight,
+            'pwidth' => $label->pwidth,
+            'padtop' => $label->padtop,
+            'padbottom' => $label->padbottom,
+            'padleft' => $label->padleft,
+            'padright' => $label->padright,
+            'status' => $label->status,
+            'created_by' => $created_by,
+            'updated_by' => $created_by,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
 
         return redirect()->back()->with('success', __('general.Record_Copied'));
     }

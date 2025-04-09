@@ -100,7 +100,8 @@ class UnitsController extends Controller
         //$newUnit->save();
 
         // Create a duplicate
-        $unitname = $unit->unitname . '_copied';
+        $maxid = Unit::orderBy('id', 'desc')->max('id');
+        $unitname = $unit->unitname . '_copied' . $maxid;
         $created_by = auth()->id();
 
         Unit::create([

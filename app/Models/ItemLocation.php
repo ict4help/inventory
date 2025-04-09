@@ -12,6 +12,13 @@ class ItemLocation extends Model
     protected $table = 'itemlocations';
     protected $fillable = ['itemlocation_name', 'status', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        ItemLocation::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function itemlocationUserName()
     {
         return $this->belongsTo(User::class, 'created_by');
