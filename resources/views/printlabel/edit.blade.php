@@ -224,11 +224,9 @@
           .catch(error => console.error("Error saving label configuration:", error));
     }
 </script>
-
 @else
     <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
-        Forbidden access to this page. Please contact the Admin!
+    {{ __('general.Forbiden_access') }}
     </div>
 @endif
-
 @stop

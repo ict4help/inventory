@@ -76,6 +76,10 @@ return [
     'Updated_At' => 'Actualizat la',
     'Leave_Blank' => 'Nu completa nimic daca nu modifici...',
 
+    //Dashboard-Home
+    'Item_Count_by_Location' => 'Produse in locatii',
+    'Item_Count_by_Group' => 'Produse in grupuri',
+
     //Menu
     'Menu' => "Meniu",
     'Dashboard' => "Dashboard",

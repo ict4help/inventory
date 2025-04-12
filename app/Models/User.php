@@ -75,6 +75,13 @@ class User extends Authenticatable
         return $this->belongsTo(User::class, 'updated_by');
     }
 
+    public static function isSuperAdmin() {
+
+        $userperm = User::where('id', Auth::user()->id)->where('role_id', 0)->value('id');
+
+        return $userperm == Auth::user()->id;
+    }
+
     public static function isAdmin() {
 
         $userperm = User::where('id', Auth::user()->id)->where('role_id', 1)->value('id');

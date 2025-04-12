@@ -4,7 +4,7 @@
 
 <?php use App\Models\User;?>
 
-@if(User::isUser() OR User::isAdmin())
+@if(User::isAdmin())
 
 <title>{{ __('general.User') }}  {{ __('general.View') }}</title>
 
@@ -68,7 +68,7 @@
 </div>
 @else
     <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
-    Forbiden access on this page. Please contact the SuperAdmin!
+    {{ __('general.Forbiden_access') }}
     </div>
 @endif
 @stop

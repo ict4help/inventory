@@ -75,6 +75,10 @@ return [
     'Updated_At' => 'Updated At',
     'Leave_Blank' => 'Leave blank if you do not change it...',
 
+    //Dashboard-Home
+    'Item_Count_by_Location' => 'Item Count by Location',
+    'Item_Count_by_Group' => 'Item Count by Group',
+
     //Menu
     'Menu' => "Menu",
     'Dashboard' => "Dashboard",

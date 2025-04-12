@@ -59,7 +59,7 @@
 </div>
 @else
     <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
-    {{__('Forbiden_access')}}
+    {{ __('general.Forbiden_access') }}
     </div>
 @endif
 @stop

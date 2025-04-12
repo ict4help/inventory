@@ -4,7 +4,7 @@
 
 <?php use App\Models\User;?>
 
-@if(User::isUser() OR User::isAdmin())
+@if(User::isAdmin())
 
 <title>{{ __('general.User') }}</title>
 

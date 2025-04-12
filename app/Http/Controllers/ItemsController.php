@@ -171,9 +171,10 @@ class ItemsController extends Controller
         //$newItem->save();
 
         // Create a duplicate
-        $item_name = $item->item_name . '_copied';
-        $item_code = $item->item_code . '_copied';
-        $item_serial = $item->item_serial . '_copied';
+        $maxid = Item::orderBy('id', 'desc')->max('id');
+        $item_name = $item->item_name . '_copied' . $maxid;
+        $item_code = $item->item_code . '_copied' . $maxid;
+        $item_serial = $item->item_serial . '_copied' . $maxid;
         $created_by = auth()->id();
 
         Item::create([

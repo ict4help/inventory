@@ -40,14 +40,16 @@ class HomeController extends Controller
         $groupscount = Group::orderBy('id', 'desc')->count();
         $labels = Label::orderBy('id', 'desc')->get()->take(6);
         $labelscount = Label::orderBy('id', 'desc')->count();
-        $itemlocations = ItemLocation::orderBy('id', 'desc')->get();
+        $itemlocations = ItemLocation::orderBy('id', 'desc')->get()->take(6);
         $itemlocationscount = ItemLocation::orderBy('id', 'desc')->count();
+        $companiescount = Company::orderBy('id', 'desc')->get()->count();
+        $userscount = User::orderBy('id', 'desc')->get()->count();
         $iconview = DB::table('icons')->value('icon_view');
         $iconedit = DB::table('icons')->value('icon_edit');
         $icondelete = DB::table('icons')->value('icon_delete');
         //dd($items);
 
-        return view('home', compact('items', 'itemscount', 'groups', 'groupscount', 'labels', 'labelscount', 'itemlocations', 'itemlocationscount', 'iconview', 'iconedit', 'icondelete'));
+        return view('home', compact('items', 'itemscount', 'groups', 'groupscount', 'labels', 'labelscount', 'itemlocations', 'itemlocationscount', 'companiescount', 'userscount', 'iconview', 'iconedit', 'icondelete'));
     }
 
     /**

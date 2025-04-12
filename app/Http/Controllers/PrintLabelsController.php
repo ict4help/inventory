@@ -242,7 +242,7 @@ class PrintLabelsController extends Controller
             'printLabel', 'fields', 'lstart', 'lend',
             'labelWidth', 'labelHeight', 'labelSpaceBottom', 'labelSpaceLeft', 'pageWidth', 'pageHeight',
             'paddingTop', 'paddingBottom', 'paddingLeft', 'paddingRight'
-        ))
+        ));
 
         return $pdf->download('Label_' . $id . '.pdf');
         //return $pdf->stream();

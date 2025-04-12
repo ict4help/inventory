@@ -1,5 +1,5 @@
 <div class="row p-3">
-    <table id="exampleItem" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($items) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
+    <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($items) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
         <thead>
             <tr class="text-bg-secondary">
                 <th>{{ __('general.Name') }}</th>

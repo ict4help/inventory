@@ -55,7 +55,7 @@
     </div>
 </div>
 @else
-    <div class="badge col-md-12">
+    <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
     {{ __('general.Forbiden_access') }}
     </div>
 @endif

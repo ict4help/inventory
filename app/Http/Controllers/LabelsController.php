@@ -130,6 +130,6 @@ class LabelsController extends Controller
 
         $labels->delete();
 
-        return redirect()->route('label.index')->with('success', __('general.Record_Deleted'));
+        return redirect()->back()->with('success', __('general.Record_Deleted'));
     }
 }

@@ -1,81 +1,128 @@
 @extends('layouts.app')
 
 @section('content')
-<?php
-use App\Models\Item;
-?>
+
 <div class="container-fluid">
-    <div class="row justify-content-center p-2 mt-4">
-        <div class="card col-sm-4 col-md-2 bg-dark text-white p-2 ms-2 mb-2" style="height: 4rem;">
-            <a href="{{route('item.index')}}" class="text-white">
-                <div class="card-header">
-                    <div class="float-start">{{ __('general.Items') }}</div><span><div class="float-end">{{$itemscount}}</div></span>
-                </div>
-            </a>
+    <div class="row">
+        <div class="row justify-content-center p-2">
+                    <div class="card col-sm-6 col-md-2 bg-dark text-white" style="height: 4rem;">
+                        <a href="{{route('item.index')}}" class="text-white p-2" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
+                            <div class="card-header">
+                                <div class="float-start">{{ __('general.Items') }}</div><span><div class="float-end">{{$itemscount}}</div></span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="card col-sm-6 col-md-2 bg-dark text-white" style="height: 4rem;">
+                        <a href="{{route('group.index')}}" class="text-white p-2" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
+                            <div class="card-header">
+                                <div class="float-start">{{ __('general.Groups') }}</div><span><div class="float-end">{{$groupscount}}</div></span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="card col-sm-6 col-md-2 bg-dark text-white" style="height: 4rem;">
+                        <a href="{{route('itemlocation.index')}}" class="text-white p-2" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
+                            <div class="card-header">
+                                <div class="float-start">{{ __('general.Locations') }}</div><span><div class="float-end">{{$itemlocationscount}}</div></span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="card col-sm-6 col-md-2 bg-dark text-white" style="height: 4rem;">
+                        <a href="{{route('label.index')}}" class="text-white p-2" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
+                            <div class="card-header">
+                                <div class="float-start">{{ __('general.Labels') }}</div><span><div class="float-end">{{$labelscount}}</div></span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="card col-sm-6 col-md-2 bg-dark text-white" style="height: 4rem;">
+                        <a href="{{route('company.index')}}" class="text-white p-2" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
+                            <div class="card-header">
+                                <div class="float-start">{{ __('general.Companies') }}</div><span><div class="float-end">{{$companiescount}}</div></span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="card col-sm-6 col-md-2 bg-dark text-white" style="height: 4rem;">
+                        <a href="{{route('user.index')}}" class="text-white p-2" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
+                            <div class="card-header">
+                                <div class="float-start">{{ __('general.Users') }}</div><span><div class="float-end">{{$userscount}}</div></span>
+                            </div>
+                        </a>
+                    </div>
         </div>
 
-        <div class="card col-sm-4 col-md-2 bg-dark text-white p-2 ms-2 mb-2" style="height: 4rem;">
-            <a href="{{route('group.index')}}" class="text-white">
-                <div class="card-header">
-                    <div class="float-start">{{ __('general.Groups') }}</div><span><div class="float-end">{{$groupscount}}</div></span>
+        <div class="row justify-content-center p-2">
+            <div class="col-sm-6">
+                <!-- Section for Interactive Charts -->
+                <div class="row justify-content-center p-3 mb-4">
+                    <div class="col-sm-12 col-md-8">
+                        <div class="card shadow-lg rounded-3">
+                            <div class="card-header bg-dark text-white">
+                                {{ __('general.Item_Count_by_Location') }}
+                            </div>
+                            <div class="card-body">
+                                <canvas id="itemsChart" style="height: 300px;"></canvas>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </a>
-        </div>
-
-        <div class="card col-sm-4 col-md-2 bg-dark text-white p-2 ms-2 mb-2" style="height: 4rem;">
-            <a href="{{route('itemlocation.index')}}" class="text-white">
-                <div class="card-header">
-                    <div class="float-start">{{ __('general.Locations') }}</div><span><div class="float-end">{{$itemlocationscount}}</div></span>
-                </div>
-            </a>
-        </div>
-
-        <div class="card col-sm-4 col-md-2 bg-dark text-white p-2 ms-2 mb-2" style="height: 4rem;">
-            <a href="{{route('label.index')}}" class="text-white">
-                <div class="card-header">
-                    <div class="float-start">{{ __('general.Labels') }}</div><span><div class="float-end">{{$labelscount}}</div></span>
-                </div>
-            </a>
-        </div>
-    </div>
-
-    <div class="row justify-content-center p-2">
-        <div class="card">
-            <div class="card-header">
-                {{ __('general.Labels') }} {{ __('general.Show_06') }}
             </div>
-            <div class="row justify-content-center p-2 mb-4">
-                @include('label.label_home_page')
-            </div>            
+
+            <div class="col-sm-6">
+                <!-- Section for Interactive Charts -->
+                <div class="row justify-content-center p-3 mb-4">
+                    <div class="col-sm-12 col-md-8">
+                        <div class="card shadow-lg rounded-3">
+                            <div class="card-header bg-dark text-white">
+                                {{ __('general.Item_Count_by_Group') }}
+                            </div>
+                            <div class="card-body">
+                                <canvas id="groupsChart" style="height: 300px;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-    </div>
 
-    <div class="row justify-content-center p-2">
-    @if (count($itemlocations) > 0)
-        @foreach ($itemlocations as $itemlocation)
-            @php                
-                $countitems = Item::where('location_id', $itemlocation->id)->count();
-            @endphp            
-            <div class="card shadow ms-3 mb-3" style="width: 25rem; height: 5rem;">
-                <div class="card-header bg-dark">
-                </div>
-                <div class="card-body text-center">
-                    <i class="bi bi-geo-alt float-start fs-2"></i>
-                    <a href="{{ route('itemlocation.edit',[$itemlocation->id]) }}" class="text-dark fs-4" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">{{$itemlocation->itemlocation_name}}</a>
-                    <div class="float-end fs-4 text-success">{{$countitems}}</div>
+        <div class="row justify-content-center p-2">
+            <div class="col-sm-12 col-md-6">
+                <div class="card shadow-lg">
+                    <div class="card-header bg-dark text-white">
+                        {{ __('general.Labels') }} {{ __('general.Show_06') }}
+                    </div>
+                    <div class="row justify-content-center p-2 mb-4">
+                        @include('label.label_home_page')
+                    </div>            
                 </div>
             </div>
-        @endforeach
-    @else
-    @endif
-    </div>
 
-    <div class="row justify-content-center p-2">
-        <div class="card p-4">
-            <div class="card-header">
-                {{ __('general.Items') }} {{ __('general.Show_20') }}
+            <div class="col-sm-12 col-md-6">
+                <div class="card shadow-lg">
+                    <div class="card-header bg-dark text-white">
+                        {{ __('general.Location') }} {{ __('general.Show_06') }}
+                    </div>
+                    <div class="row justify-content-center p-2 mb-4"> 
+                        @include('itemlocation.itemlocation_home_page')
+                    </div>
+                </div>
             </div>
-                @include('item.item_home_page')
+        </div>
+
+        <div class="row justify-content-center p-2">
+            <div class="col">
+                <div class="card shadow-lg p-4">
+                    <div class="card-header bg-dark text-white">
+                        {{ __('general.Items') }} {{ __('general.Show_20') }}
+                    </div>
+                    <div class="card-body">
+                        @include('item.item_home_page')
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -98,4 +145,7 @@ use App\Models\Item;
 
 });
 </script>
+@include('itemlocation.itemlocation_chart_home_page')
+@include('group.group_chart_home_page')
 @endsection
+

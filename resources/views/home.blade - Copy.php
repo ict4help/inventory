@@ -7,7 +7,7 @@ use App\Models\Item;
 <div class="container-fluid">
     <div class="row justify-content-center p-2 mt-4">
         <div class="card col-sm-4 col-md-2 bg-dark text-white p-2 ms-2 mb-2" style="height: 4rem;">
-            <a href="{{route('item.index')}}" class="text-white">
+            <a href="{{route('item.index')}}" class="text-white" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
                 <div class="card-header">
                     <div class="float-start">{{ __('general.Items') }}</div><span><div class="float-end">{{$itemscount}}</div></span>
                 </div>
@@ -15,7 +15,7 @@ use App\Models\Item;
         </div>
 
         <div class="card col-sm-4 col-md-2 bg-dark text-white p-2 ms-2 mb-2" style="height: 4rem;">
-            <a href="{{route('group.index')}}" class="text-white">
+            <a href="{{route('group.index')}}" class="text-white" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
                 <div class="card-header">
                     <div class="float-start">{{ __('general.Groups') }}</div><span><div class="float-end">{{$groupscount}}</div></span>
                 </div>
@@ -23,7 +23,7 @@ use App\Models\Item;
         </div>
 
         <div class="card col-sm-4 col-md-2 bg-dark text-white p-2 ms-2 mb-2" style="height: 4rem;">
-            <a href="{{route('itemlocation.index')}}" class="text-white">
+            <a href="{{route('itemlocation.index')}}" class="text-white" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
                 <div class="card-header">
                     <div class="float-start">{{ __('general.Locations') }}</div><span><div class="float-end">{{$itemlocationscount}}</div></span>
                 </div>
@@ -31,7 +31,7 @@ use App\Models\Item;
         </div>
 
         <div class="card col-sm-4 col-md-2 bg-dark text-white p-2 ms-2 mb-2" style="height: 4rem;">
-            <a href="{{route('label.index')}}" class="text-white">
+            <a href="{{route('label.index')}}" class="text-white" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
                 <div class="card-header">
                     <div class="float-start">{{ __('general.Labels') }}</div><span><div class="float-end">{{$labelscount}}</div></span>
                 </div>
