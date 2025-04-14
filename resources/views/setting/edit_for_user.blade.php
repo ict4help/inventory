@@ -8,9 +8,9 @@
 
 <title>{{ __('general.Setting') }}</title>
 
-<div class="shadow p-2 text-start"> 
+<div class="shadow p-2 text-start px-4"> 
 
-<div class="text-left fs-4"><b>{{ __('general.Setting') }} | {{ __('general.Edit') }}</b></div><hr>
+    <div class="text-left fs-4"><b>{{ __('general.Setting') }} | {{ __('general.Edit') }}</b></div><hr>
 
     <div class="row text-center">
         <div class="col-12">

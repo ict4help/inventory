@@ -125,6 +125,7 @@
                                         </li>
                                         <li><hr class="dropdown-divider"></li>
                                         <hr style="height: 25px; background-color: black; border: none; color: black; opacity: 1;">
+                                    </ul>
                                     <ul class="lh-lg p-2">
                                         <li><i class="bi bi-cassette"></i><a href="{{route('item.index')}}" class="ms-2">{{ __('general.Items') }}</a></li>
                                         <li><i class="bi bi-geo-alt"></i><a href="{{route('itemlocation.index')}}" class="ms-2">{{ __('general.Locations') }}</a></li>

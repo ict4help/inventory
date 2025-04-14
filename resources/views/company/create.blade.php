@@ -8,7 +8,7 @@
 
 <title>{{ __('general.Company') }}</title>
 
-<div class="shadow p-2 text-start"> 
+<div class="shadow p-2 text-start px-4"> 
 
 <div class="text-left fs-4"><b>{{ __('general.Company') }} | {{ __('general.Create') }}</b></div><hr>
 

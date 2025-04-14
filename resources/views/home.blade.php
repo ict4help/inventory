@@ -4,54 +4,54 @@
 
 <div class="container-fluid">
     <div class="row">
-        <div class="row justify-content-center p-2">
-                    <div class="card col-sm-6 col-md-2 bg-dark text-white" style="height: 4rem;">
-                        <a href="{{route('item.index')}}" class="text-white p-2" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
-                            <div class="card-header">
-                                <div class="float-start">{{ __('general.Items') }}</div><span><div class="float-end">{{$itemscount}}</div></span>
-                            </div>
-                        </a>
+        <div class="row justify-content-center p-3">
+            <div class="card shadow-lg col-sm-6 col-md-3 ms-3 mb-3" style="height: 8rem;">
+                <a href="{{route('item.index')}}" class="text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
+                    <div class="fs-5 p-4">
+                        <div class="float-start">{{ __('general.Items') }}</div><span><div class="float-end">{{$itemscount}}</div></span>
                     </div>
+                </a><i class="bi bi-cassette text-center fs-1"></i>
+            </div>
 
-                    <div class="card col-sm-6 col-md-2 bg-dark text-white" style="height: 4rem;">
-                        <a href="{{route('group.index')}}" class="text-white p-2" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
-                            <div class="card-header">
-                                <div class="float-start">{{ __('general.Groups') }}</div><span><div class="float-end">{{$groupscount}}</div></span>
-                            </div>
-                        </a>
+            <div class="card shadow-lg col-sm-6 col-md-3 ms-3 mb-3" style="height: 8rem;">
+                <a href="{{route('group.index')}}" class="text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
+                    <div class="fs-5 p-4">
+                        <div class="float-start">{{ __('general.Groups') }}</div><span><div class="float-end">{{$groupscount}}</div></span>
                     </div>
+                </a><i class="bi bi-collection text-center fs-1"></i>
+            </div>
 
-                    <div class="card col-sm-6 col-md-2 bg-dark text-white" style="height: 4rem;">
-                        <a href="{{route('itemlocation.index')}}" class="text-white p-2" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
-                            <div class="card-header">
-                                <div class="float-start">{{ __('general.Locations') }}</div><span><div class="float-end">{{$itemlocationscount}}</div></span>
-                            </div>
-                        </a>
+            <div class="card shadow-lg col-sm-6 col-md-3 ms-3 mb-3" style="height: 8rem;">
+                <a href="{{route('itemlocation.index')}}" class="text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
+                    <div class="fs-5 p-4">
+                        <div class="float-start">{{ __('general.Locations') }}</div><span><div class="float-end">{{$itemlocationscount}}</div></span>
                     </div>
+                </a><i class="bi bi-geo-alt text-center fs-1"></i>
+            </div>
 
-                    <div class="card col-sm-6 col-md-2 bg-dark text-white" style="height: 4rem;">
-                        <a href="{{route('label.index')}}" class="text-white p-2" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
-                            <div class="card-header">
-                                <div class="float-start">{{ __('general.Labels') }}</div><span><div class="float-end">{{$labelscount}}</div></span>
-                            </div>
-                        </a>
+            <div class="card shadow-lg col-sm-6 col-md-3 ms-3 mb-3" style="height: 8rem;">
+                <a href="{{route('label.index')}}" class="text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
+                    <div class="fs-5 p-4">
+                        <div class="float-start">{{ __('general.Labels') }}</div><span><div class="float-end">{{$labelscount}}</div></span>
                     </div>
+                </a><i class="bi bi-tag text-center fs-1"></i>
+            </div>
 
-                    <div class="card col-sm-6 col-md-2 bg-dark text-white" style="height: 4rem;">
-                        <a href="{{route('company.index')}}" class="text-white p-2" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
-                            <div class="card-header">
-                                <div class="float-start">{{ __('general.Companies') }}</div><span><div class="float-end">{{$companiescount}}</div></span>
-                            </div>
-                        </a>
+            <div class="card shadow-lg col-sm-6 col-md-3 ms-3 mb-3" style="height: 8rem;">
+                <a href="{{route('company.index')}}" class="text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
+                    <div class="fs-5 p-4">
+                        <div class="float-start">{{ __('general.Companies') }}</div><span><div class="float-end">{{$companiescount}}</div></span>
                     </div>
+                </a><i class="bi bi-building-check text-center fs-1"></i>
+            </div>
 
-                    <div class="card col-sm-6 col-md-2 bg-dark text-white" style="height: 4rem;">
-                        <a href="{{route('user.index')}}" class="text-white p-2" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
-                            <div class="card-header">
-                                <div class="float-start">{{ __('general.Users') }}</div><span><div class="float-end">{{$userscount}}</div></span>
-                            </div>
-                        </a>
+            <div class="card shadow-lg col-sm-6 col-md-3 ms-3 mb-3" style="height: 8rem;">
+                <a href="{{route('user.index')}}" class="text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
+                    <div class="fs-5 p-4">
+                        <div class="float-start">{{ __('general.Users') }}</div><span><div class="float-end">{{$userscount}}</div></span>
                     </div>
+                </a><i class="bi bi-people text-center fs-1"></i>
+            </div>
         </div>
 
         <div class="row justify-content-center p-2">
@@ -64,7 +64,7 @@
                                 {{ __('general.Item_Count_by_Location') }}
                             </div>
                             <div class="card-body">
-                                <canvas id="itemsChart" style="height: 300px;"></canvas>
+                                <canvas id="itemsChart" style="height: 400px;"></canvas>
                             </div>
                         </div>
                     </div>
@@ -80,7 +80,7 @@
                                 {{ __('general.Item_Count_by_Group') }}
                             </div>
                             <div class="card-body">
-                                <canvas id="groupsChart" style="height: 300px;"></canvas>
+                                <canvas id="groupsChart" style="height: 400px;"></canvas>
                             </div>
                         </div>
                     </div>

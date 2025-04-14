@@ -8,9 +8,9 @@
 
 <title>{{ __('general.Location') }}</title>
 
-<div class="shadow p-2 text-start"> 
+<div class="shadow p-2 text-start px-4"> 
 
-<div class="text-left fs-4"><b>{{ __('general.Location') }} | {{ __('general.Edit') }}</b></div><hr>
+    <div class="text-left fs-4"><b>{{ __('general.Location') }} | {{ __('general.Edit') }}</b></div><hr>
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('itemlocation.update', $itemlocations->id) }}">
     @csrf

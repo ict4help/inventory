@@ -8,9 +8,9 @@
 
 <title>{{ __('general.User') }}</title>
 
-<div class="shadow p-2 mt-4 text-start"> 
+<div class="shadow p-2 mt-4 text-start px-4"> 
 
-<div class="text-left fs-4"><b>{{ __('general.User') }} | {{ __('general.Edit') }}</b></div><hr>
+    <div class="text-left fs-4"><b>{{ __('general.User') }} | {{ __('general.Edit') }}</b></div><hr>
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('user.update', $users->id) }}">
     @csrf

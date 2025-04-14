@@ -8,7 +8,7 @@
 
 <title>{{ __('general.Group') }}</title>
 
-<div class="shadow p-2 text-start"> 
+<div class="shadow p-2 text-start px-4"> 
 
 <div class="text-left fs-4"><b>{{ __('general.Group') }} | {{ __('general.Edit') }}</b></div><hr>
 
