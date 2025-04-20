@@ -113,6 +113,11 @@ return [
     'Item_Sold_To' => "Item Sold To",
     'Item_Sold_Date' => "Item Sold Date",
     'Item_Sold_Price' => "Item Sold Price",
+    'Item_Lenght' => "Item Lenght",
+    'Item_Height' => "Item Height",
+    'Item_Width' => "Item Width",
+    'Item_Weight' => "Item Weight",
+    'Item_Per_Unit' => "Item Per Unit",
     'Items_Imported_Successfully' => 'Items imported successfully!',
     'Upload_Items' => 'Upload Items',
     'Download_Excel_Template' => 'Download Excel Template',
@@ -195,6 +200,7 @@ return [
 
     //Unit
     'Unit' => "Unit",
+    'Unit_Of_Measurement' => 'Unit Of Measurement',
 
     //Unit
     'User' => "User",

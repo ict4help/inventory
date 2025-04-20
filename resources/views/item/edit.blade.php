@@ -100,7 +100,7 @@
                 <textarea type="textarea" name="warranty_details" id="warrantyDetails" class="form-control" aria-label="warrantyDetails" rows="10">{{$items->warranty_details}}</textarea>
             </div>
 
-            <div class="col-sm-6 col-md-4 mb-4">
+            <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-1" for="itemSoldTo">{{ __('general.Item_Sold_To') }}</label>
                 <select class="form-select" name="item_sold_to" id="itemSoldTo" aria-label="itemSoldTo" required="true">
                     <option value="{{$items->item_sold_to}}" selected>{!! $items->itemCompany['name'] ?? ''!!}</option>
@@ -108,28 +108,61 @@
                 </select>
             </div>
 
-            <div class="col-sm-6 col-md-4 mb-4">
+            <div class="col-sm-6 col-md-3 mb-4">
                 <label class="input-group mb-1" for="itemSoldDate">{{ __('general.Item_Sold_Date') }}</label>
                 <input type="date" name="item_sold_date" value="{{$items->item_sold_date}}" id="itemSoldDate" class="form-control" aria-label="itemSoldDate">
             </div>
 
-            <div class="col-sm-6 col-md-4 mb-4">
+            <div class="col-sm-6 col-md-3 mb-4">
                 <label class="input-group mb-1" for="itemSoldPrice">{{ __('general.Item_Sold_Price') }}</label>
                 <input type="number" step="any" min="0" name="item_sold_price" value="{{$items->item_sold_price}}" id="itemSoldPrice" class="form-control" aria-label="itemSoldPrice">
             </div>
 
-            <div class="col-sm-12 mb-4">
-                <label class="input-group mb-1" for="itemNote">{{ __('general.Notes') }} {{ __('general.255_char') }}</label>
-                <textarea type="textarea" name="item_note" id="itemNote" class="form-control" aria-label="itemNote" rows="10">{{$items->item_note}}</textarea>
+            <div class="col-sm-6 col-md-2 mb-4">
+                <label class="input-group mb-1" for="unitMeasurement">{{ __('general.Unit_Of_Measurement') }}</label>
+                <select class="form-select" name="unit_measurement" id="unitMeasurement" aria-label="unitMeasurement" required="true">
+                    <option value="" disabled selected>{{ __('Select...') }}</option>
+                    @foreach($units as $unit) <option value="{{ $unit->id }}">{{ $unit->unitname }}</option>@endforeach
+                </select>
             </div>
 
-            <div class="col-sm-6 col-md-4 mb-4">
+            <div class="col-sm-6 col-md-2 mb-4">
+                <label class="input-group mb-1" for="itemLenght">{{ __('general.Item_Lenght') }}</label>
+                <input type="number" step="any" min="0" name="item_lenght" value="{{$items->item_lenght}}" id="itemLenght" class="form-control" aria-label="itemLenght">
+            </div>
+
+            <div class="col-sm-6 col-md-2 mb-4">
+                <label class="input-group mb-1" for="itemHeight">{{ __('general.Item_Height') }}</label>
+                <input type="number" step="any" min="0" name="item_height" value="{{$items->item_height}}" id="itemHeight" class="form-control" aria-label="itemHeight">
+            </div>
+
+            <div class="col-sm-6 col-md-2 mb-4">
+                <label class="input-group mb-1" for="itemWidth">{{ __('general.Item_Width') }}</label>
+                <input type="number" step="any" min="0" name="item_width" value="{{$items->item_width}}" id="itemWidth" class="form-control" aria-label="itemWidth">
+            </div>
+
+            <div class="col-sm-6 col-md-2 mb-4">
+                <label class="input-group mb-1" for="itemWeight">{{ __('general.Item_Weight') }}</label>
+                <input type="number" step="any" min="0" name="item_weight" value="{{$items->item_weight}}" id="itemWeight" class="form-control" aria-label="itemWeight">
+            </div>
+
+            <div class="col-sm-6 col-md-2 mb-4">
+                <label class="input-group mb-1" for="itemPerUnit">{{ __('general.Item_Per_Unit') }}</label>
+                <input type="number" step="any" min="0" name="item_per_unit" value="{{$items->item_per_unit}}" id="itemPerUnit" class="form-control" aria-label="itemPerUnit">
+            </div>
+
+            <div class="col-sm-6 col-md-2 mb-4">
                 <label class="input-group mb-1" for="statusItem">{{ __('general.Status') }}</label>
                 <select class="form-select" name="status" id="statusItem" aria-label="statusItem" required="true">
                     <option value="{{ $items->status }}" selected>{{ $items->status }}</option>
                     <option value="Active">{{ __('general.Active') }}</option>
                     <option value="Inactive">{{ __('general.Inactive') }}</option>
                 </select>
+            </div>
+
+            <div class="col-sm-12 mb-4">
+                <label class="input-group mb-1" for="itemNote">{{ __('general.Notes') }} {{ __('general.255_char') }}</label>
+                <textarea type="textarea" name="item_note" id="itemNote" class="form-control" aria-label="itemNote" rows="10">{{$items->item_note}}</textarea>
             </div>
 
         </div>

@@ -113,6 +113,11 @@ return [
     'Item_Sold_To' => "Vandut catre",
     'Item_Sold_Date' => "Vandut la data",
     'Item_Sold_Price' => "Vandut cu pretul",
+    'Item_Lenght' => "Lungimea",
+    'Item_Height' => "Inaltimea",
+    'Item_Width' => "Latimea",
+    'Item_Weight' => "Greutatea",
+    'Item_Per_Unit' => "Bucati pe unitate",
     'Items_Imported_Successfully' => 'Produsele au fost importate cu succes!',
     'Upload_Items' => 'Incarca',
     'Download_Excel_Template' => 'Descarca sablon excel',
@@ -195,6 +200,7 @@ return [
 
     //Unit
     'Unit' => "Unitate",
+    'Unit_Of_Measurement' => "Unitate de masura",
 
     //Unit
     'User' => "Utilizator",

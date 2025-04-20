@@ -70,6 +70,11 @@ class ItemsController extends Controller
         $request->item_sold_to = Request::get('item_sold_to');
         $request->item_sold_date = Request::get('item_sold_date');        
         $request->item_sold_price = Request::get('item_sold_price');
+        $request->item_lenght = Request::get('item_lenght'); 
+        $request->item_height = Request::get('item_height'); 
+        $request->item_width = Request::get('item_width'); 
+        $request->item_weight = Request::get('item_weight'); 
+        $request->item_per_unit = Request::get('item_per_unit');
         $request->item_note = Request::get('item_note');        
         $request->status = Request::get('status');        
         $request->created_by = Auth::user()->id;
@@ -149,6 +154,11 @@ class ItemsController extends Controller
         $request->item_sold_to = Request::get('item_sold_to');
         $request->item_sold_date = Request::get('item_sold_date');        
         $request->item_sold_price = Request::get('item_sold_price');
+        $request->item_lenght = Request::get('item_lenght'); 
+        $request->item_height = Request::get('item_height'); 
+        $request->item_width = Request::get('item_width'); 
+        $request->item_weight = Request::get('item_weight'); 
+        $request->item_per_unit = Request::get('item_per_unit');
         $request->item_note = Request::get('item_note');        
         $request->status = Request::get('status');          
         $request->updated_by = Auth::user()->id;
@@ -194,6 +204,11 @@ class ItemsController extends Controller
             'item_sold_to' => $item->item_sold_to,
             'item_sold_date' => $item->item_sold_date,
             'item_sold_price' => $item->item_sold_price,
+            'item_lenght' => $item->item_lenght,
+            'item_height' => $item->item_height,
+            'item_width' => $item->item_width,
+            'item_weight' => $item->item_weight,
+            'item_per_unit' => $item->item_per_unit,
             'item_note' => $item->item_note,
             'status' => $item->status,
             'created_by' => $created_by,

@@ -10,7 +10,7 @@ class Item extends Model
 {
     //
     protected $table = 'items';
-    protected $fillable = ['item_name', 'item_code', 'item_serial', 'item_description', 'item_producer', 'price', 'unit_id', 'group_id', 'location_id', 'warranty', 'warranty_lifetime', 'warranty_expires', 'warranty_details', 'item_sold_to', 'item_sold_date', 'item_sold_price', 'item_note', 'status', 'created_by', 'updated_by'];
+    protected $fillable = ['item_name', 'item_code', 'item_serial', 'item_description', 'item_producer', 'price', 'unit_id', 'group_id', 'location_id', 'warranty', 'warranty_lifetime', 'warranty_expires', 'warranty_details', 'item_sold_to', 'item_sold_date', 'item_sold_price', 'item_lenght', 'item_height', 'item_width', 'item_weight', 'item_per_unit', 'item_note', 'status', 'created_by', 'updated_by'];
 
     public static function boot()
     {
