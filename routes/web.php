@@ -84,6 +84,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/saveLabelConfig', [PrintLabelsController::class, 'saveLabelConfig'])->name('saveLabelConfig');
     Route::get('/printlabel/{id}/export', [PrintLabelsController::class, 'exportToPDF'])->name('printlabel.export');
 
+    //UserAction
     Route::resource('useraction', 'App\Http\Controllers\UserActionsController');
     Route::post('useraction_mass_destroy', ['uses' => 'App\Http\Controllers\UserActionsController@massDestroy', 'as' => 'useraction.mass_destroy']);
     Route::get('useraction_deleteall', [UserActionsController::class, 'DeleteAll'])->name('useraction.DeleteAll');

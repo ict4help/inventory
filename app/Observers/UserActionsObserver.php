@@ -4,7 +4,6 @@ namespace App\Observers;
 
 use Auth;
 use App\Models\UserAction;
-use App\Application;
 use Request;
 
 class UserActionsObserver
