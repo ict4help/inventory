@@ -24,12 +24,33 @@ class ItemsController extends Controller
     public function index()
     {
         //
-        $items = Item::orderBy('id', 'desc')->get();
+        $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $items_Active  = Item::where('status', 'Active')->orderBy('id', 'asc')->count();
+        $items_Inactive  = Item::where('status', 'Inactive')->orderBy('id', 'asc')->count();
+
         $iconview = DB::table('icons')->value('icon_view');
         $iconedit = DB::table('icons')->value('icon_edit');
         $icondelete = DB::table('icons')->value('icon_delete');
 
-        return view('item.index', compact('items', 'iconview', 'iconedit', 'icondelete'));
+        return view('item.index', compact('items', 'items_Active', 'items_Inactive', 'iconview', 'iconedit', 'icondelete'));
+    }
+
+    /**
+     * Display a listing of the resource by selection.
+     */
+    public function indexSelection(Request $request)
+    {
+        //
+        $items_Selection = Request::get('selection');
+        $items = Item::where('status', $items_Selection)->orderBy('id', 'desc')->get();
+        $items_Active  = Item::where('status', 'Active')->orderBy('id', 'asc')->count();
+        $items_Inactive  = Item::where('status', 'Inactive')->orderBy('id', 'asc')->count();
+
+        $iconview = DB::table('icons')->value('icon_view');
+        $iconedit = DB::table('icons')->value('icon_edit');
+        $icondelete = DB::table('icons')->value('icon_delete');
+
+        return view('item.index', compact('items', 'items_Active', 'items_Inactive', 'iconview', 'iconedit', 'icondelete'));
     }
 
     /**
@@ -70,11 +91,15 @@ class ItemsController extends Controller
         $request->item_sold_to = Request::get('item_sold_to');
         $request->item_sold_date = Request::get('item_sold_date');        
         $request->item_sold_price = Request::get('item_sold_price');
+        $request->unit_measurement = Request::get('unit_measurement');
         $request->item_lenght = Request::get('item_lenght'); 
         $request->item_height = Request::get('item_height'); 
         $request->item_width = Request::get('item_width'); 
         $request->item_weight = Request::get('item_weight'); 
         $request->item_per_unit = Request::get('item_per_unit');
+        $request->item_reservation = Request::get('item_reservation'); 
+        $request->item_requirement = Request::get('item_requirement');
+        $request->stock_alert = Request::get('stock_alert');
         $request->item_note = Request::get('item_note');        
         $request->status = Request::get('status');        
         $request->created_by = Auth::user()->id;
@@ -154,11 +179,15 @@ class ItemsController extends Controller
         $request->item_sold_to = Request::get('item_sold_to');
         $request->item_sold_date = Request::get('item_sold_date');        
         $request->item_sold_price = Request::get('item_sold_price');
+        $request->unit_measurement = Request::get('unit_measurement');
         $request->item_lenght = Request::get('item_lenght'); 
         $request->item_height = Request::get('item_height'); 
         $request->item_width = Request::get('item_width'); 
         $request->item_weight = Request::get('item_weight'); 
         $request->item_per_unit = Request::get('item_per_unit');
+        $request->item_reservation = Request::get('item_reservation'); 
+        $request->item_requirement = Request::get('item_requirement');
+        $request->stock_alert = Request::get('stock_alert');
         $request->item_note = Request::get('item_note');        
         $request->status = Request::get('status');          
         $request->updated_by = Auth::user()->id;
@@ -204,11 +233,15 @@ class ItemsController extends Controller
             'item_sold_to' => $item->item_sold_to,
             'item_sold_date' => $item->item_sold_date,
             'item_sold_price' => $item->item_sold_price,
+            'unit_measurement' => $item->unit_measurement,
             'item_lenght' => $item->item_lenght,
             'item_height' => $item->item_height,
             'item_width' => $item->item_width,
             'item_weight' => $item->item_weight,
             'item_per_unit' => $item->item_per_unit,
+            'item_reservation' => $item->item_reservation,
+            'item_requirement' => $item->item_requirement,
+            'stock_alert' => $item->stock_alert,
             'item_note' => $item->item_note,
             'status' => $item->status,
             'created_by' => $created_by,

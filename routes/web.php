@@ -59,6 +59,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/item/{id}/copy', [ItemsController::class, 'copyItem'])->name('item.copy');
     Route::post('/items/import', [ItemsController::class, 'importItems'])->name('items.import');
     Route::get('/items/template', [ItemsController::class, 'downloadTemplate'])->name('items.template');
+    Route::get('/itemSelection', [ItemsController::class, 'indexSelection'])->name('item.indexSelection');
 
     //ItemLocation
     Route::resource('itemlocation', 'App\Http\Controllers\ItemLocationsController');

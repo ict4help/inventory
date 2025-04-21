@@ -28,7 +28,7 @@
                         <th>{{ __('general.Model_Rec_ID') }}</th>
                         <th>{{ __('general.Record_IP') }}</th>
                         <th>{{ __('general.Created_At') }}</th>
-                        
+                        <th>{{ __('general.Options') }}</th>
                     </tr>
                 </thead>
                 
@@ -44,7 +44,15 @@
                                 <td>{{ $useraction->model_id }}</td>
                                 <td>{{ $useraction->ip }}</td>
                                 <td>{{ $useraction->created_at }}</td>
-                                
+                                <td>
+                                    <div class="input-group">
+                                        <form method="POST" action="{{ route('useraction.destroy',[$useraction->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
+                                        @csrf
+                                        @method ('DELETE')
+                                        <button class="btn btn-sm btn-outline-danger" type="submit"><div class="{{ $icondelete }}"></div></img></button>
+                                        </form>
+                                    </div>
+                                </td>
                             </tr>
                         @endforeach
                     @else

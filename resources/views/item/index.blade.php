@@ -23,6 +23,7 @@
         </form>
         <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('item.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('general.Create') }} {{ __('general.Item') }}</b></a></button>
     </div><hr>
+    @include('item.index_top')
 
     <div class="p-3">
         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($items) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
@@ -35,6 +36,11 @@
                     <th>{{ __('general.Price') }}</th>
                     <th>{{ __('general.Unit') }}</th>
                     <th>{{ __('general.Group') }}</th>
+                    <th>{{ __('general.Reserved') }}</th>
+                    <th>{{ __('general.Require') }}</th>
+                    <th>{{ __('general.Stock') }}</th>
+                    <th>{{ __('general.Stock_Alert') }}</th>
+                    <th>{{ __('general.Stock_Status') }}</th>
                     <th>{{ __('general.Status') }}</th>
                     <th>{{ __('general.Description') }}</th>
                     <th>{{ __('general.Created_By') }}</th>
@@ -45,15 +51,26 @@
             <tbody>
                 @if (count($items) > 0)
                     @foreach ($items as $item)
-                    
                         <tr data-entry-id="{{ $item->id }}">
                             <td>{{ $item->id }}</td>
-                            <td>{{ $item->item_name }}</td>
+                            <!-- <td>{{ $item->item_name }}</td> -->
+                            <td>{!! Str::limit($item->item_name, 25) !!}</td>
                             <td>{{ $item->item_code }}</td>
                             <td>{{ $item->item_serial }}</td>
                             <td>{{ $item->price }}</td>
                             <td>{!! $item->itemUnit['unitname'] ?? ''!!}</td>
                             <td>{!! $item->itemGroup['group_name'] ?? ''!!}</td>
+                            <td>{{ $item->item_reservation }}</td>
+                            <td>{{ $item->item_requirement }}</td>
+                            <td>{{ $item->item_per_unit }}</td>
+                            <td>{{ $item->stock_alert }}</td>
+                            @if ($item->item_per_unit < $item->stock_alert)
+                            <td class="bg-danger text-white">{{ __('general.Alert') }}</td>
+                            @elseif ($item->item_per_unit - $item->stock_alert == 1)
+                            <td class="bg-warning text-black">{{ __('general.Alert') }}</td>
+                            @else
+                            <td>{{ __('general.OK') }}</td>
+                            @endif
                             <td>{{ $item->status }}</td>
                             <td>{!! Str::limit($item->item_description, 25) !!}</td>
                             <td>{!! $item->itemUserName['name'] ?? ''!!}</td>
