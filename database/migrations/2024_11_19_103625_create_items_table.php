@@ -29,12 +29,12 @@ return new class extends Migration
             $table->string('item_sold_to', 3)->nullable();
             $table->string('item_sold_date', 20)->nullable();
             $table->decimal('item_sold_price', 15, 2)->nullable();
-            $table->string('unit_measurement', 4)
+            $table->string('unit_measurement', 4);
             $table->decimal('item_lenght', 5, 2)->nullable();
             $table->decimal('item_height', 5, 2)->nullable();
             $table->decimal('item_width', 5, 2)->nullable();
             $table->decimal('item_weight', 5, 2)->nullable();
-            $table->decimal('item_per_unit', 10, 2)->nullable();
+            $table->string('item_per_unit', 10)->nullable();
             $table->decimal('item_reservation', 10, 2)->nullable();
             $table->decimal('item_requirement', 10, 2)->nullable();
             $table->decimal('stock_alert', 10, 2)->nullable();

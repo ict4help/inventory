@@ -126,7 +126,9 @@ return [
     'Stock_Status' => 'Stock Status',
     'Stock' => 'Stock',
     'Alert' => 'Alert',
+    'Warning' => 'Warning',
     'OK' => 'OK',
+    'All' => 'All',
     'Items_Imported_Successfully' => 'Items imported successfully!',
     'Upload_Items' => 'Upload Items',
     'Download_Excel_Template' => 'Download Excel Template',
@@ -225,5 +227,13 @@ return [
     'Model_Rec_ID' => 'Model Record ID',
     'Record_IP' => 'Record IP',
     'Change_Password' => 'Change Password',
+
+    //Email Logs
+    'Email_Logs' => 'Email Logs',
+    'Email_To' => 'Email To',
+    'Subject' => 'Subject',
+    'Sent_At' => 'Sent At',
+    'Run_Manually' => 'Run_Manually',
+    'Email_Cron_Info' => 'Add this to your server’s crontab to trigger the scheduler:<br> [* * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1]',
 
 ];

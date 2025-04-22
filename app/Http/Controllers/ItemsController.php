@@ -13,6 +13,8 @@ use App\Models\Company;
 use App\Models\Group;
 use App\Models\Unit;
 use App\Models\ItemLocation;
+use DNS1D;
+use DNS2D;
 use DB;
 use Auth;
 
@@ -21,18 +23,23 @@ class ItemsController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         //
         $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
         $items_Active  = Item::where('status', 'Active')->orderBy('id', 'asc')->count();
         $items_Inactive  = Item::where('status', 'Inactive')->orderBy('id', 'asc')->count();
+        $items_Warning  = Item::where('status', 'Active')->where(function($query) {$query->whereRaw('item_per_unit - stock_alert = 0')->orWhereRaw('item_per_unit - stock_alert = 1');})->orderBy('id', 'asc')->count();
+        $items_Alert  = Item::where('status', 'Active')->whereColumn('item_per_unit', '<', 'stock_alert')->orderBy('id', 'asc')->count();
+        // $items_Alert  = Item::where('status', 'Active')->whereRaw('item_per_unit < stock_alert')->orderBy('id', 'asc')->count(); //works too
 
         $iconview = DB::table('icons')->value('icon_view');
         $iconedit = DB::table('icons')->value('icon_edit');
         $icondelete = DB::table('icons')->value('icon_delete');
 
-        return view('item.index', compact('items', 'items_Active', 'items_Inactive', 'iconview', 'iconedit', 'icondelete'));
+        //dd($items_Warning);
+
+        return view('item.index', compact('items', 'items_Active', 'items_Inactive', 'items_Warning', 'items_Alert', 'iconview', 'iconedit', 'icondelete'));
     }
 
     /**
@@ -41,16 +48,54 @@ class ItemsController extends Controller
     public function indexSelection(Request $request)
     {
         //
-        $items_Selection = Request::get('selection');
-        $items = Item::where('status', $items_Selection)->orderBy('id', 'desc')->get();
-        $items_Active  = Item::where('status', 'Active')->orderBy('id', 'asc')->count();
-        $items_Inactive  = Item::where('status', 'Inactive')->orderBy('id', 'asc')->count();
+        $items_Selection = Request::get('selection'); // This gets the value of 'selection' from the form submission
+        // Check if the selection is set to "Warning"
+        if ($items_Selection === __('general.Warning')) {
+            // Adjust the query based on the 'selection' condition
+            $items = Item::where(function ($query) {
+                $query->whereRaw('item_per_unit - stock_alert = 0')
+                      ->orWhereRaw('item_per_unit - stock_alert = 1');
+            })->get();
+            $items_Active  = Item::where('status', 'Active')->orderBy('id', 'asc')->count();
+            $items_Inactive  = Item::where('status', 'Inactive')->orderBy('id', 'asc')->count();
+            $items_Warning  = Item::where('status', 'Active')->where(function($query) {$query->whereRaw('item_per_unit - stock_alert = 0')->orWhereRaw('item_per_unit - stock_alert = 1');})->orderBy('id', 'asc')->count();
+            $items_Alert  = Item::where('status', 'Active')->whereColumn('item_per_unit', '<', 'stock_alert')->orderBy('id', 'asc')->count();
+            // $items_Alert  = Item::where('status', 'Active')->whereRaw('item_per_unit < stock_alert')->orderBy('id', 'asc')->count(); //works too
+            $iconview = DB::table('icons')->value('icon_view');
+            $iconedit = DB::table('icons')->value('icon_edit');
+            $icondelete = DB::table('icons')->value('icon_delete');
 
-        $iconview = DB::table('icons')->value('icon_view');
-        $iconedit = DB::table('icons')->value('icon_edit');
-        $icondelete = DB::table('icons')->value('icon_delete');
+            return view('item.index', compact('items', 'items_Active', 'items_Inactive', 'items_Warning', 'items_Alert', 'iconview', 'iconedit', 'icondelete'));
+        }elseif ($items_Selection === __('general.Alert')) {
+            // Adjust the query based on the 'selection' condition
+            $items = Item::where(function ($query) {
+            $query->whereColumn('item_per_unit', '<', 'stock_alert');})->get();
+            $items_Active  = Item::where('status', 'Active')->orderBy('id', 'asc')->count();
+            $items_Inactive  = Item::where('status', 'Inactive')->orderBy('id', 'asc')->count();
+            $items_Warning  = Item::where('status', 'Active')->where(function($query) {$query->whereRaw('item_per_unit - stock_alert = 0')->orWhereRaw('item_per_unit - stock_alert = 1');})->orderBy('id', 'asc')->count();
+            $items_Alert  = Item::where('status', 'Active')->whereColumn('item_per_unit', '<', 'stock_alert')->orderBy('id', 'asc')->count();
+            // $items_Alert  = Item::where('status', 'Active')->whereRaw('item_per_unit < stock_alert')->orderBy('id', 'asc')->count(); //works too
 
-        return view('item.index', compact('items', 'items_Active', 'items_Inactive', 'iconview', 'iconedit', 'icondelete'));
+            $iconview = DB::table('icons')->value('icon_view');
+            $iconedit = DB::table('icons')->value('icon_edit');
+            $icondelete = DB::table('icons')->value('icon_delete');
+
+            return view('item.index', compact('items', 'items_Active', 'items_Inactive', 'items_Warning', 'items_Alert', 'iconview', 'iconedit', 'icondelete'));
+        }else{
+            $items = Item::where('status', $items_Selection)->orderBy('id', 'desc')->get();
+            $items_Active  = Item::where('status', 'Active')->orderBy('id', 'asc')->count();
+            $items_Inactive  = Item::where('status', 'Inactive')->orderBy('id', 'asc')->count();
+            $items_Warning  = Item::where('status', 'Active')->where(function($query) {$query->whereRaw('item_per_unit - stock_alert = 0')->orWhereRaw('item_per_unit - stock_alert = 1');})->orderBy('id', 'asc')->count();
+            $items_Alert  = Item::where('status', 'Active')->whereColumn('item_per_unit', '<', 'stock_alert')->orderBy('id', 'asc')->count();
+            // $items_Alert  = Item::where('status', 'Active')->whereRaw('item_per_unit < stock_alert')->orderBy('id', 'asc')->count(); //works too
+
+            $iconview = DB::table('icons')->value('icon_view');
+            $iconedit = DB::table('icons')->value('icon_edit');
+            $icondelete = DB::table('icons')->value('icon_delete');
+
+            return view('item.index', compact('items', 'items_Active', 'items_Inactive', 'items_Warning', 'items_Alert', 'iconview', 'iconedit', 'icondelete'));
+        }
+
     }
 
     /**
@@ -103,6 +148,11 @@ class ItemsController extends Controller
         $request->item_note = Request::get('item_note');        
         $request->status = Request::get('status');        
         $request->created_by = Auth::user()->id;
+
+        //$barcode1d = DNS1D::getBarcodeHTML("$request->item_serial", "C128");
+        //$barcode2d = DNS2D::getBarcodeHTML("$request->item_serial", "QRCODE");
+
+        //dd($barcode1d);
 
         $request->save();
 

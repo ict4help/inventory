@@ -44,12 +44,20 @@ class HomeController extends Controller
         $itemlocationscount = ItemLocation::orderBy('id', 'desc')->count();
         $companiescount = Company::orderBy('id', 'desc')->get()->count();
         $userscount = User::orderBy('id', 'desc')->get()->count();
+
+        $items_All = Item::orderBy('id', 'desc')->count();
+        $items_Active  = Item::where('status', 'Active')->orderBy('id', 'asc')->count();
+        $items_Inactive  = Item::where('status', 'Inactive')->orderBy('id', 'asc')->count();
+        $items_Warning  = Item::where('status', 'Active')->where(function($query) {$query->whereRaw('item_per_unit - stock_alert = 0')->orWhereRaw('item_per_unit - stock_alert = 1');})->orderBy('id', 'asc')->count();
+        $items_Alert  = Item::where('status', 'Active')->whereColumn('item_per_unit', '<', 'stock_alert')->orderBy('id', 'asc')->count();
+        // $items_Alert  = Item::where('status', 'Active')->whereRaw('item_per_unit < stock_alert')->orderBy('id', 'asc')->count(); //works too
+
         $iconview = DB::table('icons')->value('icon_view');
         $iconedit = DB::table('icons')->value('icon_edit');
         $icondelete = DB::table('icons')->value('icon_delete');
         //dd($items);
 
-        return view('home', compact('items', 'itemscount', 'groups', 'groupscount', 'labels', 'labelscount', 'itemlocations', 'itemlocationscount', 'companiescount', 'userscount', 'iconview', 'iconedit', 'icondelete'));
+        return view('home', compact('items', 'itemscount', 'groups', 'groupscount', 'labels', 'labelscount', 'itemlocations', 'itemlocationscount', 'companiescount', 'userscount', 'items_All', 'items_Active', 'items_Inactive', 'items_Warning', 'items_Alert', 'iconview', 'iconedit', 'icondelete'));
     }
 
     /**

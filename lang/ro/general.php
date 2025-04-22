@@ -126,7 +126,9 @@ return [
     'Stock_Status' => 'Stare stoc',
     'Stock' => 'Stoc',
     'Alert' => 'Alerta',
+    'Warning' => 'Avertizare',
     'OK' => 'OK',
+    'All' => 'Toate',
     'Items_Imported_Successfully' => 'Produsele au fost importate cu succes!',
     'Upload_Items' => 'Incarca',
     'Download_Excel_Template' => 'Descarca sablon excel',
@@ -225,5 +227,13 @@ return [
     'Model_Rec_ID' => 'Aplicatie Inreg. ID',
     'Record_IP' => 'Activitate IP',
     'Change_Password' => 'Schimba parola',
+
+    //Email Logs
+    'Email_Logs' => 'Email vizualizare',
+    'Email_To' => 'Email Catre',
+    'Subject' => 'Subiect',
+    'Sent_At' => 'Data trimis ',
+    'Run_Manually' => 'Ruleaza Cron Job Manual',
+    'Email_Cron_Info' => '* * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1',
 
 ];

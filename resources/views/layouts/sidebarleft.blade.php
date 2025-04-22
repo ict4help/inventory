@@ -25,18 +25,18 @@
                 </a>
 
                 <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                    <a class="dropdown-item" href="{{ route('logout') }}"
-                       onclick="event.preventDefault();
-                                     document.getElementById('logout-form').submit();">
-                        {{ __('general.Logout') }}
-                    </a>
-
                     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                         @csrf
                     </form>
                     <button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#profileModal">
                       {{ __('general.Profile') }}
                     </button>
+                    
+                    <a class="dropdown-item" href="{{ route('logout') }}"
+                       onclick="event.preventDefault();
+                                     document.getElementById('logout-form').submit();">
+                        {{ __('general.Logout') }}
+                    </a>
                 </div>
             </div>
             @else
@@ -71,7 +71,8 @@
                 <li><i class="bi bi-tag"></i><a href="{{route('printlabel.index')}}" class="ms-2">{{ __('general.PrintLabels') }}</a></li>
                 <li><hr></li>
                 <li><i class="bi bi-gear"></i><a href="{{route('setting.index')}}" class="ms-2">{{ __('general.Settings') }}</a></li>
-                <li><i class="bi bi-gear"></i><a href="{{route('useraction.index')}}" class="ms-2">{{ __('general.UserAction') }}</a></li>
+                <li><i class="bi bi-person-bounding-box"></i><a href="{{route('useraction.index')}}" class="ms-2">{{ __('general.UserAction') }}</a></li>
+                <li><i class="bi bi-envelope"></i><a href="{{route('email.logs')}}" class="ms-2">{{ __('general.Email_Logs') }}</a></li>
                 <li><hr></li>
                 <li><i class="bi bi-people"></i><a href="{{route('user.index')}}" class="ms-2">{{ __('general.Users') }}</a></li>
                 <hr>

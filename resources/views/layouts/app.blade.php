@@ -107,6 +107,12 @@
                                     <ul class="lh-lg p-2">
                                         <li class="text-center text-white bg-dark">{{ Auth::user()->username }}</li>
                                         <li><hr class="dropdown-divider"></li>
+                                        <li>
+                                            <!-- Button trigger modal -->
+                                            <button type="button" class="col-12 btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#profileModal">
+                                              {{ __('general.Profile') }}
+                                            </button>
+                                        </li>
                                         <li>                                           
                                             <a class="col-12 btn btn-sm btn-outline-success" href="{{ route('logout') }}"
                                                onclick="event.preventDefault();
@@ -116,13 +122,7 @@
                                             <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                                             @csrf
                                             </form>
-                                        </li>
-                                        <li>
-                                            <!-- Button trigger modal -->
-                                            <button type="button" class="col-12 btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#profileModal">
-                                              {{ __('general.Profile') }}
-                                            </button>
-                                        </li>
+                                        </li>                                        
                                         <li><hr class="dropdown-divider"></li>
                                         <hr style="height: 25px; background-color: black; border: none; color: black; opacity: 1;">
                                     </ul>
@@ -136,7 +136,8 @@
                                         <li><i class="bi bi-tag"></i><a href="{{route('printlabel.index')}}" class="ms-2">{{ __('general.PrintLabels') }}</a></li>
                                         <li><hr class="dropdown-divider"></li>
                                         <li><i class="bi bi-gear"></i><a href="{{route('setting.index')}}" class="ms-2">{{ __('general.Settings') }}</a></li>
-                                        <li><i class="bi bi-gear"></i><a href="{{route('useraction.index')}}" class="ms-2">{{ __('general.UserAction') }}</a></li>
+                                        <li><i class="bi bi-person-bounding-box"></i><a href="{{route('useraction.index')}}" class="ms-2">{{ __('general.UserAction') }}</a></li>
+                                        <li><i class="bi bi-envelope"></i><a href="{{route('email.logs')}}" class="ms-2">{{ __('general.Email_Logs') }}</a></li>
                                         <li><hr class="dropdown-divider"></li>
                                         <li><i class="bi bi-people"></i><a href="{{route('user.index')}}" class="ms-2">{{ __('general.Users') }}</a></li>
                                         <li><hr class="dropdown-divider"></li>

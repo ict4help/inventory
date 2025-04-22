@@ -1,13 +1,25 @@
 <div class="hstack gap-3 p-2">
 	<form enctype="multipart/form-data" method="GET" action="{{ route('item.indexSelection') }}">
 		@csrf
-	<input type="text" hidden name="selection" value="{{ __('general.Active') }}" id="selection" class="form-control">
+	<input type="text" hidden name="selection" value="{{ __('general.Active') }}" class="form-control">
 	<input type="submit" class="btn btn-sm text-success" value="{{ __('general.Active') }}"><span class="float-end">{{ $items_Active }}</span>
 	</form>
 	<div class="vr"></div>
 	<form enctype="multipart/form-data" method="GET" action="{{ route('item.indexSelection') }}">
 		@csrf
-	<input type="text" hidden name="selection" value="{{ __('general.Inactive') }}" id="selection" class="form-control">
-	<input type="submit" class="btn btn-sm text-danger" value="{{ __('general.Inactive') }}"><span class="float-end">{{ $items_Inactive }}</span>
+	<input type="text" hidden name="selection" value="{{ __('general.Inactive') }}" class="form-control">
+	<input type="submit" class="btn btn-sm text-secondary" value="{{ __('general.Inactive') }}"><span class="float-end">{{ $items_Inactive }}</span>
+	</form>
+	<div class="vr"></div>
+	<form enctype="multipart/form-data" method="GET" action="{{ route('item.indexSelection') }}">
+		@csrf
+	<input type="text" hidden name="selection" value="{{ __('general.Warning') }}" class="form-control">
+	<input type="submit" class="btn btn-sm text-warning" value="{{ __('general.Warning') }}"><span class="float-end">{{ $items_Warning }}</span>
+	</form>
+	<div class="vr"></div>
+	<form enctype="multipart/form-data" method="GET" action="{{ route('item.indexSelection') }}">
+		@csrf
+	<input type="text" hidden name="selection" value="{{ __('general.Alert') }}" class="form-control">
+	<input type="submit" class="btn btn-sm text-danger" value="{{ __('general.Alert') }}"><span class="float-end">{{ $items_Alert }}</span>
 	</form>
 </div><hr>

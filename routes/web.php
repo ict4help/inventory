@@ -90,6 +90,21 @@ Route::middleware('auth')->group(function () {
     Route::post('useraction_mass_destroy', ['uses' => 'App\Http\Controllers\UserActionsController@massDestroy', 'as' => 'useraction.mass_destroy']);
     Route::get('useraction_deleteall', [UserActionsController::class, 'DeleteAll'])->name('useraction.DeleteAll');
 
+    //Email Log
+    Route::get('/emaillogs', function () {
+        $emaillogs = \App\Models\EmailLog::latest()->take(10)->get();
+        return view('email.email_logs', compact('emaillogs'));
+    })->name('email.logs');
+    Route::get('emailstockalert', function () {
+        if (Auth::user()->role_id == 1) {
+            Artisan::call('check:stock-alerts'); // Run the command
+            // Auth::guard('web')->logout(); // Uncomment this if you want the user to log out after running the command manually
+            return redirect()->back()->with('success', __('general.Completed_With_Success'));
+        }else{
+            return redirect()->back()->with('error', __('general.This_ommand_Is_Prohibited'));
+        }
+    })->middleware(['auth', 'verified'])->name('emailstockalert');
+
     //Setting-Commands
     Route::post('cacheclear', function () {
         if (Auth::user()->role_id == 1) {

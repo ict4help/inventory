@@ -66,8 +66,8 @@
                             <td>{{ $item->stock_alert }}</td>
                             @if ($item->item_per_unit < $item->stock_alert)
                             <td class="bg-danger text-white">{{ __('general.Alert') }}</td>
-                            @elseif ($item->item_per_unit - $item->stock_alert == 1)
-                            <td class="bg-warning text-black">{{ __('general.Alert') }}</td>
+                            @elseif ($item->item_per_unit - $item->stock_alert == 0 OR $item->item_per_unit - $item->stock_alert == 1)
+                            <td class="bg-warning text-black">{{ __('general.Warning') }}</td>
                             @else
                             <td>{{ __('general.OK') }}</td>
                             @endif

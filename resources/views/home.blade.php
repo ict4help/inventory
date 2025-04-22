@@ -3,6 +3,39 @@
 @section('content')
 
 <div class="container-fluid">
+    <h2>📦 Dashboard</h2>
+    <div class="row justify-content-center p-3">
+        <div class="col-sm-6 col-md-2 mb-3">
+            <div class="card border-success">
+                <div class="card-header bg-info text-dark">{{ __('general.All') }} - {{ __('general.Stock') }} <span class="float-end">{{ $items_All }}</span></div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-2 mb-3">
+            <div class="card border-success">
+                <div class="card-header bg-success text-white">{{ __('general.Active') }} - {{ __('general.Stock') }} <span class="float-end">{{ $items_Active }}</span></div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-2 mb-3">
+            <div class="card border-success">
+                <div class="card-header bg-secondary text-white">{{ __('general.Inactive') }} - {{ __('general.Stock') }} <span class="float-end">{{ $items_Inactive }}</span></div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-2 mb-3">
+            <div class="card border-success">
+                <div class="card-header bg-warning text-dark">{{ __('general.Warning') }} - {{ __('general.Stock') }} <span class="float-end">{{ $items_Warning }}</span></div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-2 mb-3">
+            <div class="card border-success">
+                <div class="card-header bg-danger text-white">{{ __('general.Alert') }} - {{ __('general.Stock') }} <span class="float-end">{{ $items_Alert }}</span></div>
+            </div>
+        </div>
+    </div>
+
     <div class="row">
         <div class="row justify-content-center p-3">
             <div class="card shadow-lg col-sm-6 col-md-3 ms-3 mb-3" style="height: 8rem;">
