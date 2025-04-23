@@ -10,7 +10,7 @@
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 
-    <div class="text-left fs-4"><b>{{ __('general.Item')}}</b>
+    <div class="text-left fs-4"><b>📦 {{ __('general.Item')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
         <form action="{{ route('items.import') }}" method="POST" enctype="multipart/form-data" class="d-inline">
             @csrf

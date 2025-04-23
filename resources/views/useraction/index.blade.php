@@ -12,7 +12,7 @@
 
     <div class="text-left fs-4"><b>{{ __('general.UserAction')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
-        <a href="{{ route('useraction.DeleteAll') }}" class="btn btn-danger" onclick="return confirm('{{__('general.Delete_Confirm')}}');">{{__('general.Delete_All')}}</a>
+        <a href="{{ route('useraction.DeleteAll') }}" class="btn btn-sm btn-danger" onclick="return confirm('{{__('general.Delete_Confirm')}}');">{{__('general.Delete_All')}}</a>
     </div><hr>
 
     <div class="p-3">

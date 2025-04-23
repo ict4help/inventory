@@ -74,6 +74,7 @@ return [
     'Created_At' => 'Created At',
     'Updated_At' => 'Updated At',
     'Leave_Blank' => 'Leave blank if you do not change it...',
+    'Print' => 'Print',
 
     //Dashboard-Home
     'Item_Count_by_Location' => 'Item Count by Location',
@@ -233,7 +234,7 @@ return [
     'Email_To' => 'Email To',
     'Subject' => 'Subject',
     'Sent_At' => 'Sent At',
-    'Run_Manually' => 'Run_Manually',
+    'Run_Manually' => 'Run Cron Job Manually',
     'Email_Cron_Info' => 'Add this to your server’s crontab to trigger the scheduler:<br> [* * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1]',
 
 ];

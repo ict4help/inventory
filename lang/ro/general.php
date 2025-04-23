@@ -75,6 +75,7 @@ return [
     'Created_At' => 'Creat la',
     'Updated_At' => 'Actualizat la',
     'Leave_Blank' => 'Nu completa nimic daca nu modifici...',
+    'Print' => 'Printeaza',
 
     //Dashboard-Home
     'Item_Count_by_Location' => 'Produse in locatii',

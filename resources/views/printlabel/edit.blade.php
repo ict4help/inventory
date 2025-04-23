@@ -72,7 +72,8 @@
                 <h3 class="itemlabel shadow">{{ __('Label') }}: {!! $printlabels->printLabelLabelName['lname'] ?? ''!!}</h3>
             </div>
 
-            <button class="btn btn-sm btn-outline-success" onclick="saveLabelConfiguration()">Save Changes</button>
+            <button class="btn btn-sm btn-outline-success" onclick="saveLabelConfiguration()">{{ __('general.Save')}}</button>
+            <button class="btn btn-sm btn-outline-warning"><a href="{{ route('printlabel.export', $printlabels->id) }}">{{ __('general.Print')}}</a></button>
             <button class="btn btn-sm btn-outline-info" onclick="window.location.href='{{ route('printlabel.index') }}'">Cancel</button>
         </div>
 

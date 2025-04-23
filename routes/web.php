@@ -15,6 +15,7 @@ use App\Http\Controllers\PrintLabelsController;
 use App\Http\Controllers\UnitsController;
 use App\Http\Controllers\UsersController;
 use App\Http\Controllers\UserActionsController;
+use App\Http\Controllers\EmailLogsController;
 
 /*Route::get('/', function () {
     return view('home');
@@ -91,10 +92,12 @@ Route::middleware('auth')->group(function () {
     Route::get('useraction_deleteall', [UserActionsController::class, 'DeleteAll'])->name('useraction.DeleteAll');
 
     //Email Log
-    Route::get('/emaillogs', function () {
+    Route::resource('emaillog', 'App\Http\Controllers\EmailLogsController');
+    Route::get('emaillog_deleteall', [EmailLogsController::class, 'DeleteAll'])->name('emaillog.DeleteAll');
+    /*Route::get('/emaillogs', function () {
         $emaillogs = \App\Models\EmailLog::latest()->take(10)->get();
-        return view('email.email_logs', compact('emaillogs'));
-    })->name('email.logs');
+        return view('email.index', compact('emaillogs'));
+    })->name('email.logs');*/
     Route::get('emailstockalert', function () {
         if (Auth::user()->role_id == 1) {
             Artisan::call('check:stock-alerts'); // Run the command

@@ -72,7 +72,7 @@
                 <li><hr></li>
                 <li><i class="bi bi-gear"></i><a href="{{route('setting.index')}}" class="ms-2">{{ __('general.Settings') }}</a></li>
                 <li><i class="bi bi-person-bounding-box"></i><a href="{{route('useraction.index')}}" class="ms-2">{{ __('general.UserAction') }}</a></li>
-                <li><i class="bi bi-envelope"></i><a href="{{route('email.logs')}}" class="ms-2">{{ __('general.Email_Logs') }}</a></li>
+                <li><i class="bi bi-envelope"></i><a href="{{route('emaillog.index')}}" class="ms-2">{{ __('general.Email_Logs') }}</a></li>
                 <li><hr></li>
                 <li><i class="bi bi-people"></i><a href="{{route('user.index')}}" class="ms-2">{{ __('general.Users') }}</a></li>
                 <hr>

@@ -3,7 +3,7 @@
 @section('content')
 
 <div class="container-fluid">
-    <h2>📦 Dashboard</h2>
+    <h2>📅 Dashboard</h2><hr>
     <div class="row justify-content-center p-3">
         <div class="col-sm-6 col-md-2 mb-3">
             <div class="card border-success">

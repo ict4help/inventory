@@ -9,7 +9,8 @@ use Auth;
 class EmailLog extends Model
 {
     //
-    protected $fillable = ['to_email', 'subject', 'body', 'sent_at'];
+    protected $table = 'email_logs';
+    protected $fillable = ['to_email', 'subject', 'status', 'sent_at'];
 
     public static function boot()
     {

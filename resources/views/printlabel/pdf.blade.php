@@ -47,7 +47,7 @@
 
         @for ($i = $lstart; $i <= $lend; $i += $cols)
             <tr>
-                @for ($j = 0; $j < $cols && ($i + $j) <= $lend; $j++)
+                @for ($j = 0; $j < $cols && ($i + $j) < $lend; $j++)
                     <td class="label">
                         @foreach ($fields as $field)
                             <div class="itemdata"

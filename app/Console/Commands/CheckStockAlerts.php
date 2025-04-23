@@ -6,6 +6,7 @@ use Illuminate\Console\Command;
 use App\Models\Item;
 use App\Models\User;
 use App\Notifications\CriticalStockAlert;
+use App\Models\EmailLog;
 
 class CheckStockAlerts extends Command
 {
@@ -16,6 +17,13 @@ class CheckStockAlerts extends Command
     {
         $criticalItems = Item::whereColumn('item_per_unit', '<', 'stock_alert')->get();
         $admin = User::where('role_id', 1)->first(); // Adjust as needed
+
+        EmailLog::create([
+            'to_email' => $admin->email,
+            'subject' => 'Stock Alert Notification',
+            'status' => 'sent',
+            'sent_at' => now(),
+        ]);
 
         if ($criticalItems->isEmpty()) {
             $this->info('No critical items found.');

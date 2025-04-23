@@ -87,9 +87,9 @@
         </ul>
         <ul>Update the .env file with the email data
           <div class="card bg-tertiar p-2">
-            MAIL_MAILER=log<br>
+            MAIL_MAILER=smtp<br>
             MAIL_HOST=127.0.0.1<br>
-            MAIL_PORT=2525<br>
+            MAIL_PORT=(e.g. 25, 587, 465, 2525...)<br>
             MAIL_USERNAME=<br>
             MAIL_PASSWORD=<br>
             MAIL_ENCRYPTION=yes/null (type "yes" or "null")<br> 
