@@ -169,6 +169,7 @@ return [
     'Drag_Fields_Here' => "Trage campuri aici",
     'Select_An_Item' => "Selecteaza un produs",
     'Select_A_Label' => "Selecteaza o eticheta",
+    'Select_An_Item' => "Selecteaza un produs",
     'Selected_Label_ID' => "ID-ul etichetei selectate:",
     'Error_Fetching_Labels' => "Eroare la preluarea etichetelor:",
     'Select_A_Label_First!' => "Selecteaza o eticheta!",

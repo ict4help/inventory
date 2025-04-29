@@ -12,7 +12,7 @@ class PrintLabel extends Model
 {
     //
     protected $table = 'print_labels';
-    protected $fillable = ['item_id', 'label_id', 'created_by', 'updated_by'];
+    protected $fillable = ['item_id', 'label_id', 'barcode1d', 'barcode2d', 'created_by', 'updated_by'];
 
     public static function boot()
     {

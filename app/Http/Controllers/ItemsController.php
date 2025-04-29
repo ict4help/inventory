@@ -318,6 +318,8 @@ class ItemsController extends Controller
             'itemserial' => $item->item_serial,
             'location_id' => $item->location_id, // Store ID
             'itemlocation' => $item->itemLocation ? $item->itemLocation->itemlocation_name : 'Unknown', // Get Name
+            'barcode1d' => DNS1D::getBarcodeHTML($item->item_serial, 'C128'),
+            'barcode2d' => DNS2D::getBarcodeHTML($item->item_serial, 'QRCODE'),
         ]);
     }
 

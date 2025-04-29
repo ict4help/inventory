@@ -15,17 +15,47 @@
         .label { text-align: center; cursor: pointer; }
         .selected-label { border: 3px solid blue; }
         .drop-zone { min-height: 60px; padding: 10px; border: 2px dashed gray; margin-top: 10px; text-align: center; position: relative; height:250px }
-        .field-preview { 
-            position: absolute; 
-            cursor: move; 
-            background: rgba(0, 0, 0, 0.1); 
-            padding: 10px;  
-            border: 1px dashed gray; 
-            min-height: 40px; 
-            line-height: 40px;
+        #labelPreview {
+            position: relative;
+            margin: 20px auto;
+            border: 2px dashed #ccc;
+            background-color: #f9f9f9;
+            overflow: hidden;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            transition: width 0.3s ease, height 0.3s ease;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+        }
+
+        #labelPreview::before {
+            content: "{{ __('general.Drag_Fields_Here') }}";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #aaa;
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        .field-preview {
+            position: absolute;
+            cursor: move;
+            background: rgba(0, 0, 0, 0.1);
+            padding: 5px;
+            border: 1px dashed gray;
+            /*min-height: 40px;*/
             transition: background 0.2s, border 0.2s;
             resize: both; /* Allow resizing */
             overflow: auto;
+
+            /* Add these to align text */
+            display: flex;
+            align-items: flex-start; /* Vertical: top */
+            justify-content: flex-start; /* Horizontal: left */
+            line-height: normal; /* reset line height */
         }
 
         /* Highlighted state */
@@ -46,15 +76,15 @@
     <div class="container-fluid mt-2">
         <div class="row">
             <div class="col">
-                <div class="section"><h3>{{ __('general.Items') }}</h3><ul id="items"></ul></div>
-                <div class="section"><h3>{{ __('general.Details') }}</h3><ul id="itemDetails"></ul></div>
                 <div class="section"><h3>{{ __('general.Label') }}</h3><div id="labelContainer"></div></div>
+                <div class="section"><h3>{{ __('general.Items') }}</h3><ul id="items"></ul></div>
+                <div class="section"><h3>{{ __('general.Details') }}</h3><ul id="itemDetails"></ul></div>                
                 <button onclick="saveLabelConfiguration()">{{ __('general.Save') }}</button>
                 <button onclick="window.location.href='{{ route('printlabel.index') }}'">{{ __('general.Cancel') }}</button>
             </div>
             <div class="col"><h3>{{ __('general.Preview') }}</h3>
                 <div id="labelPreview" class="drop-zone">
-                    <p>{{ __('general.Drag_Fields_Here') }}</p>
+                    <!-- <p>{{ __('general.Drag_Fields_Here') }}</p> --> <!-- // Is comment because we use it in labelPreview class css -->
                 </div>
             </div>
         </div>
@@ -64,7 +94,8 @@
         document.addEventListener("DOMContentLoaded", function () { 
             getItems(); 
             getLabels(); 
-            setupDragAndDrop(); 
+            setupDragAndDrop();
+            makeFieldsDraggableResizable() 
             setupKeyboardNavigation();
         });
 
@@ -81,75 +112,6 @@
                     activeField = event.target;
                 }
             });
-
-            // Make fields resizable & draggable
-            function makeResizableDraggable(field) {
-                let isResizing = false;
-
-                // Create resize handle
-                const resizer = document.createElement("div");
-                resizer.style.width = "10px";
-                resizer.style.height = "10px";
-                resizer.style.background = "blue";
-                resizer.style.position = "absolute";
-                resizer.style.bottom = "0";
-                resizer.style.right = "0";
-                resizer.style.cursor = "nwse-resize";
-                field.appendChild(resizer);
-
-                // Resize logic
-                resizer.addEventListener("mousedown", (event) => {
-                    event.stopPropagation();
-                    isResizing = true;
-
-                    let startX = event.clientX;
-                    let startY = event.clientY;
-                    let startWidth = parseInt(document.defaultView.getComputedStyle(field).width, 10);
-                    let startHeight = parseInt(document.defaultView.getComputedStyle(field).height, 10);
-
-                    function resizeMove(e) {
-                        if (isResizing) {
-                            let newWidth = startWidth + (e.clientX - startX);
-                            let newHeight = startHeight + (e.clientY - startY);
-                            field.style.width = `${newWidth}px`;
-                            field.style.height = `${newHeight}px`;
-                        }
-                    }
-
-                    function stopResize() {
-                        isResizing = false;
-                        document.removeEventListener("mousemove", resizeMove);
-                        document.removeEventListener("mouseup", stopResize);
-                    }
-
-                    document.addEventListener("mousemove", resizeMove);
-                    document.addEventListener("mouseup", stopResize);
-                });
-
-                // Dragging logic
-                field.addEventListener("mousedown", function (e) {
-                    if (isResizing) return;
-
-                    let startX = e.clientX - field.offsetLeft;
-                    let startY = e.clientY - field.offsetTop;
-
-                    function moveField(e) {
-                        field.style.left = `${e.clientX - startX}px`;
-                        field.style.top = `${e.clientY - startY}px`;
-                    }
-
-                    function stopMove() {
-                        document.removeEventListener("mousemove", moveField);
-                        document.removeEventListener("mouseup", stopMove);
-                    }
-
-                    document.addEventListener("mousemove", moveField);
-                    document.addEventListener("mouseup", stopMove);
-                });
-            }
-
-            // Apply to all existing fields
-            document.querySelectorAll(".field-preview").forEach(makeResizableDraggable);
         });
 
         function getItems() {
@@ -163,7 +125,7 @@
 
                 // Add a default option
                 const defaultOption = document.createElement("option");
-                defaultOption.textContent = "{{ __('general.Label_Designer') }}";
+                defaultOption.textContent = "{{ __('general.Select_An_Item') }}";
                 defaultOption.value = "";
                 select.appendChild(defaultOption);
 
@@ -231,34 +193,58 @@
                         tbody.appendChild(row);
                     }
 
+                    // Drag start event for each barcode ield
+                    // 1D Barcode row
+                    const barcode1dRow = document.createElement("tr");
+                    const barcode1dLabel = document.createElement("td");
+                    barcode1dLabel.textContent = "1D Barcode:";
+                    const barcode1dValue = document.createElement("td");
+                    barcode1dValue.innerHTML = data.barcode1d;
+                    barcode1dValue.classList.add("field");
+                    barcode1dValue.draggable = true;
+
+                    barcode1dValue.addEventListener("dragstart", (event) => {
+                        event.stopPropagation();
+                        event.dataTransfer.setData("text/plain", JSON.stringify({
+                            id: data.id,
+                            field: "barcode1d",
+                            value: data.barcode1d
+                        }));
+                    });
+
+                    barcode1dRow.appendChild(barcode1dLabel);
+                    barcode1dRow.appendChild(barcode1dValue);
+                    tbody.appendChild(barcode1dRow);
+
+                    // 2D Barcode row
+                    const barcode2dRow = document.createElement("tr");
+                    const barcode2dLabel = document.createElement("td");
+                    barcode2dLabel.textContent = "2D Barcode:";
+                    const barcode2dValue = document.createElement("td");
+                    barcode2dValue.innerHTML = data.barcode2d;
+                    barcode2dValue.classList.add("field");
+                    barcode2dValue.draggable = true;
+
+                    barcode2dValue.addEventListener("dragstart", (event) => {
+                        event.stopPropagation();
+                        event.dataTransfer.setData("text/plain", JSON.stringify({
+                            id: data.id,
+                            field: "barcode2d",
+                            value: data.barcode2d
+                        }));
+                    });
+
+                    barcode2dRow.appendChild(barcode2dLabel);
+                    barcode2dRow.appendChild(barcode2dValue);
+                    tbody.appendChild(barcode2dRow);
+
                     table.appendChild(tbody);
                     detailsContainer.appendChild(table);
                 })
                 .catch(error => console.error("{{ __('general.Error_Fetching_Item_Details') }}", error));
         }
 
-
-        // this is used when labels are showed all in column
-        // Fetch and display labels for selection
-        /*function getLabels() {
-            fetch("{{ url('/labels') }}").then(res => res.json()).then(labels => {
-                const labelContainer = document.getElementById("labelContainer");
-                labelContainer.innerHTML = "";
-                labels.forEach(label => {
-                    let el = document.createElement("div");
-                    el.classList.add("label");
-                    el.textContent = `Label: ${label.lname}`;
-                    el.dataset.labelId = label.id;
-                    el.addEventListener("click", function () {
-                        document.querySelectorAll(".label").forEach(l => l.classList.remove("selected-label"));
-                        el.classList.add("selected-label");
-                    });
-                    labelContainer.appendChild(el);
-                });
-            });
-        }*/
-
-        // this is used when labels are showed on dropdown
+        // This is used when labels are showed on dropdown
         function getLabels() {
             fetch("{{ url('/labels') }}")
                 .then(res => res.json())
@@ -266,36 +252,47 @@
                     const labelContainer = document.getElementById("labelContainer");
                     labelContainer.innerHTML = "";
 
-                    // Create a dropdown
                     const select = document.createElement("select");
                     select.id = "labelDropdown";
 
-                    // Add a default option
                     const defaultOption = document.createElement("option");
                     defaultOption.textContent = "{{ __('general.Select_A_Label') }}";
                     defaultOption.value = "";
                     select.appendChild(defaultOption);
 
-                    // Populate dropdown with labels
                     labels.forEach(label => {
-                        let option = document.createElement("option");
+                        const option = document.createElement("option");
                         option.value = label.id;
-                        option.textContent = label.lname; // Assuming lname is the label name
+                        option.textContent = label.lname;
+                        option.dataset.width = label.lwidth;
+                        option.dataset.height = label.lheight;
+                        option.dataset.measure = label.lmeasure; // "in" or "cm"
                         select.appendChild(option);
                     });
 
-                    // Listen for changes
                     select.addEventListener("change", function () {
+                        const selectedOption = this.options[this.selectedIndex];
                         if (this.value) {
-                            console.log("{{ __('general.Selected_Label_ID') }}", this.value);
-                        } else {
-                            console.log("{{ __('general.Select_A_Label') }}");
+                            const width = parseFloat(selectedOption.dataset.width);
+                            const height = parseFloat(selectedOption.dataset.height);
+                            const measure = selectedOption.dataset.measure;
+
+                            // Convert to px
+                            const factor = measure === "in" ? 96 : 37.8;
+                            const pxWidth = width * factor;
+                            const pxHeight = height * factor;
+
+                            const dropZone = document.getElementById("labelPreview");
+                            dropZone.style.width = pxWidth + "px";
+                            dropZone.style.height = pxHeight + "px";
+
+                            console.log(`Label ID: ${this.value}, Size: ${width}${measure} x ${height}${measure} -> ${pxWidth}px x ${pxHeight}px`);
                         }
                     });
 
                     labelContainer.appendChild(select);
                 })
-                .catch(error => console.error("{{ __('general.Select_A_Label') }}", error));
+                .catch(error => console.error("Failed to load labels", error));
         }
 
         function setupDragAndDrop() {
@@ -321,58 +318,116 @@
                     fieldElement.dataset.itemId = parsedData.id; // Store item ID
                     fieldElement.dataset.fieldType = parsedData.field; // Store field type
 
+                    // Set content based on field type
+                    if (parsedData.field === "barcode1d" || parsedData.field === "barcode2d") {
+                        fieldElement.innerHTML = parsedData.value;
+                    } else {
+                        fieldElement.textContent = parsedData.value;
+                    }
+
+                    // fieldElement.style.position = "absolute";
                     fieldElement.style.left = `${event.offsetX}px`;
                     fieldElement.style.top = `${event.offsetY}px`;
 
                     labelPreview.appendChild(fieldElement);
 
+                    makeFieldsDraggableResizable();
+
                 } catch (error) {
                     console.error("{{ __('general.Error_Parsing_Dropped_Data') }}", error);
                 }
             });
+
+            let selectedItem = null;
+
+            // When you click an item inside the drop-zone
+            document.getElementById('labelPreview').addEventListener('click', function (e) {
+                if (e.target.classList.contains('field-preview')) {
+                    // Deselect previous item
+                    if (selectedItem) {
+                        selectedItem.style.outline = 'none';
+                    }
+                    // Select new item
+                    selectedItem = e.target;
+                    selectedItem.style.outline = '2px dashed red'; // highlight it
+                }
+            });
+
+            // Listen for Delete key press
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Delete' && selectedItem) {
+                    // Show confirmation
+                    if (confirm("{{ __('general.Delete_Confirm') }}")) {
+                        selectedItem.remove();
+                        selectedItem = null;
+                    } else {
+                        // If canceled, just keep it selected
+                        selectedItem.style.outline = '2px dashed red';
+                    }
+                }
+            });
         }
 
-        // Save label configuration
-        function saveLabelConfiguration() {
-            // this is used when labels are showed all in column
-            /*let selectedLabel = document.querySelector(".selected-label");
-            if (!selectedLabel) return alert("{{ __('general.Select_A_Label_First') }}");*/
+        function makeFieldsDraggableResizable() {
+            document.querySelectorAll(".field-preview").forEach(field => {
+                let isResizing = false;
 
-            // this is used when labels are showed on dropdown
-            let selectedLabel = document.getElementById("labelDropdown").value;
-            if (!selectedLabel) return alert("{{ __('general.Select_A_Label_First') }}");
+                const resizer = document.createElement("div");
+                resizer.style.width = "10px";
+                resizer.style.height = "10px";
+                resizer.style.background = "blue";
+                resizer.style.position = "absolute";
+                resizer.style.bottom = "0";
+                resizer.style.right = "0";
+                resizer.style.cursor = "nwse-resize";
+                field.appendChild(resizer);
 
-            let fieldsData = Array.from(document.querySelectorAll(".field-preview")).map(field => ({
-                //field_name: field.dataset.fieldType,  // Store the specific field type
-                itemdata: field.textContent,  // Store the field value
-                left: field.style.left.replace("px", ""),
-                top: field.style.top.replace("px", ""),
-                width: field.offsetWidth,
-                height: field.offsetHeight
-            }));
+                resizer.addEventListener("mousedown", (event) => {
+                    event.stopPropagation();
+                    isResizing = true;
 
-            // Ensure we get item_id from the first field or another reliable source
-            let itemId = document.querySelector(".field-preview")?.dataset.itemId; 
+                    let startX = event.clientX;
+                    let startY = event.clientY;
+                    let startWidth = field.offsetWidth;
+                    let startHeight = field.offsetHeight;
 
-            if (!itemId) {
-                return alert("{{ __('general.No_Item_Associated_With_Fields') }}"); 
-            }
+                    function resizeMove(e) {
+                        if (isResizing) {
+                            field.style.width = `${startWidth + (e.clientX - startX)}px`;
+                            field.style.height = `${startHeight + (e.clientY - startY)}px`;
+                        }
+                    }
 
-            fetch("{{ url('/saveLabelConfig') }}", {
-                method: "POST",
-                headers: { 
-                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content, 
-                    "Content-Type": "application/json" 
-                },
-                body: JSON.stringify({ 
-                    //label_id: selectedLabel.dataset.labelId, // this is used when labels are showed all in column
-                    label_id: selectedLabel, // this is used when labels are showed on dropdown
-                    item_id: itemId, // Store item_id separately
-                    fields: fieldsData 
-                })
-            }).then(res => res.json())
-              .then(data => alert(data.message))
-              .catch(error => console.error("{{ __('general.Error_Saving_Label_Sonfiguration') }}", error));
+                    function stopResize() {
+                        isResizing = false;
+                        document.removeEventListener("mousemove", resizeMove);
+                        document.removeEventListener("mouseup", stopResize);
+                    }
+
+                    document.addEventListener("mousemove", resizeMove);
+                    document.addEventListener("mouseup", stopResize);
+                });
+
+                field.addEventListener("mousedown", function (e) {
+                    if (isResizing) return;
+
+                    let startX = e.clientX - field.offsetLeft;
+                    let startY = e.clientY - field.offsetTop;
+
+                    function moveField(e) {
+                        field.style.left = `${e.clientX - startX}px`;
+                        field.style.top = `${e.clientY - startY}px`;
+                    }
+
+                    function stopMove() {
+                        document.removeEventListener("mousemove", moveField);
+                        document.removeEventListener("mouseup", stopMove);
+                    }
+
+                    document.addEventListener("mousemove", moveField);
+                    document.addEventListener("mouseup", stopMove);
+                });
+            });
         }
 
         function setupKeyboardNavigation() {
@@ -431,6 +486,40 @@
                 selectedIndex = Array.from(fields).indexOf(event.target);
                 highlightSelectedField();
             });
+        }
+
+        // Save label configuration
+        function saveLabelConfiguration() {
+            let selectedLabel = document.getElementById("labelDropdown").value;
+            if (!selectedLabel) return alert("Select a label first");
+
+            let fieldsData = Array.from(document.querySelectorAll(".field-preview")).map(field => ({
+                field_name: field.dataset.fieldType, // save field type
+                itemdata: field.dataset.fieldType.startsWith("barcode") ? field.innerHTML : field.textContent, // save HTML for barcodes
+                left: field.style.left.replace("px", ""),
+                top: field.style.top.replace("px", ""),
+                width: field.offsetWidth,
+                height: field.offsetHeight
+            }));
+
+            let itemId = document.querySelector(".field-preview")?.dataset.itemId;
+            if (!itemId) return alert("No item associated!");
+
+            fetch("{{ url('/saveLabelConfig') }}", {
+                method: "POST",
+                headers: { 
+                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content, 
+                    "Content-Type": "application/json" 
+                },
+                body: JSON.stringify({ 
+                    label_id: selectedLabel,
+                    item_id: itemId,
+                    fields: fieldsData
+                })
+            })
+            .then(res => res.json())
+            .then(data => alert(data.message))
+            .catch(error => console.error("Error saving configuration", error));
         }
 
         // Add CSS for highlighting

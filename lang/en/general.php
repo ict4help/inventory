@@ -169,6 +169,7 @@ return [
     'Drag_Fields_Here' => "Drag Fields Here",
     'Select_An_Item' => "Select an item",
     'Select_A_Label' => "Select a label",
+    'Select_An_Item' => "Select an item",
     'Selected_Label_ID' => "Selected label ID:",
     'Error_Fetching_Labels' => "Error fetching labels:",
     'Select_A_Label_First' => "Select a label first!",
