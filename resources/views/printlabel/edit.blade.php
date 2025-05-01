@@ -73,6 +73,7 @@
             </div>
 
             <button class="btn btn-sm btn-outline-success" onclick="saveLabelConfiguration()">Save Changes</button>
+            <a class="btn btn-sm btn-outline-warning" href="{{ route('printlabel.export', $printlabels->id) }}">{{__('general.Export')}}</a>
             <button class="btn btn-sm btn-outline-info" onclick="window.location.href='{{ route('printlabel.index') }}'">Cancel</button>
         </div>
 

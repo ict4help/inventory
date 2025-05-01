@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('item_data', function (Blueprint $table) {
             $table->id();
             $table->string('pl_id', 4);
-            $table->string('itemdata', 45);
+            $table->text('itemdata');
             $table->string('left', 4);
             $table->string('top', 4);
             $table->string('width', 4);
