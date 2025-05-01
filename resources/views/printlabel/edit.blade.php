@@ -3,10 +3,6 @@
 @section('content')
 
 <?php use App\Models\PrintLabel;?>
-@php
-use Milon\Barcode\DNS1D;
-use Milon\Barcode\DNS2D;
-@endphp
 
 @if(PrintLabel::isUser() OR PrintLabel::isAdmin())
 
@@ -15,21 +11,38 @@ use Milon\Barcode\DNS2D;
 <style>
     .section { flex: 1; margin-bottom: 20px; padding: 10px; border: 2px dashed green; }
     .itemlabel { flex: 1; margin-bottom: 20px; padding: 10px; border: 1px solid green; }
-    .drop-zone { position: absolute; height: {{$labelHeight}}px; width: {{$labelWidth}}px; border: 2px dashed gray; }
-
-    #labelPreview {
+    /*.drop-zone {
+        min-height: 60px;
+        padding: 10px;
+        border: 2px dashed gray;
+        margin-top: 10px;
+        text-align: center;
         position: relative;
-        margin: 20px auto;
-        border: 2px dashed #ccc;
-        background-color: #f9f9f9;
-        overflow: hidden;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        transition: width 0.3s ease, height 0.3s ease;
-        box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+        height: 250px;
+    }*/
+
+    .drop-zone {
+        position: absolute;
+        height: {{$labelHeight}}px;
+        width: {{$labelWidth}}px;
+        /*padding: 10px;*/
+        border: 2px dashed gray;
+        /*margin-top: 10px;*/
+        text-align: left;
+        /*height: 250px;*/
     }
+
+    /*.field-preview {
+        position: absolute;
+        cursor: move;
+        background: rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        border: 1px dashed gray;
+        min-height: 40px;
+        line-height: 40px;
+        resize: both;
+        overflow: auto;
+    }*/
 
     .field-preview {
         position: absolute;
@@ -59,8 +72,7 @@ use Milon\Barcode\DNS2D;
                 <h3 class="itemlabel shadow">{{ __('Label') }}: {!! $printlabels->printLabelLabelName['lname'] ?? ''!!}</h3>
             </div>
 
-            <button class="btn btn-sm btn-outline-success" onclick="saveLabelConfiguration()">{{ __('general.Save')}}</button>
-            <button class="btn btn-sm btn-outline-warning"><a href="{{ route('printlabel.export', $printlabels->id) }}">{{ __('general.Print')}}</a></button>
+            <button class="btn btn-sm btn-outline-success" onclick="saveLabelConfiguration()">Save Changes</button>
             <button class="btn btn-sm btn-outline-info" onclick="window.location.href='{{ route('printlabel.index') }}'">Cancel</button>
         </div>
 
@@ -72,16 +84,9 @@ use Milon\Barcode\DNS2D;
                 <!-- Load existing fields -->
                 @foreach($itemsdata as $field)
                     <div class="field-preview"
-                        style="left: {{ $field['left'] }}px; top: {{ $field['top'] }}px; width: {{ $field['width'] }}px; height: {{ $field['height'] }}px;"
-                        data-item-id="{{ $printlabels->item_id }}">
-                        @if(Str::contains($field->field_name, 'barcode1d'))
-                            {!! DNS1D::getBarcodeHTML($field->itemdata, 'C128') !!}
-                        @elseif(Str::contains($field->field_name, 'barcode2d'))
-                            {!! DNS2D::getBarcodeHTML($field->itemdata, 'QRCODE') !!}
-                        @else
-                        <!-- {{ $field['itemdata'] }} -->
-                            {!! $field->itemdata !!}
-                        @endif                        
+                         style="left: {{ $field['left'] }}px; top: {{ $field['top'] }}px; width: {{ $field['width'] }}px; height: {{ $field['height'] }}px;"
+                         data-item-id="{{ $printlabels->item_id }}">
+                        {{ $field['itemdata'] }}
                     </div>
                 @endforeach
             </div>
@@ -135,8 +140,7 @@ use Milon\Barcode\DNS2D;
             const resizer = document.createElement("div");
             resizer.style.width = "10px";
             resizer.style.height = "10px";
-            // resizer.style.background = "blue";
-            resizer.style.background = "";
+            resizer.style.background = "blue";
             resizer.style.position = "absolute";
             resizer.style.bottom = "0";
             resizer.style.right = "0";

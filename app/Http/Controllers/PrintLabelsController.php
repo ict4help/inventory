@@ -44,6 +44,54 @@ class PrintLabelsController extends Controller
         return response()->json(Label::all()); // Fetch all label sizes
     }
 
+    public function saveLabelConfig(Request $request)
+    {
+        // Retrieve the label_id and fields from the request
+        $itemId = $request->input('item_id');
+        $labelId = $request->input('label_id');
+        $fields = $request->input('fields');
+        $userId = auth()->id();
+        
+        // Ensure both label_id and fields are provided
+        if (!$itemId || !$labelId || !$fields) {
+            return response()->json(['error' => 'Missing label or fields data'], 400);
+        }
+
+        try {
+
+           PrintLabel::insert([
+                'item_id' => $itemId,
+                'label_id' => $labelId,
+                'created_by' => $userId,
+                'updated_by' => $userId,
+                'created_at' => now(),
+                'updated_at' => now(),
+
+            ]);
+
+            $plid = PrintLabel::orderBy('id', 'desc')->max('id');
+
+            foreach ($fields as $field) {
+
+                ItemData::insert([
+                    'pl_id' => $plid,
+                    'itemdata' => $field['itemdata'],
+                    'left' => $field['left'],
+                    'top' => $field['top'],
+                    'width' => $field['width'],
+                    'height' => $field['height'],
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+
+            return response()->json(['message' => 'Label configuration saved successfully']);
+            //return redirect()->route('printlabel.index')->with('success', 'Label configuration saved successfully!');
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Failed to save label configuration', 'details' => $e->getMessage()], 500);
+        }
+    }
+
     // PrintLabelController.php
     public function getLabelConfig($labelId)
     {
@@ -70,94 +118,6 @@ class PrintLabelsController extends Controller
     public function store(Request $request)
     {
         //
-    }
-
-    public function saveLabelConfig(Request $request)
-    {
-        $itemId = $request->input('item_id');
-        $labelId = $request->input('label_id');
-        $fields = $request->input('fields');
-        $barcode1d = $request->input('barcode1d');
-        $barcode2d = $request->input('barcode2d');
-        $userId = auth()->id();
-        $plidmaxid = PrintLabel::orderBy('id', 'desc')->max('id');
-
-        //dd($plidmaxid);
-
-        if ($plidmaxid) {
-            $plid = ++$plidmaxid;
-        }else{ 
-            DB::statement("ALTER TABLE print_labels AUTO_INCREMENT = 1"); // If no records we resets the auto-increment to 1
-            $plid = '1';
-        }
-
-        //dd($plid);      
-
-        if (!$itemId || !$labelId || (empty($fields) && !$barcode1d && !$barcode2d)) {
-            return response()->json(['error' => 'Missing label or fields data'], 400);
-        }
-
-        try {
-            PrintLabel::insert([
-                'item_id' => $itemId,
-                'label_id' => $labelId,
-                'created_by' => $userId,
-                'updated_by' => $userId,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
-
-            foreach ($fields as $field) {
-                ItemData::insert([
-                    'pl_id' => $plid,
-                    'itemdata' => $field['itemdata'],
-                    'left' => $field['left'],
-                    'top' => $field['top'],
-                    'width' => $field['width'],
-                    'height' => $field['height'],
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
-            }
-
-            // Save the barcode1d if it exists
-            if ($barcode1d) {
-                ItemData::insert([
-                    'pl_id' => $plid,
-                    //'itemdata' => $barcode1d ? json_encode($barcode1d) : null, // Save the barcode1d HTML inside itemdata // This works too
-                    'itemdata' => json_encode($barcode1d),  // Save the barcode1d HTML as JSON string
-                    'left' => 0,  // Adjust position for barcode if needed
-                    'top' => 0,
-                    'width' => 100,  // Adjust the width as per your requirement
-                    'height' => 30,  // Adjust the height
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
-            }
-
-            // Save the barcode2d if it exists
-            if ($barcode2d) {
-                ItemData::insert([
-                    'pl_id' => $plid,
-                    //'itemdata' => $barcode2d ? json_encode($barcode2d) : null, // Save the barcode1d HTML inside itemdata // This works too
-                    'itemdata' => json_encode($barcode2d),  // Save the barcode1d HTML as JSON string
-                    'left' => 0,  // Adjust position for barcode if needed
-                    'top' => 40,  // You can offset this if you want it below the 1D barcode
-                    'width' => 100,  // Adjust the width
-                    'height' => 100,  // Adjust the height for 2D barcode
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
-            }
-
-            return response()->json(['message' => 'Label configuration saved successfully']);
-            return redirect('printlabel.index')->with('success', 'Label configuration saved successfully!');
-        } catch (\Exception $e) {
-            return response()->json([
-                'error' => 'Failed to save label configuration',
-                'details' => $e->getMessage()
-            ], 500);
-        }
     }
 
     /**
@@ -215,7 +175,7 @@ class PrintLabelsController extends Controller
         //dd($request->fields);
 
         // Validate the request
-        $request->validate([
+        /*$request->validate([
             'fields' => 'required|array',
             'fields.*.id' => 'nullable|exists:itemdata,id', // Check if the field exists
             'fields.*.itemdata' => 'required|string',
@@ -223,7 +183,7 @@ class PrintLabelsController extends Controller
             'fields.*.top' => 'required|numeric',
             'fields.*.width' => 'required|numeric',
             'fields.*.height' => 'required|numeric',
-        ]);
+        ]);*/
 
         foreach ($request->fields as $field) {
             ItemData::where('pl_id', $label->id)->where('itemdata', $field['itemdata'])->update([
@@ -232,35 +192,8 @@ class PrintLabelsController extends Controller
                 'top' => $field['top'],
                 'width' => $field['width'],
                 'height' => $field['height'],
-                'updated_at' => now(),
             ]);
         }
-
-        // Save the barcode1d if it exists
-            if ($itemsdatas->barcode1d) {
-                ItemData::where('pl_id', $label->id)->where('itemdata', $field['itemdata'])->update([
-                    'itemdata' => $barcode1d,  // Save the barcode1d HTML inside itemdata
-                    'left' => 0,  // Adjust position for barcode if needed
-                    'top' => 0,
-                    'width' => 100,  // Adjust the width as per your requirement
-                    'height' => 30,  // Adjust the height
-                    'field_name' => 'barcode1d',  // Specify the field name for the barcode
-                    'updated_at' => now(),
-                ]);
-            }
-
-            // Save the barcode2d if it exists
-            if ($itemsdatas->barcode2d) {
-                ItemData::where('pl_id', $label->id)->where('itemdata', $field['itemdata'])->update([
-                    'itemdata' => $barcode2d,  // Save the barcode2d HTML inside itemdata
-                    'left' => 0,  // Adjust position for barcode if needed
-                    'top' => 40,  // You can offset this if you want it below the 1D barcode
-                    'width' => 100,  // Adjust the width
-                    'height' => 100,  // Adjust the height for 2D barcode
-                    'field_name' => 'barcode2d',  // Specify the field name for the barcode
-                    'updated_at' => now(),
-                ]);
-            }
 
         return response()->json(['message' => 'Label updated successfully!']);
     }
@@ -321,28 +254,5 @@ class PrintLabelsController extends Controller
     public function destroy(string $id)
     {
         //
-        $printLabels = PrintLabel::findOrFail($id);
-        $itemdatas = ItemData::where('pl_id', $id)->get();
-
-        //dd($itemdatas);
-
-        foreach ($itemdatas as $itemdata) {
-            $itemdata = ItemData::findOrFail($itemdata->id);
-            $itemdata->delete();
-        }
-
-        $printLabels->delete();
-
-        $plidmaxid = PrintLabel::orderBy('id', 'desc')->max('id');
-        $nextid = ++$plidmaxid;
-
-        if ($plidmaxid) {
-            DB::statement("ALTER TABLE print_labels AUTO_INCREMENT = $nextid"); // If records, we resets the auto-increment to the maxid plus 1
-        }else{ 
-            DB::statement("ALTER TABLE print_labels AUTO_INCREMENT = 1"); // If no records, we resets the auto-increment to 1
-        }
-              
-
-        return redirect()->route('printlabel.index')->with('success', __('general.Record_Deleted'));
     }
 }
