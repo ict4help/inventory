@@ -375,7 +375,8 @@
                 const resizer = document.createElement("div");
                 resizer.style.width = "10px";
                 resizer.style.height = "10px";
-                resizer.style.background = "blue";
+                // resizer.style.background = "blue";
+                resizer.style.background = "";
                 resizer.style.position = "absolute";
                 resizer.style.bottom = "0";
                 resizer.style.right = "0";
@@ -493,6 +494,7 @@
             let selectedLabel = document.getElementById("labelDropdown").value;
             if (!selectedLabel) return alert("Select a label first");
 
+            // This will generate the barcode as raw HTML <div>
             let fieldsData = Array.from(document.querySelectorAll(".field-preview")).map(field => ({
                 field_name: field.dataset.fieldType, // save field type
                 itemdata: field.dataset.fieldType.startsWith("barcode") ? field.innerHTML : field.textContent, // save HTML for barcodes
@@ -501,6 +503,29 @@
                 width: field.offsetWidth,
                 height: field.offsetHeight
             }));
+
+            // This will generate real barcode (as image)
+            /*let fieldsData = Array.from(document.querySelectorAll(".field-preview")).map(field => {
+                let fieldType = field.dataset.fieldType;
+                let rawValue = field.dataset.value || field.textContent.trim();  // fallback if data-value is missing
+                let content;
+
+                if (fieldType.startsWith("barcode1d")) {
+                    content = "BARCODE1D:" + rawValue;
+                } else if (fieldType.startsWith("barcode2d")) {
+                    content = "BARCODE2D:" + rawValue;
+                } else {
+                    content = rawValue;
+                }
+
+                return {
+                    itemdata: content,
+                    left: field.style.left.replace("px", ""),
+                    top: field.style.top.replace("px", ""),
+                    width: field.offsetWidth,
+                    height: field.offsetHeight
+                };
+            });*/
 
             let itemId = document.querySelector(".field-preview")?.dataset.itemId;
             if (!itemId) return alert("No item associated!");

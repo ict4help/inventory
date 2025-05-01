@@ -79,9 +79,9 @@ use Milon\Barcode\DNS2D;
                         @elseif(Str::contains($field->field_name, 'barcode2d'))
                             {!! DNS2D::getBarcodeHTML($field->itemdata, 'QRCODE') !!}
                         @else
+                        <!-- {{ $field['itemdata'] }} -->
                             {!! $field->itemdata !!}
-                        @endif
-                        {{ $field['itemdata'] }}
+                        @endif                        
                     </div>
                 @endforeach
             </div>
@@ -135,7 +135,8 @@ use Milon\Barcode\DNS2D;
             const resizer = document.createElement("div");
             resizer.style.width = "10px";
             resizer.style.height = "10px";
-            resizer.style.background = "blue";
+            // resizer.style.background = "blue";
+            resizer.style.background = "";
             resizer.style.position = "absolute";
             resizer.style.bottom = "0";
             resizer.style.right = "0";

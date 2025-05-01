@@ -55,8 +55,40 @@
                                         top: {{ $field->top }}px;
                                         width: {{ $field->width }}px;
                                         height: {{ $field->height }}px;">
-                                {{ $field->itemdata }}
+                                <!-- {{ $field->itemdata }} -->
+                                {!! $field->itemdata !!}
                             </div>
+
+                            <!-- @php
+                                $value = $field->itemdata ?? '';
+                                $is1D = str_starts_with($value, 'BARCODE1D:');
+                                $is2D = str_starts_with($value, 'BARCODE2D:');
+                            @endphp
+
+                            <div class="itemdata"
+                                 style="left: {{ $field->left }}px;
+                                        top: {{ $field->top }}px;
+                                        width: {{ $field->width }}px;
+                                        height: {{ $field->height }}px;">
+                                        @php
+                                            $barcodeText = '';
+
+                                            if (!empty($field->itemdata) && is_string($field->itemdata)) {
+                                                $cleanValue = trim(strip_tags($field->itemdata)); // remove any HTML tags and whitespace
+
+                                                if (!empty($cleanValue)) {
+                                                    $barcodeText = $cleanValue;
+                                                }
+                                            }
+                                        @endphp
+                                @if ($is1D)
+                                    {!! DNS1D::getBarcodeHTML($barcodeText, 'C128') !!}
+                                @elseif ($is2D)
+                                    {!! DNS2D::getBarcodeHTML(substr($value, 10), 'QRCODE') !!}
+                                @else
+                                    {!! $value !!}
+                                @endif
+                            </div> -->
                         @endforeach
                     </td>
                 @endfor

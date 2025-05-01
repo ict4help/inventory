@@ -151,6 +151,7 @@ class PrintLabelsController extends Controller
             }
 
             return response()->json(['message' => 'Label configuration saved successfully']);
+            return redirect('printlabel.index')->with('success', 'Label configuration saved successfully!');
         } catch (\Exception $e) {
             return response()->json([
                 'error' => 'Failed to save label configuration',
