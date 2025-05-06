@@ -14,7 +14,7 @@
         <i class="bi bi-arrow-right-circle"></i>
         <a href="{{ route('emaillog.DeleteAll') }}" class="btn btn-sm btn-danger" onclick="return confirm('{{__('general.Delete_Confirm')}}');">{{__('general.Delete_All')}}</a>
         <div class="float-end">
-            <i class="bi bi-exclamation-circle text-danger fs-4" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-html="true" data-bs-title="Important" data-bs-content="{{ __('general.Email_Cron_Info') }}"></i>&nbsp;
+            <i class="bi bi-exclamation-circle text-danger fs-4" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-html="true" data-bs-title="{{ __('general.Important') }} - {{ __('general.Alert_QTY_Stock') }}" data-bs-content="{{ __('general.Email_Cron_Info') }}"></i>&nbsp;
             <button class="btn btn-sm btn-dark text-white"><a href="{{route('emailstockalert')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b class="text-white">{{ __('general.Run_Manually') }}</b></a></button>
         </div>
         

@@ -6,6 +6,7 @@
         $appname = Setting::orderBy('id', 'asc')->value('appname');
         $showdocstatus = Setting::orderBy('id', 'asc')->value('showdoc');
         $showdescrstatus = Setting::orderBy('id', 'asc')->value('showdescr');
+        $showdonation = Setting::orderBy('id', 'asc')->value('showdonation');
     }
 ?>
 
@@ -79,18 +80,36 @@
 
                 @if(Schema::hasTable('settings') AND $showdocstatus == 'YES' AND $showdescrstatus == 'YES')
                 <a href="{{url('documentation')}}">{{ __('general.Documentation') }}</a>        
-                <p><a href="{{url('description')}}">{{ __('general.Description') }}</a></p>
-                <hr><div class="text-center"><a href="{{route('home')}}">Copyright &copy; {{ date('Y') }} <p>{{$appname}}</p></a></div>
+                <p><a href="{{url('description')}}">{{ __('general.Description') }}</a></p><hr>
                 @elseif(Schema::hasTable('settings') AND $showdocstatus == 'YES' AND $showdescrstatus == 'NO')
-                    <a href="{{url('documentation')}}">{{ __('general.Documentation') }}</a>
-                    <hr><div class="text-center"><a href="{{route('home')}}">Copyright &copy; {{ date('Y') }} <p>{{$appname}}</p></a></div>
+                    <a href="{{url('documentation')}}">{{ __('general.Documentation') }}</a><hr>
                 @elseif(Schema::hasTable('settings') AND $showdocstatus == 'NO' AND $showdescrstatus == 'YES')
-                    <a href="{{url('description')}}">{{ __('general.Description') }}</a>
-                    <hr><div class="text-center"><a href="{{route('home')}}">Copyright &copy; {{ date('Y') }} <p>{{$appname}}</p></a></div>
+                    <a href="{{url('description')}}">{{ __('general.Description') }}</a><hr>
                 @else 
                     <hr><div class="text-center"><a href="{{route('home')}}">Copyright &copy; {{ date('Y') }} <p>{{$appname}}</p></a></div>
                 @endif
-                <hr><div class="text-center">{{date(NOW())}}</div>
+                <div class="text-center"><a href="{{route('home')}}">Copyright &copy; {{ date('Y') }} <p>{{$appname}}</p></a></div><hr>
+                <div class="text-center">{{date(NOW())}}</div><hr>
+
+                <!-- PayPal Donation Script -->
+                @if(Schema::hasTable('settings') AND $showdonation == 'YES')
+                <div id="donate-button-container">
+                <div id="donate-button"></div>
+                <script src="https://www.paypalobjects.com/donate/sdk/donate-sdk.js" charset="UTF-8"></script>
+                <script>
+                PayPal.Donation.Button({
+                env:'production',
+                hosted_button_id:'4X3XNV83VBNJJ',
+                image: {
+                src:'https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif',
+                alt:'Donate with PayPal button',
+                title:'PayPal - The safer, easier way to pay online!',
+                }
+                }).render('#donate-button');
+                </script>
+                </div>
+                @else
+                @endif
             </ul>
         @else
         @endauth

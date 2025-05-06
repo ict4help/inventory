@@ -19,7 +19,7 @@
         @if (count($labels) > 0)
             @foreach ($labels as $label)
 
-                <div class="card gap-4 ms-4 mt-4" style="width: 15rem;">                    
+                <div class="card gap-4 ms-4 mt-4" style="width: 12rem;">                    
                     <div class="card-header">
                         <a href="{{ route('label.edit',[$label->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">{{$label->lname}}</a>
                     </div>

@@ -35,6 +35,8 @@
         <li><strong>Labels</strong> – Create a label template for printing base on paddings, margins...</li>
         <li><strong>Print Label</strong> – Create a template of your label based on item and label selection.</li>
         <li><strong>Users</strong> – Setup user details and roles.</li>
+        <li><strong>UsersAction</strong> – Overview of user activity.</li>
+        <li><strong>Email Cron Job</strong> – Setup the Cron Job to Alert if an Item is below QTY Alert.</li>
     </ul>
 
     <hr>

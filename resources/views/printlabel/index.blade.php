@@ -19,7 +19,7 @@
         @if (count($printlabels) > 0)
             @foreach ($printlabels as $printlabel)
 
-                <div class="card gap-4 ms-4 mt-4" style="width: 15rem;">                    
+                <div class="card gap-4 ms-4 mt-4" style="width: 12rem;">                    
                     <div class="card-header">
                         <a href="{{ route('printlabel.edit',[$printlabel->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">{!! $printlabel->printLabelLabelName['lname'] ?? ''!!}</a>
                     </div>

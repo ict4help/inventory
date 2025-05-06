@@ -24,6 +24,7 @@ return new class extends Migration
             $table->string('googleanalyticstatus', 8)->nullable();
             $table->string('menustylesheetshowstatus', 8)->nullable();
             $table->longText('menustylesheetshow')->nullable();
+            $table->longText('showdonation', 3)->nullable();
             $table->string('created_by', 4);
             $table->string('updated_by', 4)->nullable();
             $table->timestamps();

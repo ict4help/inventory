@@ -107,7 +107,7 @@
 
             <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
             <!-- <a href="{{ url()->previous() }}" class="btn btn-danger">{{ __('general.Cancel') }}</a> -->
-            <a href="{{ route('item.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
+            <a href="{{ route('label.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
 
     </form>
 </div>

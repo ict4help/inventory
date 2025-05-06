@@ -205,6 +205,7 @@ return [
     'Site_Path' => "Site Path",
     'Show_Documentation' => "Show Documentation",
     'Show_Description' => "Show Description",
+    'Show_Donation' => "Show Donation",
     'Google_Analytic_Status' => "Google Analytic Status",
     'Google_Analytic_Code' => "Google Analytic Code",
     'Menu_Show_Stylesheet_Status' => "Menu Show Stylesheet Status",
@@ -236,6 +237,8 @@ return [
     'Subject' => 'Subject',
     'Sent_At' => 'Sent At',
     'Run_Manually' => 'Run Cron Job Manually',
+    'Important' => 'Important',
+    'Alert_QTY_Stock' => 'Alert QTY Stock',
     'Email_Cron_Info' => 'Add this to your server’s crontab to trigger the scheduler:<br> [* * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1]',
 
 ];

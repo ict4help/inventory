@@ -12,12 +12,12 @@
 
     <div class="text-left fs-4"><b>{{ __('general.Setting') }} | {{ __('general.Edit') }}</b></div><hr>
 
-    <div class="row text-center">
+    <div class="row text-center justify-content-center">
         <div class="col-12">
             <div class="card p-4 mb-4 border-left-success">
                 <div class="h4 p-2 text-success text-center border-bottom border-danger">Artisan Commands</div>
                 <div class="row">
-                    <div class="col">
+                    <div class="col-sm-6 col-md-2 mb-2">
                         <form action="{{ route('cacheclear') }}" method="post" enctype="multipart/form-data">
                             @csrf
                             <label for="cacheClear">Cache Clear:</label>
@@ -25,7 +25,7 @@
                             <button type="submit" class="btn btn-sm btn-success">Action</button>
                         </form>
                     </div>
-                    <div class="col">
+                    <div class="col-sm-6 col-md-2 mb-2">
                         <form action="{{ route('configclear') }}" method="post" enctype="multipart/form-data">
                             @csrf
                             <label for="configClear">Config Clear:</label>
@@ -33,7 +33,7 @@
                             <button type="submit" class="btn btn-sm btn-success">Action</button>
                         </form>
                     </div>
-                    <div class="col">
+                    <div class="col-sm-6 col-md-2 mb-2">
                         <form action="{{ route('composer-dump-autoload') }}" method="post" enctype="multipart/form-data">
                             @csrf
                             <label for="composerDumpAutoload">Composer Dump-Autoload:</label>
@@ -41,7 +41,7 @@
                             <button type="submit" class="btn btn-sm btn-success">Action</button>
                         </form>
                     </div>
-                    <div class="col">
+                    <div class="col-sm-6 col-md-2 mb-2">
                         <form action="{{ route('routeclear') }}" method="post" enctype="multipart/form-data">
                             @csrf
                             <label for="routeClear">Route Clear:</label>
@@ -49,7 +49,7 @@
                             <button type="submit" class="btn btn-sm btn-success">Action</button>
                         </form>
                     </div>
-                    <div class="col">
+                    <div class="col-sm-6 col-md-2 mb-2">
                         <form action="{{ route('keygenerate') }}" method="post" enctype="multipart/form-data">
                             @csrf
                             <label for="keyGenerate">Key Generate:</label>
@@ -90,7 +90,7 @@
             </div>
         </div>
 
-        <div class="col-sm-6 col-md-6 mb-4">
+        <div class="col-sm-6 col-md-3 mb-4">
             <div class="card text-start p-2">
                 <div class="row">
                     <div class="col-12 mb-4">
@@ -101,23 +101,12 @@
             </div>
         </div>        
 
-        <div class="col-sm-6 col-md-6 mb-4">
+        <div class="col-sm-6 col-md-3 mb-4">
             <div class="card text-start p-2">
                 <div class="row">
                     <div class="col-12 mb-4">
                         <label class="input-group mb-2" for="imgWidth">{{ __('general.Logo_Width_(px)') }}</label>
                         <input type="text" name="imgwidth" value="{{ $settings->imgwidth }}" id="imgWidth" class="form-control" aria-label="imgWidth">
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-sm-6 col-md-6 mb-4">
-            <div class="card text-start p-2">
-                <div class="row">
-                    <div class="col-12 mb-4">
-                        <label class="input-group mb-2" for="sitePath">{{ __('general.Site_Path') }}</label>
-                        <input type="text" name="sitepath" value="{{ $settings->sitepath }}" id="sitePath" class="form-control" aria-label="sitePath">
                     </div>
                 </div>
             </div>
@@ -145,6 +134,32 @@
                         <label class="input-group mb-2" for="showDescr">{{ __('general.Show_Description') }}</label>
                         <select class="form-select" name="showdescr" value="{{ $settings->showdescr }}" id="showDescr" aria-label="showDescr">
                             <option value="{{ $settings->showdescr }}" selected readonly>{{ $settings->showdescr }}</option>
+                            <option value="YES">{{ __('YES') }}</option>
+                            <option value="NO">{{ __('NO') }}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-6 mb-4">
+            <div class="card text-start p-2">
+                <div class="row">
+                    <div class="col-12 mb-4">
+                        <label class="input-group mb-2" for="sitePath">{{ __('general.Site_Path') }}</label>
+                        <input type="text" name="sitepath" value="{{ $settings->sitepath }}" id="sitePath" class="form-control" aria-label="sitePath">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-6 mb-4">
+            <div class="card text-start p-2">
+                <div class="row">
+                    <div class="col-12 mb-4">
+                        <label class="input-group mb-2" for="showDonation">{{ __('general.Show_Donation') }}</label>
+                        <select class="form-select" name="showdonation" value="{{ $settings->showdonation }}" id="showDonation" aria-label="showDonation">
+                            <option value="{{ $settings->showdonation }}" selected readonly>{{ $settings->showdonation }}</option>
                             <option value="YES">{{ __('YES') }}</option>
                             <option value="NO">{{ __('NO') }}</option>
                         </select>

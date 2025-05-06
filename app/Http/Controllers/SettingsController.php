@@ -75,6 +75,7 @@ class SettingsController extends Controller
         $request->googleanalyticstatus = Request::get('googleanalyticstatus');
         $request->menustylesheetshowstatus = Request::get('menustylesheetshowstatus');
         $request->menustylesheetshow = Request::get('menustylesheetshow');
+        $request->showdonation = Request::get('showdonation');
         $request->updated_by = Auth::user()->id;
 
         //dd($request->license);

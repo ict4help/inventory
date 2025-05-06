@@ -205,6 +205,7 @@ return [
     'Site_Path' => "Adresa web",
     'Show_Documentation' => "Arata documentatia",
     'Show_Description' => "Arata descrierea",
+    'Show_Donation' => "Arata butonul de donatie",
     'Google_Analytic_Status' => "Stare Google Analytics",
     'Google_Analytic_Code' => "Codul Google Analytics",
     'Menu_Show_Stylesheet_Status' => "Afișează meniu",
@@ -236,6 +237,8 @@ return [
     'Subject' => 'Subiect',
     'Sent_At' => 'Data trimis ',
     'Run_Manually' => 'Ruleaza Cron Job Manual',
-    'Email_Cron_Info' => '* * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1',
+    'Important' => 'Important',
+    'Alert_QTY_Stock' => 'Alert QTY Stock',
+    'Email_Cron_Info' => 'Adaugati acest lucru la crontab-ul serverului dvs. pentru a declansa planificatorul:<br> [* * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1]',
 
 ];
