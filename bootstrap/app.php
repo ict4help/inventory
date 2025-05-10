@@ -14,6 +14,12 @@ return Application::configure(basePath: dirname(__DIR__))
         //
         $middleware->web(append:[
             \App\Http\Middleware\LanguageMiddleware::class,
+            \App\Http\Middleware\InstallLockMiddleware::class,
+            \App\Http\Middleware\CheckInstallationMiddleware::class,
+        ]);
+
+        $middleware->alias([
+            'install.lock' => \App\Http\Middleware\InstallLockMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

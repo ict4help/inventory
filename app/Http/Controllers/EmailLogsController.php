@@ -16,7 +16,7 @@ class EmailLogsController extends Controller
     public function index()
     {
         //
-        $emaillogs = EmailLog::orderBy('id', 'asc')->get();
+        $emaillogs = EmailLog::orderBy('id', 'desc')->get();
         $iconview = DB::table('icons')->value('icon_view');
         $iconedit = DB::table('icons')->value('icon_edit');
         $icondelete = DB::table('icons')->value('icon_delete');

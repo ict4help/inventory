@@ -73,7 +73,7 @@
             </div>
 
             <button class="btn btn-sm btn-outline-success" onclick="saveLabelConfiguration()">Save Changes</button>
-            <a class="btn btn-sm btn-outline-warning" href="{{ route('printlabel.export', $printlabels->id) }}">{{__('general.Export')}}</a>
+            <a class="btn btn-sm btn-outline-warning" href="{{ route('printlabel.export', $printlabels->id) }}" target="_blank">{{__('general.Export')}}</a>
             <button class="btn btn-sm btn-outline-info" onclick="window.location.href='{{ route('printlabel.index') }}'">Cancel</button>
         </div>
 
@@ -86,8 +86,10 @@
                 @foreach($itemsdata as $field)
                     <div class="field-preview"
                          style="left: {{ $field['left'] }}px; top: {{ $field['top'] }}px; width: {{ $field['width'] }}px; height: {{ $field['height'] }}px;"
-                         data-item-id="{{ $printlabels->item_id }}">
-                        {{ $field['itemdata'] }}
+                         data-item-id="{{ $printlabels->item_id }}"
+                         data-id="{{ $field['id'] }}">
+                        <!-- {{ $field['itemdata'] }} --> <!-- This we use to show the data for the barcodes saved as html -->
+                        {!! $field['itemdata'] !!} <!-- This we use to show the data for the barcodes saved as img -->
                     </div>
                 @endforeach
             </div>
@@ -199,6 +201,7 @@
     function saveLabelConfiguration() {
         let fieldsData = Array.from(document.querySelectorAll(".field-preview")).map(field => ({
             itemdata: field.textContent,
+            itemdata_id: field.dataset.id, // Assuming each field has data-id
             left: field.style.left.replace("px", ""),
             top: field.style.top.replace("px", ""),
             width: field.offsetWidth,

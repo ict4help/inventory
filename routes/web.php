@@ -16,6 +16,7 @@ use App\Http\Controllers\UnitsController;
 use App\Http\Controllers\UsersController;
 use App\Http\Controllers\UserActionsController;
 use App\Http\Controllers\EmailLogsController;
+use App\Http\Controllers\InstallationsController;
 
 /*Route::get('/', function () {
     return view('home');
@@ -23,6 +24,25 @@ use App\Http\Controllers\EmailLogsController;
 
 Route::post('/locale', LanguagesController::class)->name('language.switch');
 Route::get('/applogo/{file}', 'App\Http\Controllers\FilesController@getLogo')->name('appLogo');
+
+//Installation
+/*Route::get('/install/already', [InstallationsController::class, 'alreadyInstalled'])->name('install.already');
+Route::get('/install', [InstallationsController::class, 'welcome']);
+Route::get('/install/step', [InstallationsController::class, 'step']);
+Route::get('/install/step1', [InstallationsController::class, 'step1']);
+Route::post('/install/step1', [InstallationsController::class, 'saveStep1']);
+Route::get('/install/step2', [InstallationsController::class, 'step2']);
+Route::post('/install/step3', [InstallationsController::class, 'runMigration']);*/
+
+Route::prefix('install')->group(function() {
+    Route::get('/', [InstallationsController::class, 'welcome'])->name('install.welcome');
+    Route::get('/step', [InstallationsController::class, 'step'])->name('install.step');
+    Route::get('/step1', [InstallationsController::class, 'step1'])->name('install.step1');
+    Route::post('/saveStep1', [InstallationsController::class, 'saveStep1'])->name('install.saveStep1');
+    Route::get('/step2', [InstallationsController::class, 'step2'])->name('install.step2');
+    Route::post('/runMigration', [InstallationsController::class, 'runMigration'])->name('install.runMigration');
+    Route::get('/done', [InstallationsController::class, 'step3'])->name('install.step3');
+});
 
 Auth::routes();
 

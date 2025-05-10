@@ -2,7 +2,23 @@
 
 return [
 
+    //Install
+    'INSTALLATION_ALREADY_COMPLETE' => "Instalarea a fost deja efectuata",
+    'INSTALLATION_ALREADY_COMPLETE_TEXT' => "Aceasta aplicatie a fost deja instalata. Daca trebuie sa o reinstalati, va rugam sa stergeti fisierul <code>storage/installed.lock</code>.",
+    'WELCOME_INSTALLATION' => "Bun venit la procesul de instalare!",
+    'START_INSTALLATION' => "INCEPE INSTALAREA",
+    'RUN_MIGRATIONS' => "RULEAZA INSTALAREA BAZEI DE DATE",
+    'INSTALLATION_COMPLETE' => "INSTALARE COMPLETA",
+    'INSTALLATION_COMPLETE_TEXT' => "Baza ta de date este acum configurata.",
+    'DB_HOST' => "DB HOST",
+    'DB_NAME' => "DB NAME",
+    'DB_USERNAME' => "DB USERNAME",
+    'DB_PASSWORD' => "DB PASSWORD",
+    'Continue' => "Continua",
+
     //Welcome
+    'Home' => "Acasa",
+    'Go_to_home' => "Du-te la pagina principala",
     'Name' => "Nume",
     'Login' => "Logare",
     'Logout' => "Iesire",
@@ -177,6 +193,9 @@ return [
     'Error_Saving_Label_Sonfiguration' => "Eroare la salvarea configuratiei etichetei:",
     'Error_Fetching_Item_Details' => "Eroare la preluarea detaliilor produsului:",
     'Error_Parsing_Dropped_Data:' => "Eroare la analizarea datelor eliminate:",
+    'Show_Grid' => "Arata grila",
+    'First_Select_The_Label' => "Prima data selectati o eticheta.",
+    'Container_Above_Other' => "Incercati sa nu puneti casutele cu date una peste alta.",
 
     //Company
     'Company' => "Companie",

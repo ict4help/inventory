@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-//use Illuminate\Support\Facades\Request;
+//use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
 //use Barryvdh\Snappy\Facades\SnappyPdf;
 //use Spatie\LaravelPdf\Facades\Pdf;
@@ -47,9 +47,9 @@ class PrintLabelsController extends Controller
     public function saveLabelConfig(Request $request)
     {
         // Retrieve the label_id and fields from the request
-        $itemId = $request->input('item_id');
-        $labelId = $request->input('label_id');
-        $fields = $request->input('fields');
+        $itemId = Request::get('item_id');
+        $labelId = Request::get('label_id');
+        $fields = Request::get('fields');
         $userId = auth()->id();
         
         // Ensure both label_id and fields are provided
@@ -172,7 +172,8 @@ class PrintLabelsController extends Controller
     {
         $label = PrintLabel::findOrFail($id);
         $itemsdatas = ItemData::where('pl_id', $id)->get();
-        //dd($request->fields);
+        $fields = Request::get('fields');
+        //dd($itemsdatas);
 
         // Validate the request
         /*$request->validate([
@@ -185,9 +186,19 @@ class PrintLabelsController extends Controller
             'fields.*.height' => 'required|numeric',
         ]);*/
 
-        foreach ($request->fields as $field) {
-            ItemData::where('pl_id', $label->id)->where('itemdata', $field['itemdata'])->update([
+        /*foreach ($request->fields as $field) {
+            ItemData::where('pl_id', $label->id)->where('id', $field['itemdata'])->update([
                 'itemdata' => $field['itemdata'],
+                'left' => $field['left'],
+                'top' => $field['top'],
+                'width' => $field['width'],
+                'height' => $field['height'],
+            ]);
+        }*/
+
+        foreach ($fields as $field) {
+            ItemData::where('pl_id', $label->id)->where('id', $field['itemdata_id'])->update([
+                // 'itemdata' => $field['itemdata'],
                 'left' => $field['left'],
                 'top' => $field['top'],
                 'width' => $field['width'],
@@ -244,8 +255,8 @@ class PrintLabelsController extends Controller
             'paddingTop', 'paddingBottom', 'paddingLeft', 'paddingRight'
         ));
 
-        return $pdf->download('Label_' . $id . '.pdf');
-        //return $pdf->stream();
+        //return $pdf->download('Label_' . $id . '.pdf');
+        return $pdf->stream();
     }
 
     /**
@@ -254,5 +265,16 @@ class PrintLabelsController extends Controller
     public function destroy(string $id)
     {
         //
+        $printlabel = PrintLabel::findOrFail($id);
+        $itemdataid = ItemData::where('pl_id', $id)->value('id');
+        $itemdatas = ItemData::where('id', $itemdataid)->get();
+
+        foreach ($itemdatas as $itemdata) {
+            $itemdata->delete();
+        }
+        
+        $printlabel->delete();
+
+        return redirect()->route('printlabel.index')->with('success', __('general.Record_Deleted'));
     }
 }

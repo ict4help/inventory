@@ -29,7 +29,7 @@
                         @method ('DELETE')
                         <button class="btn btn-sm btn-outline-danger float-start" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Delete')}}"><i class="bi bi-trash"></i></button>
                         </form>
-                        <button class="btn btn-sm btn-outline-warning float-end"><a href="{{ route('printlabel.export', $printlabel->id) }}" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Export')}}" id="exportButton"><i class="bi bi-filetype-pdf"></i></a></button>
+                        <button class="btn btn-sm btn-outline-warning float-end"><a href="{{ route('printlabel.export', $printlabel->id) }}" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Export')}}" id="exportButton"><i class="bi bi-filetype-pdf"></i></a></button>
                     </div>
                 </div>
 

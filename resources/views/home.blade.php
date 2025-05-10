@@ -39,7 +39,7 @@
     <div class="row">
         <div class="row justify-content-center p-3">
             <div class="card shadow-lg col-sm-6 col-md-3 ms-3 mb-3" style="height: 8rem;">
-                <a href="{{route('item.index')}}" class="text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
+                <a href="{{route('item.index')}}" class="text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}">
                     <div class="fs-5 p-4">
                         <div class="float-start">{{ __('general.Items') }}</div><span><div class="float-end">{{$itemscount}}</div></span>
                     </div>
@@ -47,7 +47,7 @@
             </div>
 
             <div class="card shadow-lg col-sm-6 col-md-3 ms-3 mb-3" style="height: 8rem;">
-                <a href="{{route('group.index')}}" class="text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
+                <a href="{{route('group.index')}}" class="text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}">
                     <div class="fs-5 p-4">
                         <div class="float-start">{{ __('general.Groups') }}</div><span><div class="float-end">{{$groupscount}}</div></span>
                     </div>
@@ -55,7 +55,7 @@
             </div>
 
             <div class="card shadow-lg col-sm-6 col-md-3 ms-3 mb-3" style="height: 8rem;">
-                <a href="{{route('itemlocation.index')}}" class="text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
+                <a href="{{route('itemlocation.index')}}" class="text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}">
                     <div class="fs-5 p-4">
                         <div class="float-start">{{ __('general.Locations') }}</div><span><div class="float-end">{{$itemlocationscount}}</div></span>
                     </div>
@@ -63,7 +63,7 @@
             </div>
 
             <div class="card shadow-lg col-sm-6 col-md-3 ms-3 mb-3" style="height: 8rem;">
-                <a href="{{route('label.index')}}" class="text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
+                <a href="{{route('label.index')}}" class="text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}">
                     <div class="fs-5 p-4">
                         <div class="float-start">{{ __('general.Labels') }}</div><span><div class="float-end">{{$labelscount}}</div></span>
                     </div>
@@ -71,7 +71,7 @@
             </div>
 
             <div class="card shadow-lg col-sm-6 col-md-3 ms-3 mb-3" style="height: 8rem;">
-                <a href="{{route('company.index')}}" class="text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
+                <a href="{{route('company.index')}}" class="text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}">
                     <div class="fs-5 p-4">
                         <div class="float-start">{{ __('general.Companies') }}</div><span><div class="float-end">{{$companiescount}}</div></span>
                     </div>
@@ -79,7 +79,7 @@
             </div>
 
             <div class="card shadow-lg col-sm-6 col-md-3 ms-3 mb-3" style="height: 8rem;">
-                <a href="{{route('user.index')}}" class="text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}">
+                <a href="{{route('user.index')}}" class="text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}">
                     <div class="fs-5 p-4">
                         <div class="float-start">{{ __('general.Users') }}</div><span><div class="float-end">{{$userscount}}</div></span>
                     </div>

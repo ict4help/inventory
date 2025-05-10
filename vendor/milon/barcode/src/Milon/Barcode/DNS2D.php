@@ -138,7 +138,7 @@ class DNS2D {
      * @return string HTML code.
      * @protected
      */
-    public function getBarcodeHTML($code, $type, $w = 10, $h = 10, $color = 'black') {
+    public function getBarcodeHTML($code, $type, $w = 3, $h = 3, $color = 'black') {
         if (!$this->store_path) {
             $this->setStorPath(app('config')->get("barcode.store_path"));
         }

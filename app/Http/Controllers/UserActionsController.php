@@ -15,7 +15,9 @@ class UserActionsController extends Controller
     public function index()
     {
         //
-        $useractions = UserAction::all();
+        //dd(UserAction::orderBy('id', 'desc')->get());
+
+        //$useractions = UserAction::all();
         $useractions = UserAction::orderBy('id', 'desc')->get();
         $iconview = DB::table('icons')->value('icon_view');
         $iconedit = DB::table('icons')->value('icon_edit');

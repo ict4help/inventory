@@ -2,7 +2,23 @@
 
 return [
 
+    //Install
+    'INSTALLATION_ALREADY_COMPLETE' => "Installation Already Completed",
+    'INSTALLATION_ALREADY_COMPLETE_TEXT' => "This application has already been installed. If you need to reinstall, please delete the <code>storage/installed.lock</code> file.",
+    'WELCOME_INSTALLATION' => "Welcome to the Installer",
+    'START_INSTALLATION' => "START INSTALLATION",
+    'RUN_MIGRATIONS' => "RUN MIGRATIONS",
+    'INSTALLATION_COMPLETE' => "INSTALLATION COMPLETE",
+    'INSTALLATION_COMPLETE_TEXT' => "Your database is now set up and ready.",
+    'DB_HOST' => "DB HOST",
+    'DB_NAME' => "DB NAME",
+    'DB_USERNAME' => "DB USERNAME",
+    'DB_PASSWORD' => "DB PASSWORD",
+    'Continue' => "Continue",
+
     //Welcome
+    'Home' => "Home",
+    'Go_to_home' => "Go to Home",
     'Name' => "Name",
     'Login' => "Login",
     'Logout' => "Logout",
@@ -177,6 +193,9 @@ return [
     'Error_Saving_Label_Sonfiguration' => "Error saving label configuration:",
     'Error_Fetching_Item_Details' => "Error fetching item details:",
     'Error_Parsing_Dropped_Data:' => "Error parsing dropped data:",
+    'Show_Grid' => "Show Grid",
+    'First_Select_The_Label' => "First select the label.",
+    'Container_Above_Other' => "Try don't arrange containers one above to the other.",
 
     //Company
     'Company' => "Company",

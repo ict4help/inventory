@@ -27,6 +27,13 @@
             justify-content: center;
             transition: width 0.3s ease, height 0.3s ease;
             box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+
+            background-image:
+                linear-gradient(to right, #ddd 1px, transparent 1px),
+                linear-gradient(to bottom, #ddd 1px, transparent 1px);
+            background-size: 10px 10px; /* This matches your snap-to-grid size */
+            /*border: 1px solid #ccc;*/
+            box-sizing: border-box;
         }
 
         #labelPreview::before {
@@ -48,7 +55,8 @@
             border: 1px dashed gray;
             /*min-height: 40px;*/
             transition: background 0.2s, border 0.2s;
-            resize: both; /* Allow resizing */
+            /*resize: both;*/ /* Allow resizing */
+            resize: none; /* Keep the resize container left corner still */
             overflow: auto;
 
             /* Add these to align text */
@@ -83,6 +91,10 @@
                 <button onclick="window.location.href='{{ route('printlabel.index') }}'">{{ __('general.Cancel') }}</button>
             </div>
             <div class="col"><h3>{{ __('general.Preview') }}</h3>
+                <i class="bi bi-arrow-right"></i> {{ __('general.First_Select_The_Label') }}<br>
+                <i class="bi bi-arrow-right"></i> {{ __('general.Container_Above_Other') }}<hr>
+                </ul>
+                <label><input type="checkbox" id="toggleGrid" checked> {{ __('general.Show_Grid') }}</label>
                 <div id="labelPreview" class="drop-zone">
                     <!-- <p>{{ __('general.Drag_Fields_Here') }}</p> --> <!-- // Is comment because we use it in labelPreview class css -->
                 </div>
@@ -91,6 +103,13 @@
     </div>
 
     <script>
+        document.getElementById("toggleGrid").addEventListener("change", function () {
+            const labelPreview = document.getElementById("labelPreview");
+            labelPreview.style.backgroundImage = this.checked
+                ? 'linear-gradient(to right, #ddd 1px, transparent 1px), linear-gradient(to bottom, #ddd 1px, transparent 1px)'
+                : 'none';
+        });
+
         document.addEventListener("DOMContentLoaded", function () { 
             getItems(); 
             getLabels(); 
@@ -321,6 +340,16 @@
                     // Set content based on field type
                     if (parsedData.field === "barcode1d" || parsedData.field === "barcode2d") {
                         fieldElement.innerHTML = parsedData.value;
+
+                        // Force inner <img> to scale with the container
+                        const img = fieldElement.querySelector("img");
+                        if (img) {
+                            img.style.width = "100%";
+                            img.style.height = "100%";
+                            img.style.objectFit = "fill";  // Force it to stretch exactly with container
+                            img.style.display = "block";   // Avoid spacing issues
+                            img.style.pointerEvents = "none"; // Prevent accidental dragging of the image itself
+                        }
                     } else {
                         fieldElement.textContent = parsedData.value;
                     }
@@ -397,6 +426,13 @@
                             field.style.width = `${startWidth + (e.clientX - startX)}px`;
                             field.style.height = `${startHeight + (e.clientY - startY)}px`;
                         }
+                        /*if (isResizing) {
+                            const newWidth = startWidth + (e.clientX - startX);
+                            const newHeight = startHeight + (e.clientY - startY);
+                            field.style.width = `${newWidth}px`;
+                            field.style.height = `${newHeight}px`;
+                            // Do NOT touch .style.left or .style.top here
+                        }*/
                     }
 
                     function stopResize() {
@@ -415,9 +451,65 @@
                     let startX = e.clientX - field.offsetLeft;
                     let startY = e.clientY - field.offsetTop;
 
-                    function moveField(e) {
+                    /*function moveField(e) {
                         field.style.left = `${e.clientX - startX}px`;
                         field.style.top = `${e.clientY - startY}px`;
+                    }*/
+
+                    function moveField(e) {
+                        const gridSize = 10;
+                        const labelPreview = document.getElementById("labelPreview");
+
+                        let proposedLeft = e.clientX - startX;
+                        let proposedTop = e.clientY - startY;
+
+                        // Snap to grid
+                        proposedLeft = Math.round(proposedLeft / gridSize) * gridSize;
+                        proposedTop = Math.round(proposedTop / gridSize) * gridSize;
+
+                        // Snap to nearby elements
+                        const SNAP_DISTANCE = 10; // px
+                        const currentRect = field.getBoundingClientRect();
+                        const labelRect = labelPreview.getBoundingClientRect();
+
+                        document.querySelectorAll(".field-preview").forEach(other => {
+                            if (other === field) return;
+                            const otherRect = other.getBoundingClientRect();
+
+                            const offsetLeft = proposedLeft + labelRect.left;
+                            const offsetTop = proposedTop + labelRect.top;
+
+                            // Snap to left/right edges
+                            if (Math.abs(offsetLeft - otherRect.left) < SNAP_DISTANCE) {
+                                proposedLeft = otherRect.left - labelRect.left;
+                            } else if (Math.abs(offsetLeft + currentRect.width - otherRect.right) < SNAP_DISTANCE) {
+                                proposedLeft = otherRect.right - currentRect.width - labelRect.left;
+                            }
+
+                            // Snap to top/bottom edges
+                            if (Math.abs(offsetTop - otherRect.top) < SNAP_DISTANCE) {
+                                proposedTop = otherRect.top - labelRect.top;
+                            } else if (Math.abs(offsetTop + currentRect.height - otherRect.bottom) < SNAP_DISTANCE) {
+                                proposedTop = otherRect.bottom - currentRect.height - labelRect.top;
+                            }
+
+                            // Center align (horizontal)
+                            const otherCenterX = otherRect.left + otherRect.width / 2;
+                            const fieldCenterX = offsetLeft + currentRect.width / 2;
+                            if (Math.abs(fieldCenterX - otherCenterX) < SNAP_DISTANCE) {
+                                proposedLeft = otherCenterX - currentRect.width / 2 - labelRect.left;
+                            }
+
+                            // Center align (vertical)
+                            const otherCenterY = otherRect.top + otherRect.height / 2;
+                            const fieldCenterY = offsetTop + currentRect.height / 2;
+                            if (Math.abs(fieldCenterY - otherCenterY) < SNAP_DISTANCE) {
+                                proposedTop = otherCenterY - currentRect.height / 2 - labelRect.top;
+                            }
+                        });
+
+                        field.style.left = `${proposedLeft}px`;
+                        field.style.top = `${proposedTop}px`;
                     }
 
                     function stopMove() {
