@@ -43,7 +43,7 @@
                     <th>{{ __('general.Stock_Status') }}</th>
                     <th>{{ __('general.Status') }}</th>
                     <th>{{ __('general.Description') }}</th>
-                    <th>{{ __('general.Created_By') }}</th>
+                    <!-- <th>{{ __('general.Created_By') }}</th> -->
                     <th>{{ __('general.Options') }}</th>
                 </tr>
             </thead>
@@ -73,12 +73,12 @@
                             @endif
                             <td>{{ $item->status }}</td>
                             <td>{!! Str::limit($item->item_description, 25) !!}</td>
-                            <td>{!! $item->itemUserName['name'] ?? ''!!}</td>
+                            <!-- <td>{!! $item->itemUserName['name'] ?? ''!!}</td> -->
                             <td>
                                 <div class="input-group">
                                     <a href="{{ route('item.show',[$item->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><div class="{{ $iconview }}"></div></a>
                                     <a href="{{ route('item.edit',[$item->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}"><div class="{{ $iconedit }}"></div></a>
-                                    <a href="{{ route('item.copy', $item->id) }}" class="btn btn-sm btn-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Copy')}}"><i class="bi bi-copy"></i></a>
+                                    <a href="{{ route('item.copy', $item->id) }}" class="btn btn-sm btn-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Copy')}}"><i class="bi bi-copy" onclick="return confirm('{{__('general.Copy_Confirm')}}');"></i></a>
                                     <form method="POST" action="{{ route('item.destroy',[$item->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
                                     @csrf
                                     @method ('DELETE')

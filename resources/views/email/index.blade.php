@@ -2,9 +2,9 @@
 
 @section('content')
 
-<?php use App\Models\emaillog;?>
+<?php use App\Models\EmailLog;?>
 
-@if(emaillog::isUser() OR emaillog::isAdmin())
+@if(EmailLog::isUser() OR EmailLog::isAdmin())
 
 <title>{{ __('general.Location') }} | {{ __('general.View') }}</title>
 

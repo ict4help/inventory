@@ -189,6 +189,8 @@
 
     </form>
 
+    @include('item.item_group_modal')
+
 </div>
 @else
     <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">

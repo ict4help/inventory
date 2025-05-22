@@ -161,6 +161,7 @@ return [
     'View' => "Vizualizeaza",
     'Show' => "Vizualizeaza",
     'Copy' => "Copiaza",
+    'Copy_Confirm' => "Confirma copierea",
     'Delete' => "Sterge",
     'Delete_Confirm' => "Confirma stergerea",
 

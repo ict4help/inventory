@@ -133,13 +133,13 @@ class CompaniesController extends Controller
 
         if ($companies->created_by == Auth::user()->id OR Company::isAdmin()) {
             $companies->delete();
+            return redirect()->route('company.index')->with('success', __('general.Record_Deleted'));
 
         }else{
         
             return redirect()->back()->with('error', __('general.Delete_Not_Allowed'));
 
         }
-
-        return redirect()->route('company.index')->with('success', __('general.Record_Deleted'));
+        
     }
 }

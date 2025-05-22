@@ -161,6 +161,7 @@ return [
     'View' => "View",
     'Show' => "Show",
     'Copy' => "Copy",
+    'Copy_Confirm' => "Copy Confirm",
     'Delete' => "Delete",
     'Delete_Confirm' => "Delete Confirm",
 
