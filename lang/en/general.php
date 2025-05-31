@@ -91,6 +91,7 @@ return [
     'Updated_At' => 'Updated At',
     'Leave_Blank' => 'Leave blank if you do not change it...',
     'Print' => 'Print',
+    'Select' => 'Select',
 
     //Dashboard-Home
     'Item_Count_by_Location' => 'Item Count by Location',
@@ -104,6 +105,7 @@ return [
     'Locations' => "Locations",
     'Groups' => "Groups",
     'Units' => "Units",
+    'UnitsMeasure' => "Units of Measure",
     'Companies' => "Companies",
     'Labels' => "Labels",
     'PrintLabels' => "Print Labels",
@@ -114,6 +116,9 @@ return [
     'Location' => "Location",
     'Group' => "Group",
     'Unit' => "Unit",
+    'UnitType' => "box, pallet...",
+    'UnitMeasure' => 'Unit Of Measure',
+    'UnitOfMeasure' => 'liter, meter...',
     'Company' => "Company",
     'Label' => "Label",
     'Setting' => "Setting",
@@ -135,10 +140,10 @@ return [
     'Item_Width' => "Item Width",
     'Item_Weight' => "Item Weight",
     'Item_Per_Unit' => "Item Per Unit (QTY)",
-    'Item_Reservation' => 'Item Reservation (Reserverd QTY)',
-    'Reserved' => 'Reserverd QTY',
-    'Item_Requirement' => 'Item Requirement (Requirement QTY)',
-    'Require' => 'Require QTY',
+    'Item_Reservation' => 'Reserverd QTY',
+    'Reserved' => 'Reserverd',
+    'Item_Requirement' => 'Requirement QTY',
+    'Require' => 'Require',
     'Stock_Alert' => 'Stock Alert',
     'Stock_Status' => 'Stock Status',
     'Stock' => 'Stock',
@@ -230,13 +235,9 @@ return [
     'Google_Analytic_Code' => "Google Analytic Code",
     'Menu_Show_Stylesheet_Status' => "Menu Show Stylesheet Status",
     'Menu_Stylesheet_Code' => "Menu Stylesheet Code",
-    'Keygenerate_Information' => "After generating the key you will be logged out.",
+    'Keygenerate_Information' => "After generating the key you will be logged out.",    
 
-    //Unit
-    'Unit' => "Unit",
-    'Unit_Of_Measurement' => 'Unit Of Measurement',
-
-    //Unit
+    //User
     'User' => "User",
     'Users' => "Users",
     'Role' => "Role",
@@ -260,5 +261,9 @@ return [
     'Important' => 'Important',
     'Alert_QTY_Stock' => 'Alert QTY Stock',
     'Email_Cron_Info' => 'Add this to your server’s crontab to trigger the scheduler:<br> [* * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1]',
+    'Critical_Stock_Alert' => 'Critical Stock Alert',
+    'Alert_Level' => ' / Alert Level',
+    'View_Item' => 'View Item',
+    'Check_Restore_Stock' => 'Please check stock and restock if needed.',
 
 ];

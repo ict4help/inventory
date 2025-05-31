@@ -122,14 +122,14 @@ class UnitsController extends Controller
     public function destroy(string $id)
     {
         //
-        $units = Unit::findOrFail($id);
+        $unit = Unit::findOrFail($id);
 
-        if ($units->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
-            $units->delete();
+        if ($unit->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+            $unit->delete();
 
         }else{
         
-            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+            return redirect()->back()->with('error', __('general.Delete_Not_Allowed'));
 
         }
 

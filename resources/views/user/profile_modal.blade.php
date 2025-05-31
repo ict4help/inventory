@@ -6,7 +6,7 @@
         <h1 class="modal-title fs-5" id="profileModalLabel">{{ __('general.Profile') }}</h1>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <form enctype="multipart/form-data" method="POST" action="{{ route('updateUser') }}">
+      <form enctype="multipart/form-data" method="POST" action="{{ route('updateUserProfile') }}">
         @csrf
         @method('POST')
       <div class="row modal-body">
@@ -27,12 +27,12 @@
 
         <div class="col-sm-12 mb-4">
             <label class="input-group mb-1" for="passwordUser">{{ __('general.Password') }} {{ __('general.Min_04') }}</label>
-            <input type="password" name="password" id="passwordUser" class="form-control" aria-label="passwordUser" placeholder="{{ __('general.Leave_Blank') }}">
+            <input type="password" name="password" autocomplete="new-password" id="passwordUser" class="form-control" aria-label="passwordUser" placeholder="{{ __('general.Leave_Blank') }}">
         </div>
 
         <div class="col-sm-6 mb-4">
             <label class="input-group mb-1" for="roleId">{{ __('general.Role') }}</label>
-            <input type="text" name="role_id" value="{{ $users->role_id }}" id="roleId" class="form-control" aria-label="roleId" readonly>
+            <input type="text" name="role_id" @if($users->role_id === '1') value="Admin" @else value="User" @endif id="roleId" class="form-control" aria-label="roleId" readonly>
         </div>
 
         <div class="col-sm-6 mb-4">

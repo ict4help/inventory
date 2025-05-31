@@ -91,12 +91,12 @@
 
                     <div class="col-sm-6 col-md-6 mb-4">
                         <label class="input-group mb-1" for="defaultCurrency">{{ __('general.Curency') }}</label>
-                        <input type="text" name="default_currency" id="defaultCurrency" class="form-control" aria-label="defaultCurrency" required placeholder="EUR, USD...">
+                        <input type="text" name="default_currency" id="defaultCurrency" class="form-control" aria-label="defaultCurrency" placeholder="EUR, USD..." required>
                     </div>
 
                     <div class="col-sm-6 col-md-6 mb-4">
                         <label class="input-group mb-1" for="statuscompany">{{ __('general.Status') }}</label>
-                        <select class="form-select" name="status" id="statuscompany" aria-label="statuscompany" required="true">
+                        <select class="form-select" name="status" id="statuscompany" aria-label="statuscompany" required>
                             <option value="Active">{{ __('general.Active') }}</option>
                             <option value="Inactive">{{ __('general.Inactive') }}</option>
                         </select>

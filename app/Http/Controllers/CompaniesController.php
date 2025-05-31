@@ -129,10 +129,10 @@ class CompaniesController extends Controller
     public function destroy(string $id)
     {
         //
-        $companies = Company::findOrFail($id);
+        $companie = Company::findOrFail($id);
 
-        if ($companies->created_by == Auth::user()->id OR Company::isAdmin()) {
-            $companies->delete();
+        if ($companie->created_by == Auth::user()->id OR Company::isAdmin()) {
+            $companie->delete();
             return redirect()->route('company.index')->with('success', __('general.Record_Deleted'));
 
         }else{

@@ -64,8 +64,9 @@ class LabelsController extends Controller
     {
         //
         $labels = Label::findOrFail($id);
+        $updatedBy = Auth::user()->id;
 
-        return view('label.edit', compact('labels'));
+        return view('label.edit', compact('labels', 'updatedBy'));
     }
 
     /**
@@ -126,9 +127,9 @@ class LabelsController extends Controller
     public function destroy(string $id)
     {
         //
-        $labels = Label::findOrFail($id);
+        $label = Label::findOrFail($id);
 
-        $labels->delete();
+        $label->delete();
 
         return redirect()->back()->with('success', __('general.Record_Deleted'));
     }

@@ -36,12 +36,19 @@ class CriticalStockAlert extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
-        return (new MailMessage)
+        /*return (new MailMessage)
             ->subject('🛑 Critical Stock Alert')
             ->line("Item: {$this->item->item_name}")
             ->line("Stock: {$this->item->item_per_unit} / Alert Level: {$this->item->stock_alert}")
             ->action('View Item', url("/items/{$this->item->id}"))
-            ->line('Please check stock and restock if needed.');
+            ->line('Please check stock and restock if needed.');*/
+
+        return (new MailMessage)
+            ->subject('🛑 ' . __('general.Critical_Stock_Alert'))
+            ->line(__('general.Item') . ': ' . $this->item->item_name)
+            ->line(__('general.Stock') . ': ' . $this->item->item_per_unit . __('general.Alert_Level') . ': ' . $this->item->stock_alert)
+            ->action(__('general.View_Item'), url("/item/{$this->item->id}"))
+            ->line(__('general.Check_Restore_Stock'));
     }
 
     /**

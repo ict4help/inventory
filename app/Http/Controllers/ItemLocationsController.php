@@ -122,10 +122,10 @@ class ItemLocationsController extends Controller
     public function destroy(string $id)
     {
         //
-        $itemlocations = ItemLocation::findOrFail($id);
+        $itemlocation = ItemLocation::findOrFail($id);
 
-        if ($itemlocations->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
-            $itemlocations->delete();
+        if ($itemlocation->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+            $itemlocation->delete();
 
         }else{
         

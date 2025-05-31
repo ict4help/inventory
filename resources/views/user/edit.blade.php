@@ -50,7 +50,7 @@
 
             <div class="col-sm-3 mb-4">
                 <label class="input-group mb-1" for="userPassword">{{ __('general.Password') }} {{ __('general.Min_04') }}</label>
-                <input type="password" name="password" id="userPassword" class="form-control" aria-label="userPassword" placeholder="{{ __('general.Leave_Blank') }}">
+                <input type="password" name="password" autocomplete="new-password" id="userPassword" class="form-control" aria-label="userPassword" placeholder="{{ __('general.Leave_Blank') }}">
             </div>
 
             <div class="col-sm-2 mb-4">

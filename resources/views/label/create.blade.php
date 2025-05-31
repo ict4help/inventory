@@ -19,22 +19,22 @@
         <div class="row">
             <div class="col-sm-12 col-md-12 mb-4">
                 <label class="input-group mb-2" for="labelName">{{ __('general.Name') }}</label>
-                <input type="text" name="lname" id="labelName" class="form-control" aria-label="labelName" placeholder="">
+                <input type="text" name="lname" id="labelName" class="form-control" aria-label="labelName" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-2" for="labelStart">{{ __('general.Label_Start') }}</label>
-                <input type="number" step="1" min="0" max="9999" name="lstart" id="labelStart" class="form-control" aria-label="labelStart">
+                <input type="number" step="1" min="0" max="9999" name="lstart" id="labelStart" class="form-control" aria-label="labelStart" required>
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-2" for="labelEnd">{{ __('general.Label_End') }}</label>
-                <input type="number" step="1" min="0" max="9999" name="lend" id="labelEnd" class="form-control" aria-label="labelEnd">
+                <input type="number" step="1" min="0" max="9999" name="lend" id="labelEnd" class="form-control" aria-label="labelEnd" required>
             </div>
 
             <div class="col-sm-12 col-md-12 mb-4">
                 <label class="input-group mb-2" for="labelMeasure">{{ __('general.Measure') }}</label>
-                <select class="form-select" name="lmeasure" id="labelMeasure" aria-label="labelMeasure" required="true">
+                <select class="form-select" name="lmeasure" id="labelMeasure" aria-label="labelMeasure" required>
                     <option value="in">{{ __('general.In') }}</option>
                     <option value="cm">{{ __('general.Cm') }}</option>
                 </select>
@@ -42,57 +42,57 @@
 
             <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-2" for="labelHeight">{{ __('general.Label_Height') }}</label>
-                <input type="number" step="0.01" min="0" max="9999" name="lheight" id="labelHeight" class="form-control" aria-label="labelHeight">
+                <input type="number" step="0.01" min="0" max="9999" name="lheight" id="labelHeight" class="form-control" aria-label="labelHeight" required>
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-2" for="labelWidth">{{ __('general.Label_Width') }}</label>
-                <input type="number" step="0.01" min="0" max="9999" name="lwidth" id="labelWidth" class="form-control" aria-label="labelWidth">
+                <input type="number" step="0.01" min="0" max="9999" name="lwidth" id="labelWidth" class="form-control" aria-label="labelWidth" required>
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-2" for="labelSpaceBottom">{{ __('general.Label_Space_Bottom') }}</label>
-                <input type="number" step="0.01" min="0" max="9999" name="lsbottom" id="labelSpaceBottom" class="form-control" aria-label="labelSpaceBottom">
+                <input type="number" step="0.01" min="0" max="9999" name="lsbottom" id="labelSpaceBottom" class="form-control" aria-label="labelSpaceBottom" required>
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-2" for="labelSpaceLeft">{{ __('general.Label_Space_Left') }}</label>
-                <input type="number" step="0.01" min="0" max="9999" name="lsleft" id="labelSpaceLeft" class="form-control" aria-label="labelSpaceLeft">
+                <input type="number" step="0.01" min="0" max="9999" name="lsleft" id="labelSpaceLeft" class="form-control" aria-label="labelSpaceLeft" required>
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-2" for="pageHeight">{{ __('general.Page_Height') }}</label>
-                <input type="number" step="0.01" min="0" max="9999" name="pheight" id="pageHeight" class="form-control" aria-label="pageHeight">
+                <input type="number" step="0.01" min="0" max="9999" name="pheight" id="pageHeight" class="form-control" aria-label="pageHeight" required>
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-2" for="pageWidth">{{ __('general.Page_Width') }}</label>
-                <input type="number" step="0.01" min="0" max="9999" name="pwidth" id="pageWidth" class="form-control" aria-label="pageWidth">
+                <input type="number" step="0.01" min="0" max="9999" name="pwidth" id="pageWidth" class="form-control" aria-label="pageWidth" required>
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-2" for="paddingTop">{{ __('general.Padding_Top') }}</label>
-                <input type="number" step="0.01" min="0" max="9999" name="padtop" id="paddingTop" class="form-control" aria-label="paddingTop">
+                <input type="number" step="0.01" min="0" max="9999" name="padtop" id="paddingTop" class="form-control" aria-label="paddingTop" required>
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-2" for="paddingBottom">{{ __('general.Padding_Bottom') }}</label>
-                <input type="number" step="0.01" min="0" max="9999" name="padbottom" id="paddingBottom" class="form-control" aria-label="paddingBottom">
+                <input type="number" step="0.01" min="0" max="9999" name="padbottom" id="paddingBottom" class="form-control" aria-label="paddingBottom" required>
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-2" for="paddingLeft">{{ __('general.Padding_Left') }}</label>
-                <input type="number" step="0.01" min="0" max="9999" name="padleft" id="paddingLeft" class="form-control" aria-label="paddingLeft">
+                <input type="number" step="0.01" min="0" max="9999" name="padleft" id="paddingLeft" class="form-control" aria-label="paddingLeft" required>
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-2" for="paddingRight">{{ __('general.Padding_Right') }}</label>
-                <input type="number" step="0.01" min="0" max="9999" name="padright" id="paddingRight" class="form-control" aria-label="paddingRight">
+                <input type="number" step="0.01" min="0" max="9999" name="padright" id="paddingRight" class="form-control" aria-label="paddingRight" required>
             </div>
 
             <div class="col-sm-12 col-md-12 mb-4">
                 <label class="input-group mb-2" for="labelStatus">{{ __('general.Status') }}</label>
-                <select class="form-select" name="status" id="labelStatus" aria-label="labelStatus" required="true">
+                <select class="form-select" name="status" id="labelStatus" aria-label="labelStatus" required>
                     <option value="Active">{{ __('general.Active') }}</option>
                     <option value="Inactive">{{ __('general.Inactive') }}</option>
                 </select>

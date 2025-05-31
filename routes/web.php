@@ -13,6 +13,7 @@ use App\Http\Controllers\ItemLocationsController;
 use App\Http\Controllers\LabelsController;
 use App\Http\Controllers\PrintLabelsController;
 use App\Http\Controllers\UnitsController;
+use App\Http\Controllers\UnitMeasuresController;
 use App\Http\Controllers\UsersController;
 use App\Http\Controllers\UserActionsController;
 use App\Http\Controllers\EmailLogsController;
@@ -60,7 +61,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/description', function () { return view('description');});
 
     //Home
-    Route::post('updateuser', [HomeController::class, 'updateUser'])->name('updateUser');
+    Route::post('updateuserprofile', [HomeController::class, 'updateUserProfile'])->name('updateUserProfile');
 
     //Users
     Route::resource('user', 'App\Http\Controllers\UsersController');
@@ -76,11 +77,16 @@ Route::middleware('auth')->group(function () {
     Route::resource('item', 'App\Http\Controllers\ItemsController');
     //Route::get('/getItemDetails/{id}', 'App\Http\Controllers\ItemsController@getItemDetails');
     Route::get('/getitemdetails/{id}', [ItemsController::class, 'getItemDetails']);
+    Route::post('newproducer', [ItemsController::class, 'itemProducerStore'])->name('itemProducer.store');
+    Route::post('newlocation', [ItemsController::class, 'itemLocationStore'])->name('itemLocation.store');
     Route::post('newgroup', [ItemsController::class, 'itemGroupStore'])->name('itemGroup.store');
+    Route::post('newunit', [ItemsController::class, 'itemUnitStore'])->name('itemUnit.store');
+    Route::post('newunitmeasure', [ItemsController::class, 'itemUnitMeasureStore'])->name('itemUnitMeasure.store');
     Route::get('/item/{id}/copy', [ItemsController::class, 'copyItem'])->name('item.copy');
     Route::post('/items/import', [ItemsController::class, 'importItems'])->name('items.import');
     Route::get('/items/template', [ItemsController::class, 'downloadTemplate'])->name('items.template');
     Route::get('/itemSelection', [ItemsController::class, 'indexSelection'])->name('item.indexSelection');
+    Route::get('/itemFilterTop/{filterTop}', [ItemsController::class, 'indexFilterTop'])->name('item.indexFilterTop');
 
     //ItemLocation
     Route::resource('itemlocation', 'App\Http\Controllers\ItemLocationsController');
@@ -93,6 +99,10 @@ Route::middleware('auth')->group(function () {
     //Unit
     Route::resource('unit', 'App\Http\Controllers\UnitsController');
     Route::get('/unit/{id}/copy', [UnitsController::class, 'copyUnit'])->name('unit.copy');
+
+    //UnitMeasure
+    Route::resource('unitmeasure', 'App\Http\Controllers\UnitMeasuresController');
+    Route::get('/unitmeasure/{id}/copy', [UnitMeasuresController::class, 'copyUnitMeasure'])->name('unitmeasure.copy');
 
     //Label
     Route::resource('label', 'App\Http\Controllers\LabelsController');
@@ -145,6 +155,14 @@ Route::middleware('auth')->group(function () {
             return redirect()->back()->with('error', __('general.This_ommand_Is_Prohibited'));
         }
     })->middleware(['auth', 'verified'])->name('configclear');
+    Route::post('viewclear', function () {
+        if (Auth::user()->role_id == 1) {
+            Artisan::call('view:clear');
+            return redirect()->back()->with('success', __('general.Completed_With_Success'));
+        }else{
+            return redirect()->back()->with('error', __('general.This_ommand_Is_Prohibited'));
+        }
+    })->middleware(['auth', 'verified'])->name('viewclear');
     Route::post('composer-dump-autoload', function () {
         if (Auth::user()->role_id == 1) {
             system('composer dump-autoload');

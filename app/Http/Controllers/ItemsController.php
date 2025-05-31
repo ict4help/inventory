@@ -12,6 +12,7 @@ use App\Models\Item;
 use App\Models\Company;
 use App\Models\Group;
 use App\Models\Unit;
+use App\Models\UnitMeasure;
 use App\Models\ItemLocation;
 use DNS1D;
 use DNS2D;
@@ -99,6 +100,40 @@ class ItemsController extends Controller
     }
 
     /**
+     * Display a listing of the resource by DashboardFilterTop.
+     */
+    public function indexFilterTop($filterTop)
+    {
+        //
+        if ($filterTop == 'All') {
+            $items = Item::orderBy('id', 'desc')->get();
+        }
+        elseif ($filterTop == __('general.Active')) {
+            $items = Item::where('status', $filterTop)->orderBy('id', 'desc')->get();
+        }elseif ($filterTop == __('general.Inactive')) {
+            $items  = Item::where('status', $filterTop)->orderBy('id', 'asc')->get();
+        }elseif ($filterTop == __('general.Warning')) {
+            $items  = Item::where('status', __('general.Active'))->where(function($query) {$query->whereRaw('item_per_unit - stock_alert = 0')->orWhereRaw('item_per_unit - stock_alert = 1');})->orderBy('id', 'asc')->get();
+        }elseif ($filterTop == __('general.Alert')) {
+            $items  = Item::where('status', __('general.Active'))->whereColumn('item_per_unit', '<', 'stock_alert')->orderBy('id', 'asc')->get();
+        }else{}
+        
+        $items_Active  = Item::where('status', 'Active')->orderBy('id', 'asc')->count();
+        $items_Inactive  = Item::where('status', 'Inactive')->orderBy('id', 'asc')->count();
+        $items_Warning  = Item::where('status', 'Active')->where(function($query) {$query->whereRaw('item_per_unit - stock_alert = 0')->orWhereRaw('item_per_unit - stock_alert = 1');})->orderBy('id', 'asc')->count();
+        $items_Alert  = Item::where('status', 'Active')->whereColumn('item_per_unit', '<', 'stock_alert')->orderBy('id', 'asc')->count();
+        // $items_Alert  = Item::where('status', 'Active')->whereRaw('item_per_unit < stock_alert')->orderBy('id', 'asc')->count(); //works too
+
+        $iconview = DB::table('icons')->value('icon_view');
+        $iconedit = DB::table('icons')->value('icon_edit');
+        $icondelete = DB::table('icons')->value('icon_delete');
+
+        //dd($items_Warning);
+
+        return view('item.index', compact('items', 'items_Active', 'items_Inactive', 'items_Warning', 'items_Alert', 'iconview', 'iconedit', 'icondelete'));
+    }
+
+    /**
      * Show the form for creating a new resource.
      */
     public function create()
@@ -106,10 +141,11 @@ class ItemsController extends Controller
         //
         $companies = Company::orderBy('id', 'desc')->get();
         $units = Unit::orderBy('id', 'desc')->get();
+        $unitmeasures = UnitMeasure::orderBy('id', 'desc')->get();
         $groups = Group::orderBy('id', 'desc')->get();
         $itemlocations = ItemLocation::orderBy('id', 'desc')->get();
 
-        return view('item.create', compact('companies', 'units', 'groups', 'itemlocations'));
+        return view('item.create', compact('companies', 'units', 'unitmeasures', 'groups', 'itemlocations'));
     }
 
     /**
@@ -136,7 +172,7 @@ class ItemsController extends Controller
         $request->item_sold_to = Request::get('item_sold_to');
         $request->item_sold_date = Request::get('item_sold_date');        
         $request->item_sold_price = Request::get('item_sold_price');
-        $request->unit_measurement = Request::get('unit_measurement');
+        $request->unit_measure_id = Request::get('unit_measure_id');
         $request->item_lenght = Request::get('item_lenght'); 
         $request->item_height = Request::get('item_height'); 
         $request->item_width = Request::get('item_width'); 
@@ -162,6 +198,72 @@ class ItemsController extends Controller
     /**
      * Store a newly created resource in storage.
      */
+    public function itemProducerStore(Request $request)
+    {
+        //
+        $request = new Company;
+
+        $request->name = Request::get('name');
+        $request->vatnr = Request::get('vatnr');
+        $request->cuinr = Request::get('cuinr');
+        $request->cifnr = Request::get('cifnr');
+        $request->phonenumber = Request::get('phonenumber');
+        $request->country = Request::get('country');
+        $request->city = Request::get('city');        
+        $request->zip = Request::get('zip');   
+        $request->email = Request::get('email');     
+        $request->county = Request::get('county');
+        $request->address = Request::get('address');
+        $request->bank_name = Request::get('bank_name');
+        $request->bank_account = Request::get('bank_account');
+        $request->website = Request::get('website');
+        $request->default_currency = Request::get('default_currency');
+        $request->status = Request::get('status');
+        $request->company_note = Request::get('company_note');
+        $request->company_term = Request::get('company_term');
+        $request->created_by = Auth::user()->id;
+
+        $request->save();
+
+        return back();
+        /*return redirect()->route('item.create');*/
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function itemUnitStore(Request $request)
+    {
+        //
+        $unitname = Request::get('unitname');
+        $status = Request::get('status');
+        $createdby = Auth::user()->id;
+
+        Unit::orderBy('id', 'desc')->insert(['unitname' => $unitname, 'status' => $status, 'created_by' => $createdby]);
+
+        return back();
+        /*return redirect()->route('item.create');*/
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function itemUnitMeasureStore(Request $request)
+    {
+        //
+        $unitmeasurename = Request::get('unitmeasurename');
+        $status = Request::get('status');
+        $createdby = Auth::user()->id;
+
+        UnitMeasure::orderBy('id', 'desc')->insert(['unitmeasurename' => $unitmeasurename, 'status' => $status, 'created_by' => $createdby]);
+
+        return back();
+        /*return redirect()->route('item.create');*/
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
     public function itemGroupStore(Request $request)
     {
         //
@@ -176,18 +278,37 @@ class ItemsController extends Controller
     }
 
     /**
+     * Store a newly created resource in storage.
+     */
+    public function itemLocationStore(Request $request)
+    {
+        //
+        $request = new ItemLocation;
+
+        $request->itemlocation_name = Request::get('itemlocation_name');
+        $request->status = Request::get('status');
+        $request->created_by = Auth::user()->id;
+
+        $request->save();
+
+        return back();
+        /*return redirect()->route('item.create');*/
+    }
+
+    /**
      * Display the specified resource.
      */
     public function show(string $id)
     {
         //
-        $items = Item::findOrFail($id);
+        $item = Item::findOrFail($id);
         $companies = Company::orderBy('id', 'desc')->get();
-        $units = Unit::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $groups = Group::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $itemlocations = ItemLocation::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $units = Unit::orderBy('id', 'desc')->get();
+        $unitmeasures = UnitMeasure::orderBy('id', 'desc')->get();
+        $groups = Group::orderBy('id', 'desc')->get();
+        $itemlocations = ItemLocation::orderBy('id', 'desc')->get();
 
-        return view('item.show', compact('items', 'companies', 'units', 'groups', 'itemlocations'));
+        return view('item.show', compact('item', 'companies', 'units', 'unitmeasures', 'groups', 'itemlocations'));
     }
 
     /**
@@ -196,13 +317,14 @@ class ItemsController extends Controller
     public function edit(string $id)
     {
         //
-        $items = Item::findOrFail($id);
+        $item = Item::findOrFail($id);
         $companies = Company::orderBy('id', 'desc')->get();
         $units = Unit::orderBy('id', 'desc')->get();
+        $unitmeasures = UnitMeasure::orderBy('id', 'desc')->get();
         $groups = Group::orderBy('id', 'desc')->get();
         $itemlocations = ItemLocation::orderBy('id', 'desc')->get();
 
-        return view('item.edit', compact('items', 'companies', 'units', 'groups', 'itemlocations'));
+        return view('item.edit', compact('item', 'companies', 'units', 'unitmeasures', 'groups', 'itemlocations'));
     }
 
     /**
@@ -229,7 +351,7 @@ class ItemsController extends Controller
         $request->item_sold_to = Request::get('item_sold_to');
         $request->item_sold_date = Request::get('item_sold_date');        
         $request->item_sold_price = Request::get('item_sold_price');
-        $request->unit_measurement = Request::get('unit_measurement');
+        $request->unit_measure_id = Request::get('unit_measure_id');
         $request->item_lenght = Request::get('item_lenght'); 
         $request->item_height = Request::get('item_height'); 
         $request->item_width = Request::get('item_width'); 
@@ -283,7 +405,7 @@ class ItemsController extends Controller
             'item_sold_to' => $item->item_sold_to,
             'item_sold_date' => $item->item_sold_date,
             'item_sold_price' => $item->item_sold_price,
-            'unit_measurement' => $item->unit_measurement,
+            'unit_measure_id' => $item->unit_measure_id,
             'item_lenght' => $item->item_lenght,
             'item_height' => $item->item_height,
             'item_width' => $item->item_width,
@@ -347,9 +469,9 @@ class ItemsController extends Controller
     public function destroy(string $id)
     {
         //
-        $taxes = Item::findOrFail($id);
+        $item = Item::findOrFail($id);
 
-        $taxes->delete();
+        $item->delete();
 
         return redirect()->route('item.index')->with('success', __('Deleted Successfully'));
     }

@@ -40,12 +40,12 @@
                             <td>
                                 <div class="input-group">
                                     <!-- <a href="{{ route('unit.show',[$unit->id]) }}" class="btn btn-sm btn-outline-info"><div class="{{ $iconview }}"></div></img></a> -->
-                                    <a href="{{ route('unit.edit',[$unit->id]) }}" class="btn btn-sm btn-outline-success"><div class="{{ $iconedit }}"></div></img></a>
-                                    <a href="{{ route('unit.copy', $unit->id) }}" class="btn btn-sm btn-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Copy')}}"><i class="bi bi-copy"></i></a>
+                                    <a href="{{ route('unit.edit',[$unit->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}"><div class="{{ $iconedit }}"></div></img></a>
+                                    <a href="{{ route('unit.copy', $unit->id) }}" class="btn btn-sm btn-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Copy')}}" onclick="return confirm('{{__('general.Copy_Confirm')}}');"><i class="bi bi-copy"></i></a>
                                     <form method="POST" action="{{ route('unit.destroy',[$unit->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
                                     @csrf
                                     @method ('DELETE')
-                                    <button class="btn btn-sm btn-outline-danger" type="submit"><div class="{{ $icondelete }}"></div></img></button>
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Delete')}}"><div class="{{ $icondelete }}"></div></img></button>
                                     </form>
                                 </div>
                             </td>

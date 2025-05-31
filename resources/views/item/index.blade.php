@@ -35,6 +35,7 @@
                     <th>{{ __('general.Serial') }}</th>
                     <th>{{ __('general.Price') }}</th>
                     <th>{{ __('general.Unit') }}</th>
+                    <th>{{ __('general.UnitMeasure') }}</th>
                     <th>{{ __('general.Group') }}</th>
                     <th>{{ __('general.Reserved') }}</th>
                     <th>{{ __('general.Require') }}</th>
@@ -43,7 +44,7 @@
                     <th>{{ __('general.Stock_Status') }}</th>
                     <th>{{ __('general.Status') }}</th>
                     <th>{{ __('general.Description') }}</th>
-                    <!-- <th>{{ __('general.Created_By') }}</th> -->
+                    <th>{{ __('general.Created_By') }}</th>
                     <th>{{ __('general.Options') }}</th>
                 </tr>
             </thead>
@@ -59,6 +60,7 @@
                             <td>{{ $item->item_serial }}</td>
                             <td>{{ $item->price }}</td>
                             <td>{!! $item->itemUnit['unitname'] ?? ''!!}</td>
+                            <td>{!! $item->itemUnitMeasure['unitmeasurename'] ?? ''!!}</td>
                             <td>{!! $item->itemGroup['group_name'] ?? ''!!}</td>
                             <td>{{ $item->item_reservation }}</td>
                             <td>{{ $item->item_requirement }}</td>
@@ -73,7 +75,7 @@
                             @endif
                             <td>{{ $item->status }}</td>
                             <td>{!! Str::limit($item->item_description, 25) !!}</td>
-                            <!-- <td>{!! $item->itemUserName['name'] ?? ''!!}</td> -->
+                            <td>{!! $item->itemUserName['name'] ?? ''!!}</td>
                             <td>
                                 <div class="input-group">
                                     <a href="{{ route('item.show',[$item->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><div class="{{ $iconview }}"></div></a>

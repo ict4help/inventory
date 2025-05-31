@@ -13,8 +13,8 @@ return [
     |
     */
 
-    'failed' => 'These credentials do not match our records.',
-    'password' => 'The provided password is incorrect.',
-    'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
+    'failed' => 'Aceste date nu corespund cu inregistrarile noastre.',
+    'password' => 'Parola furnizata este incorecta.',
+    'throttle' => 'Prea multe incercari de conectare. Va rugam sa incercati din nou în :secunde.',
 
 ];

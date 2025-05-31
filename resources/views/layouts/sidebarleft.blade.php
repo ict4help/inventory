@@ -57,6 +57,7 @@
                 <li><a class="dropdown-item" href="{{route('itemlocation.create')}}">{{ __('general.Location') }}</a></li>
                 <li><a class="dropdown-item" href="{{route('group.create')}}">{{ __('general.Group') }}</a></li>
                 <li><a class="dropdown-item" href="{{route('unit.create')}}">{{ __('general.Unit') }}</a></li>
+                <li><a class="dropdown-item" href="{{route('unitmeasure.create')}}">{{ __('general.UnitMeasure') }}</a></li>
                 <li><a class="dropdown-item" href="{{route('company.create')}}">{{ __('general.Company') }}</a></li>
                 <li><a class="dropdown-item" href="{{route('label.create')}}">{{ __('general.Label') }}</a></li>
                 <li><a class="dropdown-item" href="{{route('printlabel.create')}}">{{ __('general.PrintLabel') }}</a></li>
@@ -67,6 +68,7 @@
                 <li><i class="bi bi-geo-alt"></i><a href="{{route('itemlocation.index')}}" class="ms-2">{{ __('general.Locations') }}</a></li>
                 <li><i class="bi bi-collection"></i><a href="{{route('group.index')}}" class="ms-2">{{ __('general.Groups') }}</a></li>
                 <li><i class="bi bi-aspect-ratio"></i><a href="{{route('unit.index')}}" class="ms-2">{{ __('general.Units') }}</a></li>
+                <li><i class="bi bi-aspect-ratio"></i><a href="{{route('unitmeasure.index')}}" class="ms-2">{{ __('general.UnitsMeasure') }}</a></li>
                 <li><i class="bi bi-building-check"></i><a href="{{route('company.index')}}" class="ms-2">{{ __('general.Companies') }}</a></li>
                 <li><i class="bi bi-tag"></i><a href="{{route('label.index')}}" class="ms-2">{{ __('general.Labels') }}</a></li>
                 <li><i class="bi bi-tag"></i><a href="{{route('printlabel.index')}}" class="ms-2">{{ __('general.PrintLabels') }}</a></li>
@@ -89,7 +91,7 @@
                     <hr><div class="text-center"><a href="{{route('home')}}">Copyright &copy; {{ date('Y') }} <p>{{$appname}}</p></a></div>
                 @endif
                 <div class="text-center"><a href="{{route('home')}}">Copyright &copy; {{ date('Y') }} <p>{{$appname}}</p></a></div><hr>
-                <div class="text-center">{{date(NOW())}}</div><hr>
+                <div class="text-center">{{date(NOW())}}</div>
 
                 <!-- PayPal Donation Script -->
                 @if(Schema::hasTable('settings') AND $showdonation == 'YES')
@@ -109,6 +111,7 @@
                 </script>
                 </div>
                 @else
+                <hr>
                 @endif
             </ul>
         @else

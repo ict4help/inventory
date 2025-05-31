@@ -78,8 +78,8 @@ class EmailLogsController extends Controller
     public function destroy(string $id)
     {
         //
-        $emaillogs = EmailLog::findOrFail($id);
-        $emaillogs->delete();
+        $emaillog = EmailLog::findOrFail($id);
+        $emaillog->delete();
 
         return redirect()->route('emaillog.index')->with('success', __('general.Record_Deleted'));
     }

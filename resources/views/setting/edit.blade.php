@@ -20,42 +20,46 @@
                     <div class="col-sm-6 col-md-2 mb-2">
                         <form action="{{ route('cacheclear') }}" method="post" enctype="multipart/form-data">
                             @csrf
-                            <label for="cacheClear">Cache Clear:</label>
-                            <br><br>
-                            <button type="submit" class="btn btn-sm btn-success">Action</button>
+                            <label class="input-group mb-2" for="cacheClear">Cache Clear:</label>
+                            <button type="submit" class="btn btn-sm btn-success form-control">Action</button>
                         </form>
                     </div>
                     <div class="col-sm-6 col-md-2 mb-2">
                         <form action="{{ route('configclear') }}" method="post" enctype="multipart/form-data">
                             @csrf
-                            <label for="configClear">Config Clear:</label>
-                            <br><br>
-                            <button type="submit" class="btn btn-sm btn-success">Action</button>
+                            <label class="input-group mb-2" for="configClear">Config Clear:</label>
+                            <button type="submit" class="btn btn-sm btn-success form-control">Action</button>
+                        </form>
+                    </div>
+                    <div class="col-sm-6 col-md-2 mb-2">
+                        <form action="{{ route('viewclear') }}" method="post" enctype="multipart/form-data">
+                            @csrf
+                            <label class="input-group mb-2" for="configClear">Views Clear:</label>
+                            <button type="submit" class="btn btn-sm btn-success form-control">Action</button>
                         </form>
                     </div>
                     <div class="col-sm-6 col-md-2 mb-2">
                         <form action="{{ route('composer-dump-autoload') }}" method="post" enctype="multipart/form-data">
                             @csrf
-                            <label for="composerDumpAutoload">Composer Dump-Autoload:</label>
-                            <br><br>
-                            <button type="submit" class="btn btn-sm btn-success">Action</button>
+                            <label class="input-group mb-2" for="composerDumpAutoload">Dump-Autoload:</label>
+                            <button type="submit" class="btn btn-sm btn-success form-control">Action</button>
                         </form>
                     </div>
                     <div class="col-sm-6 col-md-2 mb-2">
                         <form action="{{ route('routeclear') }}" method="post" enctype="multipart/form-data">
                             @csrf
-                            <label for="routeClear">Route Clear:</label>
-                            <br><br>
-                            <button type="submit" class="btn btn-sm btn-success">Action</button>
+                            <label class="input-group mb-2" for="routeClear">Route Clear:</label>
+                            <button type="submit" class="btn btn-sm btn-success form-control">Action</button>
                         </form>
                     </div>
                     <div class="col-sm-6 col-md-2 mb-2">
                         <form action="{{ route('keygenerate') }}" method="post" enctype="multipart/form-data">
                             @csrf
-                            <label for="keyGenerate">Key Generate:</label>
-                            <i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('general.Keygenerate_Information') }}"></i>
-                            <br>
-                            <button type="submit" class="btn btn-sm btn-success">Action</button>
+                            <div class="input-group">
+                            <label class="input-group mb-2" for="keyGenerate">Key Generate:</label>
+                            <button type="submit" class="btn btn-sm btn-success form-control rounded" style="height: 28px;">Action</button>
+                            <span><i class="btn bi bi-exclamation-circle float-end" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('general.Keygenerate_Information') }}"></i></span>
+                            </div>                              
                         </form>
                     </div>
                 </div>
@@ -117,10 +121,11 @@
                 <div class="row">
                     <div class="col-12 mb-4">
                         <label class="input-group mb-2" for="showDoc">{{ __('general.Show_Documentation') }}</label>
-                        <select class="form-select" name="showdoc" value="{{ $settings->showdoc }}" id="showDoc" aria-label="showDoc">
-                            <option value="{{ $settings->showdoc }}" selected readonly>{{ $settings->showdoc }}</option>
-                            <option value="YES">{{ __('YES') }}</option>
-                            <option value="NO">{{ __('NO') }}</option>
+                        <select class="form-select" name="showdoc" id="showDoc" aria-label="showDoc" required>
+                            @php $showdoc1 = ['YES', 'NO']; @endphp
+                            @foreach ($showdoc1 as $showdoc)
+                                <option value="{{ $showdoc }}" {{ $settings->showdoc === $showdoc ? 'selected' : '' }}>{{ __($showdoc) }}</option>
+                            @endforeach            
                         </select>
                     </div>
                 </div>
@@ -132,10 +137,11 @@
                 <div class="row">
                     <div class="col-12 mb-4">
                         <label class="input-group mb-2" for="showDescr">{{ __('general.Show_Description') }}</label>
-                        <select class="form-select" name="showdescr" value="{{ $settings->showdescr }}" id="showDescr" aria-label="showDescr">
-                            <option value="{{ $settings->showdescr }}" selected readonly>{{ $settings->showdescr }}</option>
-                            <option value="YES">{{ __('YES') }}</option>
-                            <option value="NO">{{ __('NO') }}</option>
+                        <select class="form-select" name="showdescr" id="showDescr" aria-label="showDescr" required>
+                            @php $showdescr1 = ['YES', 'NO']; @endphp
+                            @foreach ($showdescr1 as $showdescr)
+                                <option value="{{ $showdescr }}" {{ $settings->showdescr === $showdescr ? 'selected' : '' }}>{{ __($showdescr) }}</option>
+                            @endforeach            
                         </select>
                     </div>
                 </div>
@@ -158,10 +164,11 @@
                 <div class="row">
                     <div class="col-12 mb-4">
                         <label class="input-group mb-2" for="showDonation">{{ __('general.Show_Donation') }}</label>
-                        <select class="form-select" name="showdonation" value="{{ $settings->showdonation }}" id="showDonation" aria-label="showDonation">
-                            <option value="{{ $settings->showdonation }}" selected readonly>{{ $settings->showdonation }}</option>
-                            <option value="YES">{{ __('YES') }}</option>
-                            <option value="NO">{{ __('NO') }}</option>
+                        <select class="form-select" name="showdonation" id="showDonation" aria-label="showDonation" required>
+                            @php $showdonation1 = ['YES', 'NO']; @endphp
+                            @foreach ($showdonation1 as $showdonation)
+                                <option value="{{ $showdonation }}" {{ $settings->showdonation === $showdonation ? 'selected' : '' }}>{{ __($showdonation) }}</option>
+                            @endforeach            
                         </select>
                     </div>
                 </div>
@@ -173,10 +180,11 @@
             <div class="card text-start p-2">
             <div class="input-group">
             <label class="input-group-text text-success" for="googleAnalyticStatus">{{ __('general.Google_Analytic_Status') }}</label>
-            <select required class="form-select" name="googleanalyticstatus" id="googleAnalyticStatus" aria-label="googleAnalyticStatus">
-                <option value="{{ $settings->googleanalyticstatus }}" selected readonly>{{ $settings->googleanalyticstatus }}</option>
-                <option value="{{ ('Enabled') }}">{{ __('Enabled') }}</option>
-                <option value="{{ ('Disabled') }}">{{ __('Disabled') }}</option>
+            <select class="form-select" name="googleanalyticstatus" id="googleAnalyticStatus" aria-label="googleAnalyticStatus" required>
+                @php $googleanalyticstatus1 = ['Enabled', 'Disabled']; @endphp
+                @foreach ($googleanalyticstatus1 as $googleanalyticstatus)
+                    <option value="{{ $googleanalyticstatus }}" {{ $settings->googleanalyticstatus === $googleanalyticstatus ? 'selected' : '' }}>{{ __($googleanalyticstatus) }}</option>
+                @endforeach            
             </select>
             </div>
             <label class="input-group-text text-success" for="googleAnalytic">{{ __('general.Google_Analytic_Code') }}</label>
@@ -194,10 +202,11 @@
             <div class="card text-start p-2">
             <div class="input-group">
             <label class="input-group-text text-success" for="menuStylesheetShowStatus">{{ __('general.Menu_Show_Stylesheet_Status') }}</label>
-            <select required class="form-select" name="menustylesheetshowstatus" id="menuStylesheetShowStatus" aria-label="menuStylesheetShowStatus">
-                <option value="{{ $settings->menustylesheetshowstatus }}" selected require>{{ $settings->menustylesheetshowstatus }}</option>
-                <option value="{{ ('Enabled') }}">{{ __('Enabled') }}</option>
-                <option value="{{ ('Disabled') }}">{{ __('Disabled') }}</option>
+            <select class="form-select" name="menustylesheetshowstatus" id="menuStylesheetShowStatus" aria-label="statusItem" required>
+                @php $menustylesheetshowstatus1 = ['Enabled', 'Disabled']; @endphp
+                @foreach ($menustylesheetshowstatus1 as $menustylesheetshowstatus)
+                    <option value="{{ $menustylesheetshowstatus }}" {{ $settings->menustylesheetshowstatus === $menustylesheetshowstatus ? 'selected' : '' }}>{{ __($menustylesheetshowstatus) }}</option>
+                @endforeach            
             </select>
             </div>
             <label class="input-group-text text-success" for="menuStylesheetShow">{{ __('general.Menu_Stylesheet_Code') }}</label>
@@ -214,7 +223,8 @@
     <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Update') }}">
     <a href="{{ route('setting.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
     </form>
-
+    
+</div>
 @elseif(Setting::isUser())
     @include('setting.edit_for_user')
 @else

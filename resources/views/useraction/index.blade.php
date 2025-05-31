@@ -49,7 +49,7 @@
                                         <form method="POST" action="{{ route('useraction.destroy',[$useraction->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
                                         @csrf
                                         @method ('DELETE')
-                                        <button class="btn btn-sm btn-outline-danger" type="submit"><div class="{{ $icondelete }}"></div></img></button>
+                                        <button class="btn btn-sm btn-outline-danger" type="submit"><div class="{{ $icondelete }}" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Delete')}}"></div></img></button>
                                         </form>
                                     </div>
                                 </td>

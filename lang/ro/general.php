@@ -92,6 +92,7 @@ return [
     'Updated_At' => 'Actualizat la',
     'Leave_Blank' => 'Nu completa nimic daca nu modifici...',
     'Print' => 'Printeaza',
+    'Select' => 'Selecteaza',
 
     //Dashboard-Home
     'Item_Count_by_Location' => 'Produse in locatii',
@@ -105,6 +106,7 @@ return [
     'Locations' => "Locatii",
     'Groups' => "Grupuri",
     'Units' => "Unitati",
+    'UnitsMeasure' => "Unitati de masura",
     'Companies' => "Companie",
     'Labels' => "Etichete",
     'PrintLabels' => "Print Etichete",
@@ -113,8 +115,11 @@ return [
     //Item
     'Item' => "Produs",
     'Location' => "Locatie",
-    'Group' => "Group",
-    'Unit' => "Unit",
+    'Group' => "Grup",
+    'Unit' => "Unitate",
+    'UnitType' => "cutie, palet...",
+    'UnitMeasure' => "Unitate de masura",
+    'UnitOfMeasure' => 'litru, metru...',
     'Label' => "Eticheta",
     'Setting' => "Setari",
     'Documentation' => "Documentatie",
@@ -135,9 +140,9 @@ return [
     'Item_Width' => "Latimea",
     'Item_Weight' => "Greutatea",
     'Item_Per_Unit' => "Bucati pe unitate (Cantitate)",
-    'Item_Reservation' => 'Rezervare produs (Cantitate rezervata)',
+    'Item_Reservation' => 'Cantitate rezervata',
     'Reserved' => 'Rezervat',
-    'Item_Requirement' => 'Item Requirement (Cantitate necesara)',
+    'Item_Requirement' => 'Cantitate necesara',
     'Require' => 'Necesar',
     'Stock_Alert' => 'Alerta stoc',
     'Stock_Status' => 'Stare stoc',
@@ -230,13 +235,9 @@ return [
     'Google_Analytic_Code' => "Codul Google Analytics",
     'Menu_Show_Stylesheet_Status' => "Afișează meniu",
     'Menu_Stylesheet_Code' => "Codul meniului",
-    'Keygenerate_Information' => "Dupa generarea unei noi chei veti fi deconectat(a).",
+    'Keygenerate_Information' => "Dupa generarea unei noi chei veti fi deconectat(a).",    
 
-    //Unit
-    'Unit' => "Unitate",
-    'Unit_Of_Measurement' => "Unitate de masura",
-
-    //Unit
+    //User
     'User' => "Utilizator",
     'Users' => "Utilizatori",
     'Role' => "Rol",
@@ -260,5 +261,9 @@ return [
     'Important' => 'Important',
     'Alert_QTY_Stock' => 'Alert QTY Stock',
     'Email_Cron_Info' => 'Adaugati acest lucru la crontab-ul serverului dvs. pentru a declansa planificatorul:<br> [* * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1]',
+    'Critical_Stock_Alert' => 'Alerta de stoc critic',
+    'Alert_Level' => ' / Nivel alerta',
+    'View_Item' => 'Vizualizeaza produsul',
+    'Check_Restore_Stock' => 'Va rugam sa verificati stocul si sa reaprovizionati daca este necesar.',
 
 ];

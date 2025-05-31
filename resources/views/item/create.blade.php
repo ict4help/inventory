@@ -40,31 +40,48 @@
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="itemProducer">{{ __('general.Producer') }}</label>
-                <select class="form-select" name="item_producer" id="itemProducer" aria-label="itemProducer" required>
-                    <option value="" disabled selected>{{ __('Select...') }}</option>
-                    @foreach($companies as $company) <option value="{{ $company->id }}">{{ $company->name }}</option>@endforeach
-                </select>
+                <div class="mb-4 input-group">
+                    <label class="input-group mb-1" for="itemProducer">{{ __('general.Producer') }}</label>
+                    <select class="form-select" name="item_producer" id="itemProducer" aria-label="itemProducer" required>
+                        <option value="" disabled selected>{{ __('Select...') }}</option>
+                        @foreach($companies as $company) <option value="{{ $company->id }}">{{ $company->name }}</option>@endforeach
+                    </select>
+                    <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#producerModal"><i class="bi bi-plus-lg"></i></a></span>
+                </div>
             </div>
 
-            <div class="col-sm-6 col-md-4 mb-4">
+            <div class="col-sm-6 col-md-2 mb-4">
                 <label class="input-group mb-1" for="priceItem">{{ __('general.Price') }}</label>
                 <input type="number" step="any" min="0" name="price" id="priceItem" class="form-control" aria-label="priceItem" required>
             </div>
             
-            <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="unitItem">{{ __('general.Unit') }}</label>
-                <select class="form-select" name="unit_id" id="unitItem" aria-label="unitItem" required>
-                    <option value="" disabled selected>{{ __('Select...') }}</option>
-                    @foreach($units as $unit) <option value="{{ $unit->id }}">{{ $unit->unitname }}</option>@endforeach
-                </select>
+            <div class="col-sm-6 col-md-3 mb-4">
+                <div class="mb-4 input-group">
+                    <label class="input-group mb-1" for="unitItem">{{ __('general.Unit') }}</label>
+                    <select class="form-select" name="unit_id" id="unitItem" aria-label="unitItem" required>
+                        <option value="" disabled selected>{{ __('general.Select') }}</option>
+                        @foreach($units as $unit) <option value="{{ $unit->id }}">{{ $unit->unitname }}</option>@endforeach
+                    </select>
+                    <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#unitModal"><i class="bi bi-plus-lg"></i></a></span>
+                </div>
             </div>
 
-            <div class="col-sm-6 col-md-4">
+            <div class="col-sm-6 col-md-3 mb-4">
+                <div class="mb-4 input-group">
+                    <label class="input-group mb-1" for="unitMeasurement">{{ __('general.UnitMeasure') }}</label>
+                    <select class="form-select" name="unit_measure_id" id="unitMeasurement" aria-label="unitMeasurement" required>
+                        <option value="" disabled selected>{{ __('general.Select') }}</option>
+                        @foreach($unitmeasures as $unitmeasure) <option value="{{ $unitmeasure->id }}">{{ $unitmeasure->unitmeasurename }}</option>@endforeach
+                    </select>
+                    <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#unitMeasureModal"><i class="bi bi-plus-lg"></i></a></span>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-md-4 mb-4">
                 <div class="mb-4 input-group">
                     <label class="input-group mb-1" for="groupId">{{ __('general.Group') }}</label>
                     <select class="form-select" name="group_id" id="groupId" aria-label="groupId" required>
-                        <option value="" disabled selected>{{ __('Select an option...') }}</option>
+                        <option value="" disabled selected>{{ __('general.Select') }}</option>
                         @foreach($groups as $group) <option value="{{ $group->id }}">{{ $group->group_name }}</option>@endforeach
                     </select>
                     <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#groupModal"><i class="bi bi-plus-lg"></i></a></span>
@@ -72,11 +89,14 @@
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="locationId">{{ __('general.Location') }}</label>
-                <select class="form-select" name="location_id" id="locationId" aria-label="locationId" required>
-                    <option value="" disabled selected>{{ __('Select...') }}</option>
-                    @foreach($itemlocations as $itemlocation) <option value="{{ $itemlocation->id }}">{{ $itemlocation->itemlocation_name }}</option>@endforeach
-                </select>
+                <div class="mb-4 input-group">
+                    <label class="input-group mb-1" for="locationId">{{ __('general.Location') }}</label>
+                    <select class="form-select" name="location_id" id="locationId" aria-label="locationId" required>
+                        <option value="" disabled selected>{{ __('general.Select') }}</option>
+                        @foreach($itemlocations as $itemlocation) <option value="{{ $itemlocation->id }}">{{ $itemlocation->itemlocation_name }}</option>@endforeach
+                    </select>
+                    <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#locationModal"><i class="bi bi-plus-lg"></i></a></span>
+                </div>
             </div>
 
             <div class="col-sm-6 col-md-1 mb-4">
@@ -115,14 +135,6 @@
             <div class="col-sm-6 col-md-3 mb-4">
                 <label class="input-group mb-1" for="itemSoldPrice">{{ __('general.Item_Sold_Price') }}</label>
                 <input type="number" value="0.00" step="any" min="0" name="item_sold_price" id="itemSoldPrice" class="form-control" aria-label="itemSoldPrice">
-            </div>
-
-            <div class="col-sm-6 col-md-2 mb-4">
-                <label class="input-group mb-1" for="unitMeasurement">{{ __('general.Unit_Of_Measurement') }}</label>
-                <select class="form-select" name="unit_measurement" id="unitMeasurement" aria-label="unitMeasurement" required>
-                    <option value="" disabled selected>{{ __('Select...') }}</option>
-                    @foreach($units as $unit) <option value="{{ $unit->id }}">{{ $unit->unitname }}</option>@endforeach
-                </select>
             </div>
 
             <div class="col-sm-6 col-md-2 mb-4">
@@ -174,8 +186,8 @@
             </div>
 
             <div class="col-sm-12 mb-4">
-                <label class="input-group mb-1" for="itemNote">{{ __('general.Notes') }}</label>
-                <textarea type="textarea" name="item_note" id="itemNote" class="form-control" aria-label="itemNote" rows="10"></textarea>
+                <label class="input-group mb-1" for="itemNote">{{ __('general.Notes') }} {{ __('general.255_char') }}</label>
+                <textarea type="textarea" maxlength="255" name="item_note" id="itemNote" class="form-control" aria-label="itemNote" rows="10"></textarea>
             </div>
 
         </div>
@@ -187,7 +199,11 @@
 
     </form>
 
+    @include('item.item_producer_modal')
+    @include('item.item_unit_modal')
+    @include('item.item_unitmeasure_modal')
     @include('item.item_group_modal')
+    @include('item.item_location_modal')
 
 </div>
 @else

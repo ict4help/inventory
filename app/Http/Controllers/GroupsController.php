@@ -123,10 +123,10 @@ class GroupsController extends Controller
     public function destroy(string $id)
     {
         //
-        $groups = Group::findOrFail($id);
+        $group = Group::findOrFail($id);
 
-        if ($groups->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
-            $groups->delete();
+        if ($group->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+            $group->delete();
 
         }else{
         

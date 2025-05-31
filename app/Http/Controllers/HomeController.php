@@ -63,7 +63,7 @@ class HomeController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function updateUser(Request $request)
+    public function updateUserProfile(Request $request)
     {
         //
 
@@ -72,7 +72,7 @@ class HomeController extends Controller
 
         if (!$passwordcheck) {
                 $user = User::where('id', Auth::user()->id)->update([
-                'role_id' => Request::get('role_id'),
+                // 'role_id' => Request::get('role_id'),
                 'name' => Request::get('name'),
                 'username' => Request::get('username'),
                 'email' => Request::get('email'),
@@ -81,7 +81,7 @@ class HomeController extends Controller
             ]);
         }else{
             $user = User::where('id', Auth::user()->id)->update([
-                'role_id' => Request::get('role_id'),
+                // 'role_id' => Request::get('role_id'),
                 'name' => Request::get('name'),
                 'username' => Request::get('username'),
                 'email' => Request::get('email'),
