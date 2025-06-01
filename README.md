@@ -14,7 +14,7 @@
 <h3>Documentation</h3>
 
 <p>
-    <a href="https://inventory.allinsidemarket.eu/documentation" target="_blank">https://inventory.allinsidemarket.eu/documentation</a>
+    <a href="https://inventory.allinsidemarket.eu/public/documentation" target="_blank">https://inventory.allinsidemarket.eu/documentation</a>
 
 <h3>Features</h3>
 <hr>
