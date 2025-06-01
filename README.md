@@ -1,20 +1,20 @@
 # inventory
 
 <strong>Manage items, allocate resources, and monitor them in real time with our intuitive Inventory.</strong>
-<ul><li>Build on Laravel 12 Framework, PHP 8.2.26 and MySQL 9.1.0</li><li>Full Source Code Included</li><li>Credentials to log in - admin@admin.com/admin123456 | user@admin.com/user123456)</li><li><a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a></li></li><li><a href="https://inventory.allinsidemarket.eu/public/documentation" target="_blank">Documentation</a></li><li><a href="https://youtu.be/gxt4jAbxczo" target="_blank">Video Documentation</a></li></ul>
+    <ul><li>Build on Laravel 12 Framework, PHP 8.2.26 and MySQL 9.1.0</li><li>Full Source Code Included</li><li>Credentials to log in - admin@admin.com/admin123456 | user@admin.com/user123456)</li><li><a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a></li></li><li><a href="https://inventory.allinsidemarket.eu/public/documentation" target="_blank">Documentation</a></li><li><a href="https://youtu.be/gxt4jAbxczo" target="_blank">Video Documentation</a></li></ul>
 
 <hr>
 
 <h3>Demo</h3>
 
 <p>
-    <a href="https://inventory.allinsidemarket.eu" target="_blank">https://inventory.allinsidemarket.eu</a>
+    <a href="{{url('https://inventory.allinsidemarket.eu')}}" target="_blank">https://inventory.allinsidemarket.eu</a>
 </p>
 
 <h3>Documentation</h3>
 
 <p>
-    <a href="https://inventory.allinsidemarket.eu/public/documentation" target="_blank">https://inventory.allinsidemarket.eu/documentation</a>
+    <a href="{{url('documentation')}}" target="_blank">https://inventory.allinsidemarket.eu/documentation</a>
 
 <h3>Features</h3>
 <hr>
@@ -29,6 +29,8 @@
     <li><strong>Labels</strong> – Create a label template for printing base on paddings, margins...</li>
     <li><strong>Print Label</strong> – Create a template of your label based on item and label selection.</li>
     <li><strong>Users</strong> – Setup user details and roles.</li>
+    <li><strong>UsersAction</strong> – Overview of user activity.</li>
+    <li><strong>Email Cron Job</strong> – Setup the Cron Job to Alert if an Item is below QTY Alert.</li>
 </ul>
 
 <hr>
