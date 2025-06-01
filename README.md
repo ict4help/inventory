@@ -1,4 +1,4 @@
-# inventory
+# Inventory
 
 <strong>Manage items, allocate resources, and monitor them in real time with our intuitive Inventory.</strong>
     <ul><li>Build on Laravel 12 Framework, PHP 8.2.26 and MySQL 9.1.0</li><li>Full Source Code Included</li><li>Credentials to log in - admin@admin.com/admin123456 | user@admin.com/user123456)</li><li><a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a></li></li><li><a href="https://inventory.allinsidemarket.eu/public/documentation" target="_blank">Documentation</a></li><li><a href="https://youtu.be/gxt4jAbxczo" target="_blank">Video Documentation</a></li></ul>
@@ -8,13 +8,13 @@
 <h3>Demo</h3>
 
 <p>
-    <a href="{{url('https://inventory.allinsidemarket.eu')}}" target="_blank">https://inventory.allinsidemarket.eu</a>
+    <a href="https://inventory.allinsidemarket.eu" target="_blank">https://inventory.allinsidemarket.eu</a>
 </p>
 
 <h3>Documentation</h3>
 
 <p>
-    <a href="{{url('documentation')}}" target="_blank">https://inventory.allinsidemarket.eu/documentation</a>
+    <a href="https://inventory.allinsidemarket.eu/documentation" target="_blank">https://inventory.allinsidemarket.eu/documentation</a>
 
 <h3>Features</h3>
 <hr>
