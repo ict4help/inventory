@@ -235,7 +235,8 @@ return [
     'Google_Analytic_Code' => "Google Analytic Code",
     'Menu_Show_Stylesheet_Status' => "Menu Show Stylesheet Status",
     'Menu_Stylesheet_Code' => "Menu Stylesheet Code",
-    'Keygenerate_Information' => "After generating the key you will be logged out.",    
+    'Keygenerate_Information' => "After generating the key you will be logged out.",
+    'Cron_Email_Address' => 'Cron Email Address', 
 
     //User
     'User' => "User",

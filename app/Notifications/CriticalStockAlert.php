@@ -36,6 +36,7 @@ class CriticalStockAlert extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
+        $sitepath = \App\Models\Setting::orderBy('id', 'desc')->value('sitepath');
         /*return (new MailMessage)
             ->subject('🛑 Critical Stock Alert')
             ->line("Item: {$this->item->item_name}")
@@ -47,7 +48,8 @@ class CriticalStockAlert extends Notification
             ->subject('🛑 ' . __('general.Critical_Stock_Alert'))
             ->line(__('general.Item') . ': ' . $this->item->item_name)
             ->line(__('general.Stock') . ': ' . $this->item->item_per_unit . __('general.Alert_Level') . ': ' . $this->item->stock_alert)
-            ->action(__('general.View_Item'), url("/item/{$this->item->id}"))
+            // ->action(__('general.View_Item'), url("/item/{$this->item->id}"))
+            ->action(__('general.View_Item'), $sitepath . "/item/{$this->item->id}")
             ->line(__('general.Check_Restore_Stock'));
     }
 

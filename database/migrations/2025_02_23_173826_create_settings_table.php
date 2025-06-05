@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('imgheight', 5);
             $table->string('imgwidth', 5);
             $table->string('sitepath', 100);
+            $table->string('cron_email', 45);
             $table->string('showdoc', 3);
             $table->string('showdescr', 3);
             $table->longText('googleanalytic')->nullable();

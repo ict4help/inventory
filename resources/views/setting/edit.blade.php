@@ -20,7 +20,7 @@
                     <div class="col-sm-6 col-md-2 mb-2">
                         <form action="{{ route('cacheclear') }}" method="post" enctype="multipart/form-data">
                             @csrf
-                            <label class="input-group mb-2" for="cacheClear">Cache Clear:</label>
+                            <label class="input-group mb-2" for="cacheClear">Cache & Lang Cache Clear:</label>
                             <button type="submit" class="btn btn-sm btn-success form-control">Action</button>
                         </form>
                     </div>
@@ -148,12 +148,23 @@
             </div>
         </div>
 
-        <div class="col-sm-6 col-md-6 mb-4">
+        <div class="col-sm-6 col-md-3 mb-4">
             <div class="card text-start p-2">
                 <div class="row">
                     <div class="col-12 mb-4">
                         <label class="input-group mb-2" for="sitePath">{{ __('general.Site_Path') }}</label>
                         <input type="text" name="sitepath" value="{{ $settings->sitepath }}" id="sitePath" class="form-control" aria-label="sitePath">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 mb-4">
+            <div class="card text-start p-2">
+                <div class="row">
+                    <div class="col-12 mb-4">
+                        <label class="input-group mb-1" for="cronEmail">{{ __('general.Cron_Email_Address') }}</label>
+                        <input type="text" name="cron_email" value="{{ $settings->cron_email }}" minlength="4" maxlength="45" pattern="^\S+$" title="{{ __('general.One_Word') }}" id="cronEmail" class="form-control" aria-label="cronEmail" required>
                     </div>
                 </div>
             </div>

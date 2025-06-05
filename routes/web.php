@@ -23,7 +23,8 @@ use App\Http\Controllers\InstallationsController;
     return view('home');
 });*/
 
-Route::post('/locale', LanguagesController::class)->name('language.switch');
+// Route::post('/locale', LanguagesController::class)->name('language.switch');
+Route::post('/language-switch', [LanguagesController::class, 'languageSwitch'])->name('language.switch');
 Route::get('/applogo/{file}', 'App\Http\Controllers\FilesController@getLogo')->name('appLogo');
 
 //Installation
@@ -142,6 +143,7 @@ Route::middleware('auth')->group(function () {
     Route::post('cacheclear', function () {
         if (Auth::user()->role_id == 1) {
             Artisan::call('cache:clear');
+            Artisan::call('cache:forget available_locales');
             return redirect()->back()->with('success', __('general.Completed_With_Success'));
         }else{
             return redirect()->back()->with('error', __('general.This_ommand_Is_Prohibited'));

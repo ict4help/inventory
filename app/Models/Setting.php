@@ -9,7 +9,7 @@ use Auth;
 class Setting extends Model
 {
     protected $table = 'settings';
-    protected $fillable = ['appname', 'license', 'imgheight', 'imgwidth', 'sitepath', 'showdoc', 'showdescr', 'googleanalyticstatus', 'googleanalytic', 'menustylesheetshowstatus', 'menustylesheetshow', 'menustylesheetnotshow', 'showdonation', 'created_by', 'updated_by'];
+    protected $fillable = ['appname', 'license', 'imgheight', 'imgwidth', 'sitepath', 'cron_email', 'showdoc', 'showdescr', 'googleanalyticstatus', 'googleanalytic', 'menustylesheetshowstatus', 'menustylesheetshow', 'menustylesheetnotshow', 'showdonation', 'created_by', 'updated_by'];
 
     public static function boot()
     {

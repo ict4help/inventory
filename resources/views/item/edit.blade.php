@@ -93,9 +93,9 @@
                 <div class="mb-4 input-group">
                     <label class="input-group mb-1" for="locationId">{{ __('general.Location') }}</label>
                     <select class="form-select" name="location_id" id="locationId" aria-label="locationId" required>
-                    <option value="{{ $item->location_id }}" selected>{!! $item->itemLocation['itemlocation_name'] ?? ''!!}</option>
-                    @foreach($itemlocations as $itemlocation) <option value="{{ $itemlocation->id }}">{{ $itemlocation->itemlocation_name }}</option>@endforeach
-                </select>
+                        <option value="" disabled {{ !$item->location_id ? 'selected' : '' }}>{{ __('general.Select') }}</option>
+                        @foreach($itemlocations as $itemlocation) <option value="{{ $itemlocation->id }}" {{ $item->location_id == $itemlocation->id ? 'selected' : '' }}>{{ $itemlocation->itemlocation_name }}</option>@endforeach
+                    </select>
                     <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#locationModal"><i class="bi bi-plus-lg"></i></a></span>
                 </div>
             </div>

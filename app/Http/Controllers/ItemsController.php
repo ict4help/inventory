@@ -473,6 +473,6 @@ class ItemsController extends Controller
 
         $item->delete();
 
-        return redirect()->route('item.index')->with('success', __('Deleted Successfully'));
+        return redirect()->route('item.index')->with('success', __('Deleted_Successfully'));
     }
 }

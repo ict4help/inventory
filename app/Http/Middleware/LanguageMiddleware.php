@@ -12,8 +12,8 @@ class LanguageMiddleware
 {
     public function handle($request, Closure $next)
     {
-        $locale = Session::get('locale') ?? 'en';
-        Session::put('locale', $locale);
+        $locale = Session::get('language') ?? 'en';
+        // Session::put('locale', $locale); // We don't need to call Session::put() again in the middleware unless you're defaulting it.
         App::setLocale($locale);
 
         return $next($request);

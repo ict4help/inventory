@@ -64,11 +64,16 @@ class SettingsController extends Controller
         //
         $request = Setting::findOrFail($id);
 
+        Request::validate([
+            'cron_email' => ['required', 'string', 'lowercase', 'email', 'min:4', 'max:45'],
+        ]);
+
         $request->appname = Request::get('appname'); 
         $request->license = Request::get('license');
         $request->imgheight = Request::get('imgheight'); 
         $request->imgwidth = Request::get('imgwidth');
         $request->sitepath = Request::get('sitepath');
+        $request->cron_email = Request::get('cron_email');
         $request->showdoc = Request::get('showdoc'); 
         $request->showdescr = Request::get('showdescr');
         $request->googleanalytic = Request::get('googleanalytic');

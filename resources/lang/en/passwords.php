@@ -20,7 +20,7 @@ return [
     'user' => "We can't find a user with that email address.",
 
     // inventory\vendor\laravel\framework\src\Illuminate\Auth\Notifications\ResetPassword.php
-    'Reset_Password_Notification' => 'Reset Password Notification',,
+    'Reset_Password_Notification' => 'Reset Password Notification',
     'Reset_Password_Received_Email' => 'You are receiving this email because we received a password reset request for your account.',
     'Reset_Password' => 'Reset_Password',
     'Reset_Password_Expire_Count' => 'This password reset link will expire in :count minutes.',

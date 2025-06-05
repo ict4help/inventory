@@ -34,7 +34,7 @@ return new class extends Migration
             $table->decimal('item_height', 5, 2)->nullable();
             $table->decimal('item_width', 5, 2)->nullable();
             $table->decimal('item_weight', 5, 2)->nullable();
-            $table->string('item_per_unit', 10)->nullable();
+            $table->decimal('item_per_unit', 10, 2)->nullable();
             $table->decimal('item_reservation', 10, 2)->nullable();
             $table->decimal('item_requirement', 10, 2)->nullable();
             $table->decimal('stock_alert', 10, 2)->nullable();

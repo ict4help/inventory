@@ -235,7 +235,8 @@ return [
     'Google_Analytic_Code' => "Codul Google Analytics",
     'Menu_Show_Stylesheet_Status' => "Afișează meniu",
     'Menu_Stylesheet_Code' => "Codul meniului",
-    'Keygenerate_Information' => "Dupa generarea unei noi chei veti fi deconectat(a).",    
+    'Keygenerate_Information' => "Dupa generarea unei noi chei veti fi deconectat(a).",
+    'Cron_Email_Address' => 'Cron Adresa Email', 
 
     //User
     'User' => "Utilizator",
