@@ -169,9 +169,6 @@ class ItemsController extends Controller
         $request->warranty_lifetime = Request::get('warranty_lifetime');
         $request->warranty_expires = Request::get('warranty_expires');
         $request->warranty_details = Request::get('warranty_details');
-        $request->item_sold_to = Request::get('item_sold_to');
-        $request->item_sold_date = Request::get('item_sold_date');        
-        $request->item_sold_price = Request::get('item_sold_price');
         $request->unit_measure_id = Request::get('unit_measure_id');
         $request->item_lenght = Request::get('item_lenght'); 
         $request->item_height = Request::get('item_height'); 
@@ -348,9 +345,6 @@ class ItemsController extends Controller
         $request->warranty_lifetime = Request::get('warranty_lifetime');
         $request->warranty_expires = Request::get('warranty_expires');
         $request->warranty_details = Request::get('warranty_details');
-        $request->item_sold_to = Request::get('item_sold_to');
-        $request->item_sold_date = Request::get('item_sold_date');        
-        $request->item_sold_price = Request::get('item_sold_price');
         $request->unit_measure_id = Request::get('unit_measure_id');
         $request->item_lenght = Request::get('item_lenght'); 
         $request->item_height = Request::get('item_height'); 
@@ -402,9 +396,6 @@ class ItemsController extends Controller
             'warranty_lifetime' => $item->warranty_lifetime,
             'warranty_expires' => $item->warranty_expires,
             'warranty_details' => $item->warranty_details,
-            'item_sold_to' => $item->item_sold_to,
-            'item_sold_date' => $item->item_sold_date,
-            'item_sold_price' => $item->item_sold_price,
             'unit_measure_id' => $item->unit_measure_id,
             'item_lenght' => $item->item_lenght,
             'item_height' => $item->item_height,

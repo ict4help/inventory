@@ -7,23 +7,21 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <form enctype="multipart/form-data" method="POST" action="{{ route('itemlocation.store') }}">
+        <form enctype="multipart/form-data" method="POST" action="{{ route('itemLocation.store') }}">
         @csrf
             
         <div class="text-start">
             <div class="row">
                 <div class="col-sm-12 mb-2">
                 <label class="input-itemlocation mb-1" for="itemLocationName">{{ __('general.Name') }}</label>
-                <input type="text" name="itemlocation_name" id="itemLocationName" class="form-control" aria-label="itemLocationName">
+                <input type="text" name="itemlocation_name" id="itemLocationName" class="form-control" aria-label="itemLocationName" required>
             </div>
 
             <div class="col-sm-12 mb-2">
-                <label class="input-itemlocation mb-1" for="statusItemLocation">{{ __('general.Status') }}</label>
+                <label class="input-group mb-1" for="statusItemLocation">{{ __('general.Status') }}</label>
                 <select class="form-select" name="status" id="statusItemLocation" aria-label="statusItemLocation" required>
-                    @php $status1 = ['Active', 'Inactive']; @endphp
-                    @foreach ($status1 as $status)
-                        <option value="{{ $status }}" {{ $item->status === $status ? 'selected' : '' }}>{{ __($status) }}</option>
-                    @endforeach            
+                    <option value="Active">{{ __('general.Active') }}</option>
+                    <option value="Inactive">{{ __('general.Inactive') }}</option>
                 </select>
             </div>
 

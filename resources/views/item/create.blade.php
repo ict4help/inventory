@@ -117,25 +117,7 @@
             <div class="col-sm-12 mb-4">
                 <label class="input-group mb-1" for="warrantyDetails">{{ __('general.Warranty') }} {{ __('general.Details') }} {{ __('general.255_char') }}</label>
                 <textarea type="textarea"  maxlength="255" name="warranty_details" id="warrantyDetails" class="form-control" aria-label="warrantyDetails" rows="10"></textarea>
-            </div>
-
-            <div class="col-sm-6 col-md-6 mb-4">
-                <label class="input-group mb-1" for="itemSoldTo">{{ __('general.Item_Sold_To') }}</label>
-                <select class="form-select" name="item_sold_to" id="itemSoldTo" aria-label="itemSoldTo">
-                    <option value="" disabled selected>{{ __('Select...') }}</option>
-                    @foreach($companies as $company) <option value="{{ $company->id }}">{{ $company->name }}</option>@endforeach
-                </select>
-            </div>
-
-            <div class="col-sm-6 col-md-3 mb-4">
-                <label class="input-group mb-1" for="itemSoldDate">{{ __('general.Item_Sold_Date') }}</label>
-                <input type="date" name="item_sold_date" id="itemSoldDate" class="form-control" aria-label="itemSoldDate">
-            </div>
-
-            <div class="col-sm-6 col-md-3 mb-4">
-                <label class="input-group mb-1" for="itemSoldPrice">{{ __('general.Item_Sold_Price') }}</label>
-                <input type="number" value="0.00" step="any" min="0" name="item_sold_price" id="itemSoldPrice" class="form-control" aria-label="itemSoldPrice">
-            </div>
+            </div>            
 
             <div class="col-sm-6 col-md-2 mb-4">
                 <label class="input-group mb-1" for="itemLenght">{{ __('general.Item_Lenght') }}</label>

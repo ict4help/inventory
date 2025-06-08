@@ -26,9 +26,6 @@ return new class extends Migration
             $table->string('warranty_lifetime', 3)->nullable();
             $table->string('warranty_expires', 20)->nullable();
             $table->string('warranty_details', 255)->nullable();
-            $table->string('item_sold_to', 3)->nullable();
-            $table->string('item_sold_date', 20)->nullable();
-            $table->decimal('item_sold_price', 15, 2)->nullable();
             $table->string('unit_measure_id', 4);
             $table->decimal('item_lenght', 5, 2)->nullable();
             $table->decimal('item_height', 5, 2)->nullable();

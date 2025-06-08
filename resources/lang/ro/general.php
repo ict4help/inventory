@@ -261,7 +261,7 @@ return [
     'Run_Manually' => 'Ruleaza Cron Job Manual',
     'Important' => 'Important',
     'Alert_QTY_Stock' => 'Alert QTY Stock',
-    'Email_Cron_Info' => 'Adaugati acest lucru la crontab-ul serverului dvs. pentru a declansa planificatorul:<br> [* * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1]',
+    'Email_Cron_Info' => 'Adaugati acest lucru la crontab-ul serverului dvs. pentru a declansa planificatorul: <hr> For cPanel<br>cd /home2/path/to/your/domain/folder && /usr/local/bin/ea-php82(or your domain php assigned) artisan check:stock-alerts >> /tmp/EmailAlert.log 2>&1<hr>for Local Server<br>* * * * * cd /path-to-your-project && php artisan check:stock-alerts >> /dev/null 2>&1 (sau - * * * * * wget -q -O- "http://path-to-your-project/emailstockalert")',
     'Critical_Stock_Alert' => 'Alerta de stoc critic',
     'Alert_Level' => ' / Nivel alerta',
     'View_Item' => 'Vizualizeaza produsul',

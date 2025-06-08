@@ -261,7 +261,7 @@ return [
     'Run_Manually' => 'Run Cron Job Manually',
     'Important' => 'Important',
     'Alert_QTY_Stock' => 'Alert QTY Stock',
-    'Email_Cron_Info' => 'Add this to your server’s crontab to trigger the scheduler:<br> [* * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1]',
+    'Email_Cron_Info' => 'Add this to your server’s crontab to trigger the scheduler <hr> For cPanel<br>cd /home2/path/to/your/domain/folder && /usr/local/bin/ea-php82(or your domain php assigned) artisan check:stock-alerts >> /tmp/EmailAlert.log 2>&1<hr>for Local Server<br>* * * * * cd /path-to-your-project && php artisan check:stock-alerts >> /dev/null 2>&1 (or - * * * * * wget -q -O- "http://path-to-your-project/emailstockalert")',
     'Critical_Stock_Alert' => 'Critical Stock Alert',
     'Alert_Level' => ' / Alert Level',
     'View_Item' => 'View Item',

@@ -1,5 +1,27 @@
 <li class="nav-item d-md-none">
     <ul class="lh-lg p-2">
+        <li class="text-center text-white bg-dark">{{ Auth::user()->username }}</li>
+        <li><hr class="dropdown-divider"></li>
+        <li>
+            <!-- Button trigger modal -->
+            <button type="button" class="col-12 btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#profileModal">
+              {{ __('general.Profile') }}
+            </button>
+        </li>
+        <li>                                           
+            <a class="col-12 btn btn-sm btn-outline-success" href="{{ route('logout') }}"
+               onclick="event.preventDefault();
+                             document.getElementById('logout-form').submit();">
+                {{ __('general.Logout') }}
+            </a>
+            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+            @csrf
+            </form>
+        </li>                                        
+        <li><hr class="dropdown-divider"></li>
+        
+        <hr style="height: 25px; background-color: black; border: none; color: black; opacity: 1;">
+
         <li><i class="bi bi-cassette"></i><a href="{{route('item.index')}}" class="ms-2">{{ __('general.Items') }}</a></li>
         <li><i class="bi bi-geo-alt"></i><a href="{{route('itemlocation.index')}}" class="ms-2">{{ __('general.Locations') }}</a></li>
         <li><i class="bi bi-collection"></i><a href="{{route('group.index')}}" class="ms-2">{{ __('general.Groups') }}</a></li>
