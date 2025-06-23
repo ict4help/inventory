@@ -57,9 +57,9 @@ class ItemLocationsController extends Controller
     public function show(string $id)
     {
         //
-        $itemlocations = ItemLocation::findOrFail($id);
+        $itemlocation = ItemLocation::findOrFail($id);
 
-        return view('itemlocation.show', compact('itemlocations'));
+        return view('itemlocation.show', compact('itemlocation'));
     }
 
     /**
@@ -68,9 +68,9 @@ class ItemLocationsController extends Controller
     public function edit(string $id)
     {
         //
-        $itemlocations = ItemLocation::findOrFail($id);
+        $itemlocation = ItemLocation::findOrFail($id);
 
-        return view('itemlocation.edit', compact('itemlocations'));
+        return view('itemlocation.edit', compact('itemlocation'));
     }
 
     /**

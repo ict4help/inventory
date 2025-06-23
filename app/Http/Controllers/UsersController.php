@@ -89,10 +89,17 @@ class UsersController extends Controller
     public function edit(string $id)
     {
         //
-        if (User::isAdmin()) {
-            $users = User::findOrFail($id);
+        $user = User::findOrFail($id);
+
+        if (($user->username == 'Admin' AND $user->role_id == '1') OR ($user->username == 'admin' AND $user->role_id == '1') OR ($user->username == 'user' AND $user->role_id == '1') OR ($user->name == 'User' AND $user->role_id == '2')) {
+            return redirect()->back()->with('error', __('general.Update_Admin_User_Not_Allowed'));
+
         }else{
-            $users = User::findOrFail(Auth::user()->id); //We push user to edit only his/her account
+            if (User::isAdmin()) {
+                $users = User::findOrFail($id);
+            }else{
+                $users = User::findOrFail(Auth::user()->id); //We push user to edit only his/her account
+            }
         }
 
         return view('user.edit', compact('users'));

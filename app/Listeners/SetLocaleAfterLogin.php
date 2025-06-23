@@ -2,6 +2,7 @@
 
 namespace App\Listeners;
 
+use Illuminate\Auth\Events\Login;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\Session;
@@ -19,7 +20,7 @@ class SetLocaleAfterLogin
     /**
      * Handle the event.
      */
-    public function handle(object $event): void
+    public function handle(Login $event): void
     {
         //
         $userLanguage = $event->user->language ?? 'en';

@@ -12,7 +12,7 @@
 
     <div class="text-left fs-4"><b>{{ __('general.Location') }} | {{ __('general.Edit') }}</b></div><hr>
 
-    <form enctype="multipart/form-data" method="POST" action="{{ route('itemlocation.update', $itemlocations->id) }}">
+    <form enctype="multipart/form-data" method="POST" action="{{ route('itemlocation.update', $itemlocation->id) }}">
     @csrf
     @method('PUT')
         
@@ -22,7 +22,7 @@
 
             <div class="col-sm-6 mb-4">
                 <label class="input-itemlocation mb-1" for="itemLocationName">{{ __('general.Name') }}</label>
-                <input type="text" name="itemlocation_name" value="{{ $itemlocations->itemlocation_name }}" id="itemLocationName" class="form-control" aria-label="itemLocationName">
+                <input type="text" name="itemlocation_name" value="{{ $itemlocation->itemlocation_name }}" id="itemLocationName" class="form-control" aria-label="itemLocationName">
             </div>
 
             <div class="col-sm-6 mb-4">
@@ -30,7 +30,7 @@
                 <select class="form-select" name="status" id="statusItemLocation" aria-label="statusItemLocation" required>
                     @php $status1 = ['Active', 'Inactive']; @endphp
                     @foreach ($status1 as $status)
-                        <option value="{{ $status }}" {{ $item->status === $status ? 'selected' : '' }}>{{ __($status) }}</option>
+                        <option value="{{ $status }}" {{ $itemlocation->status === $status ? 'selected' : '' }}>{{ __($status) }}</option>
                     @endforeach            
                 </select>
             </div>

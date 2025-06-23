@@ -92,6 +92,7 @@ return [
     'Leave_Blank' => 'Leave blank if you do not change it...',
     'Print' => 'Print',
     'Select' => 'Select',
+    'Update_Admin_User_Not_Allowed' => "Update Admin or User account is not allowed!",
 
     //Dashboard-Home
     'Item_Count_by_Location' => 'Item Count by Location',

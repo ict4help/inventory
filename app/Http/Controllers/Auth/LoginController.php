@@ -66,7 +66,11 @@ class LoginController extends Controller
             'model_id'   => Auth::user()->id
         ]);
         // Proceed with Laravel's default logout functionality
+        $locale = session('language');
         Auth::logout();
+        session()->invalidate();
+        session()->regenerateToken();
+        session(['language' => $locale]);
 
         // Redirect the user or any other necessary action
         return redirect()->route('login'); // Or your desired route

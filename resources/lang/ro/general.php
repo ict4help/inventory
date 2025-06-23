@@ -93,6 +93,7 @@ return [
     'Leave_Blank' => 'Nu completa nimic daca nu modifici...',
     'Print' => 'Printeaza',
     'Select' => 'Selecteaza',
+    'Update_Admin_User_Not_Allowed' => "Actualizarea conturilor Admin sau User nu este permisa!",
 
     //Dashboard-Home
     'Item_Count_by_Location' => 'Produse in locatii',

@@ -18,13 +18,13 @@
 
             <div class="col-sm-6 mb-4">
                 <label class="input-itemlocation mb-1" for="itemLocationName">{{ __('general.Name') }}</label>
-                <input type="text" name="itemlocation_name" value="{{ $itemlocations->itemlocation_name }}" id="itemLocationName" class="form-control" aria-label="itemLocationName" disabled>
+                <input type="text" name="itemlocation_name" value="{{ $itemlocation->itemlocation_name }}" id="itemLocationName" class="form-control" aria-label="itemLocationName" disabled>
             </div>
 
             <div class="col-sm-6 mb-4">
                 <label class="input-itemlocation mb-1" for="statusItemLocation">{{ __('general.Status') }}</label>
                 <select class="form-select" name="status" id="statusItemLocation" aria-label="statusItemLocation" disabled>
-                    <option value="{{ $itemlocations->status }}" selected>{{ $itemlocations->status }}</option>
+                    <option value="{{ $itemlocation->status }}" selected>{{ $itemlocation->status }}</option>
                     <option value="Active">{{ __('general.Active') }}</option>
                     <option value="Inactive">{{ __('general.Inactive') }}</option>
                 </select>
