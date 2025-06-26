@@ -71,4 +71,24 @@
     {{ __('general.Forbiden_access') }}
     </div>
 @endif
-@stop
+@endsection
+
+@section('javascripts')
+<!-- The pattern="^\S+$" will not stop the user from typing a space, but will block form submission if a space exists. Only JS (like your script) actively blocks typing space -->
+<!-- Prevent typing space under input field -->
+<!-- This is for one element -->
+<!-- <script>
+  document.getElementById('passwordUser').addEventListener('keypress', function (e) {
+    if (e.key === ' ') {
+      e.preventDefault();
+    }
+  });
+</script> -->
+<script>
+  document.body.addEventListener('keydown', function(e) {
+    if (e.key === ' ' && ['userName', 'emailUser', 'userPassword'].includes(e.target.id)) {
+      e.preventDefault();
+    }
+  });
+</script>
+@endsection

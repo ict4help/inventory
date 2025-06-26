@@ -102,7 +102,7 @@ return [
     //Menu
     'Menu' => "Meniu",
     'Dashboard' => "Dashboard",
-    'Create_New' => "Creaza",
+    'Create_New' => "Creeaza",
     'Items' => "Produse",
     'Locations' => "Locatii",
     'Groups' => "Grupuri",
@@ -162,7 +162,7 @@ return [
     'Created_By' => "Creat",
     'Updated_By' => "Actualizat",
     'Options' => "Optiuni",
-    'Create' => "Creaza",
+    'Create' => "Creeaza",
     'Edit' => "Editeaza",
     'View' => "Vizualizeaza",
     'Show' => "Vizualizeaza",

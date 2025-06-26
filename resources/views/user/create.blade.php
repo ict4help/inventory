@@ -21,12 +21,12 @@
 
             <div class="col-sm-7 mb-4">
                 <label class="input-group mb-1" for="nameUser">{{ __('general.Name') }}</label>
-                <input type="text" name="name" id="nameUser" class="form-control" aria-label="nameUser" required>
+                <input type="text" minlength="6" maxlength="45" name="name" id="nameUser" class="form-control" aria-label="nameUser" required>
             </div>
 
             <div class="col-sm-3 mb-4">
-                <label class="input-group mb-1" for="userName">{{ __('general.Username') }} {{ __('general.Min_04') }} {{ __('general.Max_10') }}</label>
-                <input type="text" name="username" minlength="4" maxlength="10" pattern="^\S+$" title="{{ __('general.One_Word') }}" id="userName" class="form-control" aria-label="userName" required>
+                <label class="input-group mb-1" for="userName">{{ __('general.Username') }}</label>
+                <input type="text" minlength="6" maxlength="10" name="username" pattern="^\S+$" title="{{ __('general.One_Word') }}" id="userName" class="form-control" aria-label="userName" placeholder="{{ __('general.One_Word') }}" required>
             </div>
 
             <div class="col-sm-2 mb-4">
@@ -39,12 +39,12 @@
 
             <div class="col-sm-3 mb-4">
                 <label class="input-group mb-1" for="emailUser">{{ __('general.Email') }}</label>
-                <input type="text" name="email" minlength="4" maxlength="45" pattern="^\S+$" title="{{ __('general.One_Word') }}" id="emailUser" class="form-control" aria-label="emailUser" required>
+                <input type="text" minlength="6" maxlength="45" name="email" id="emailUser" class="form-control" aria-label="emailUser" pattern="^\S+$" title="{{ __('general.One_Word') }}" placeholder="{{ __('general.One_Word') }}" required>
             </div>
 
             <div class="col-sm-3 mb-4">
                 <label class="input-group mb-1" for="userPassword">{{ __('general.Password') }}</label>
-                <input type="password" name="password" minlength="4" maxlength="100" pattern="^\S+$" title="{{ __('general.One_Word') }}" id="userPassword" class="form-control" aria-label="userPassword" required>
+                <input type="password" minlength="6" maxlength="20" name="password" pattern="^\S+$" title="{{ __('general.One_Word') }}" id="userPassword" class="form-control" aria-label="userPassword" placeholder="{{ __('general.One_Word') }}" required>
             </div>
 
             <div class="col-sm-2 mb-4">
@@ -70,4 +70,24 @@
     {{ __('general.Forbiden_access') }}
     </div>
 @endif
-@stop
+@endsection
+
+@section('javascripts')
+<!-- The pattern="^\S+$" will not stop the user from typing a space, but will block form submission if a space exists. Only JS (like your script) actively blocks typing space -->
+<!-- Prevent typing space under input field -->
+<!-- This is for one element -->
+<!-- <script>
+  document.getElementById('passwordUser').addEventListener('keypress', function (e) {
+    if (e.key === ' ') {
+      e.preventDefault();
+    }
+  });
+</script> -->
+<script>
+  document.body.addEventListener('keydown', function(e) {
+    if (e.key === ' ' && ['userName', 'emailUser', 'userPassword'].includes(e.target.id)) {
+      e.preventDefault();
+    }
+  });
+</script>
+@endsection

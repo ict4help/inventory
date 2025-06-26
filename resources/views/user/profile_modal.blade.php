@@ -12,22 +12,22 @@
       <div class="row modal-body">
         <div class="col-sm-12 mb-4">
             <label class="input-group mb-1" for="nameUser">{{ __('general.Name') }}</label>
-            <input type="text" name="name" value="{{ $users->name }}" id="nameUser" class="form-control" aria-label="nameUser" required>
+            <input type="text" minlength="6" maxlength="45" name="name" value="{{ $users->name }}" id="nameUser" class="form-control" aria-label="nameUser" required>
         </div>
 
         <div class="col-sm-12 mb-4">
-            <label class="input-group mb-1" for="userName">{{ __('general.Username') }} {{ __('general.Min_04') }} {{ __('general.Max_10') }}</label>
-            <input type="text" name="username" value="{{ $users->username }}" id="userName" class="form-control" aria-label="userName" required>
+            <label class="input-group mb-1" for="userName">{{ __('general.Username') }}</label>
+            <input type="text" minlength="6" maxlength="10" name="username" value="{{ $users->username }}" id="userName" class="form-control" aria-label="userName" pattern="^\S+$" title="{{ __('general.One_Word') }}" placeholder="{{ __('general.One_Word') }}" required>
         </div>
 
         <div class="col-sm-12 mb-4">
             <label class="input-group mb-1" for="emailUser">{{ __('general.Email') }}</label>
-            <input type="text" name="email" value="{{ $users->email }}" id="emailUser" class="form-control" aria-label="emailUser" required>
+            <input type="text" minlength="6" maxlength="45" name="email" value="{{ $users->email }}" id="emailUser" class="form-control" aria-label="emailUser" pattern="^\S+$" title="{{ __('general.One_Word') }}" placeholder="{{ __('general.One_Word') }}" required>
         </div>
 
         <div class="col-sm-12 mb-4">
-            <label class="input-group mb-1" for="passwordUser">{{ __('general.Password') }} {{ __('general.Min_04') }}</label>
-            <input type="password" name="password" autocomplete="new-password" id="passwordUser" class="form-control" aria-label="passwordUser" placeholder="{{ __('general.Leave_Blank') }}">
+            <label class="input-group mb-1" for="userPassword">{{ __('general.Password') }}</label>
+            <input type="password" minlength="6" maxlength="20" name="password" autocomplete="new-password" id="userPassword" class="form-control" aria-label="userPassword"pattern="^\S+$" title="{{ __('general.One_Word') }}" placeholder="{{ __('general.Leave_Blank') }}">
         </div>
 
         <div class="col-sm-6 mb-4">

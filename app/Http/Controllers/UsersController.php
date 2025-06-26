@@ -48,9 +48,9 @@ class UsersController extends Controller
     {
         //
         Request::validate([
-            'name' => ['required', 'string', 'min:4', 'max:45'],
-            'username' => ['required', 'string', 'min:4', 'max:10', 'unique:'.User::class],
-            'email' => ['required', 'string', 'lowercase', 'email', 'min:4', 'max:45', 'unique:'.User::class],
+            'name' => ['required', 'string', 'min:6', 'max:45'],
+            'username' => ['required', 'string', 'min:6', 'max:10', 'unique:'.User::class],
+            'email' => ['required', 'string', 'lowercase', 'email', 'min:6', 'max:45', 'unique:'.User::class],
             'password' => ['required', Rules\Password::defaults()],
         ]);
 
