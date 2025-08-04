@@ -15,7 +15,7 @@
 
                         <div class="row mb-3">
                             <label for="email" class="form-label">{{ __('general.Email_Address') }}</label>
-                            <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ $email ?? old('email') }}" required autocomplete="email" autofocus>
+                            <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ $email ?? old('email') }}" required autocomplete="email" readonly autofocus>
 
                                 @error('email')
                                     <span class="invalid-feedback" role="alert">

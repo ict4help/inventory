@@ -93,6 +93,7 @@ return [
     'Print' => 'Print',
     'Select' => 'Select',
     'Update_Admin_User_Not_Allowed' => "Update Admin or User account is not allowed!",
+    'Server' => "Server",
 
     //Dashboard-Home
     'Item_Count_by_Location' => 'Item Count by Location',

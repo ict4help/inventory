@@ -37,7 +37,7 @@
     </div>
 
     <!-- <div class="row"> -->
-        <div class="row justify-content-center p-3">
+        <div class="row justify-content-center p-3 gap-3">
             <div class="card shadow-lg col-sm-6 col-md-3 mb-3" style="height: 8rem;">
                 <a href="{{route('item.index')}}" class="text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}">
                     <div class="fs-5 p-4">

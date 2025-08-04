@@ -86,9 +86,13 @@
         <div class="col-sm-12 col-md-6 mb-4">
             <div class="card text-start p-2">
                 <div class="row">
-                    <div class="col-12 mb-4">
+                    <div class="col-6 mb-4">
                         <label class="input-group mb-2" for="licenseCode">{{ __('general.License') }} - {{ __('general.Code') }}</label>
                         <input type="text" name="license" value="{{ $settings->license }}" id="licenseCode" class="form-control" aria-label="licenseCode">
+                    </div>
+                    <div class="col-6 mb-4">
+                        <label class="input-group mb-2" for="licenSeserverPath">{{ __('general.Server') }} - {{ __('general.License') }}</label>
+                        <input type="text" name="licenseserverpath" value="{{ $settings->licenseserverpath }}" id="licenSeserverPath" class="form-control" aria-label="licenSeserverPath">
                     </div>
                 </div>
             </div>

@@ -70,6 +70,7 @@ class SettingsController extends Controller
 
         $request->appname = Request::get('appname'); 
         $request->license = Request::get('license');
+        $request->licenseserverpath = Request::get('licenseserverpath');
         $request->imgheight = Request::get('imgheight'); 
         $request->imgwidth = Request::get('imgwidth');
         $request->sitepath = Request::get('sitepath');

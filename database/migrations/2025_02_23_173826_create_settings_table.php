@@ -13,8 +13,9 @@ return new class extends Migration
     {
         Schema::create('settings', function (Blueprint $table) {
             $table->id();
-            $table->string('appname', 50)->nullable();
-            $table->string('license', 100)->nullable();
+            $table->string('appname', 50);
+            $table->string('license', 100);
+            $table->string('licenseserverpath', 100);
             $table->string('imgheight', 5);
             $table->string('imgwidth', 5);
             $table->string('sitepath', 100);
@@ -36,6 +37,7 @@ return new class extends Migration
             array(
                 'appname' => 'Project Management System',
                 'license' => '0',
+                'licenseserverpath' => 'http://pms.allinsidemarket.eu',
                 'imgheight' => '40',
                 'imgwidth' => '90',
                 'sitepath' => 'https://allinsidemarket.eu',

@@ -94,6 +94,7 @@ return [
     'Print' => 'Printeaza',
     'Select' => 'Selecteaza',
     'Update_Admin_User_Not_Allowed' => "Actualizarea conturilor Admin sau User nu este permisa!",
+    'Server' => "Server",
 
     //Dashboard-Home
     'Item_Count_by_Location' => 'Produse in locatii',
