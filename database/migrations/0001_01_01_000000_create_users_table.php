@@ -37,7 +37,7 @@ return new class extends Migration
                 'username' => 'admin',
                 'status' => 'Active',
                 'email' => 'admin@admin.com',
-                'password' => '$2y$12$4JqIW4q8DFoEoBVyAFo2jO2RcojWK4gfR93NeInXmatXRl2k9Yp4K', //admin123456
+                'password' => Hash::make('admin123456'),
                 'created_by' => '1',
                 'last_login_at' => Carbon::now()->toDateTimeString(),
                 'last_login_ip' => $request->getClientIp(),
@@ -48,7 +48,7 @@ return new class extends Migration
                 'username' => 'user',
                 'status' => 'Active',
                 'email' => 'user@admin.com',
-                'password' => '$2y$12$Lkt9QD7MOOHsNfRG4GOPIObHfNppOMp9siHrAkPv9tD.X/KX/BXwy', //user123456
+                'password' => Hash::make('user123456'),
                 'created_by' => '1',
                 'last_login_at' => Carbon::now()->toDateTimeString(),
                 'last_login_ip' => $request->getClientIp(),
