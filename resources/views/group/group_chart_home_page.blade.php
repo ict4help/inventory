@@ -15,7 +15,16 @@ use App\Models\Item;
                 data: @json($groups->map(function($group) {
                     return Item::where('group_id', $group->id)->count();
                 })),
-                backgroundColor: 'rgba(154, 62, 235, 0.6)',
+                // backgroundColor: 'rgba(154, 62, 235, 0.6)',
+                backgroundColor: [
+                    '#FF6384', // Red
+                    '#36A2EB', // Blue
+                    '#FFCE56', // Yellow
+                    '#4BC0C0', // Teal
+                    '#9966FF', // Purple
+                    '#FF9F40', // Orange
+                    // Add more as needed...
+                ],
                 borderColor: 'rgba(54, 162, 235, 1)',
                 borderWidth: 1
             }]

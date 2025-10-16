@@ -25,7 +25,7 @@
         <ul>
           <li>Manage items, allocate resources, and monitor them in real time with our intuitive Inventory.</li> <li>Build on Laravel 12 Framework, PHP 8.2.26 and MySQL 9.1.0</li>
           <li>Credentials to log in - admin@admin.com/admin123456 & user@admin.com/user123456)</li><li><a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a></li>
-          <li><a href="https://inventory.allinsidemarket.eu/documentation" target="_blank">Documentation</a></li>
+          <li><a href="https://inventorydemo.allinsidemarket.eu/documentation" target="_blank">Documentation</a></li>
           <!-- <li><a href="" target="_blank">Video Documentation</a></li> -->
         </ul>
         <h4 id="list-item-1">Changelog</h4>
