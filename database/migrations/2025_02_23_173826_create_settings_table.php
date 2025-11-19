@@ -22,11 +22,11 @@ return new class extends Migration
             $table->string('cron_email', 45);
             $table->string('showdoc', 3);
             $table->string('showdescr', 3);
-            $table->longText('googleanalytic')->nullable();
-            $table->string('googleanalyticstatus', 8)->nullable();
+            $table->string('timezone', 45);
+            $table->string('cronjobartisancommand', 3);
+            $table->string('appversion', 45);
             $table->string('menustylesheetshowstatus', 8)->nullable();
             $table->longText('menustylesheetshow')->nullable();
-            $table->longText('showdonation', 3)->nullable();
             $table->string('created_by', 4);
             $table->string('updated_by', 4)->nullable();
             $table->timestamps();
@@ -43,7 +43,9 @@ return new class extends Migration
                 'sitepath' => 'https://allinsidemarket.eu',
                 'showdoc' => 'YES',
                 'showdescr' => 'YES',
-                'googleanalyticstatus' => 'Disabled',
+                'timezone' => 'UTC',
+                'cronjobartisancommand' => 'NO',
+                'appversion' => '2.1.0',
                 'menustylesheetshowstatus' => 'Enabled',
                 'menustylesheetshow' => '<style type="text/css">
                 @media (min-width: 768px) {

@@ -634,7 +634,11 @@ class ComposerStaticInit88970a0117c062eed55fa8728fc43833
 
     public static $classMap = array (
         'App\\Console\\Commands\\CheckStockAlerts' => __DIR__ . '/../..' . '/app/Console/Commands/CheckStockAlerts.php',
+        'App\\Console\\Commands\\CleanupUpdates' => __DIR__ . '/../..' . '/app/Console/Commands/CleanupUpdates.php',
+        'App\\Console\\Commands\\RunArtisanCommands' => __DIR__ . '/../..' . '/app/Console/Commands/RunArtisanCommands.php',
         'App\\Exports\\ItemsTemplateExport' => __DIR__ . '/../..' . '/app/Exports/ItemsTemplateExport.php',
+        'App\\Helpers\\AppVersionHelper' => __DIR__ . '/../..' . '/app/Helpers/AppVersionHelper.php',
+        'App\\Helpers\\LicenseHelper' => __DIR__ . '/../..' . '/app/Helpers/LicenseHelper.php',
         'App\\Http\\Controllers\\Auth\\ConfirmPasswordController' => __DIR__ . '/../..' . '/app/Http/Controllers/Auth/ConfirmPasswordController.php',
         'App\\Http\\Controllers\\Auth\\ForgotPasswordController' => __DIR__ . '/../..' . '/app/Http/Controllers/Auth/ForgotPasswordController.php',
         'App\\Http\\Controllers\\Auth\\LoginController' => __DIR__ . '/../..' . '/app/Http/Controllers/Auth/LoginController.php',
@@ -673,6 +677,7 @@ class ComposerStaticInit88970a0117c062eed55fa8728fc43833
         'App\\Models\\Label' => __DIR__ . '/../..' . '/app/Models/Label.php',
         'App\\Models\\PrintLabel' => __DIR__ . '/../..' . '/app/Models/PrintLabel.php',
         'App\\Models\\Setting' => __DIR__ . '/../..' . '/app/Models/Setting.php',
+        'App\\Models\\Timezone' => __DIR__ . '/../..' . '/app/Models/Timezone.php',
         'App\\Models\\Unit' => __DIR__ . '/../..' . '/app/Models/Unit.php',
         'App\\Models\\UnitMeasure' => __DIR__ . '/../..' . '/app/Models/UnitMeasure.php',
         'App\\Models\\User' => __DIR__ . '/../..' . '/app/Models/User.php',

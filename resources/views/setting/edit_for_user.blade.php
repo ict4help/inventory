@@ -104,42 +104,11 @@
             </div>
         </div>
 
-        <div class="col-sm-6 col-md-6 mb-4">
-            <div class="card text-start p-2">
-                <div class="row">
-                    <div class="col-12 mb-4">
-                        <label class="input-group mb-2" for="showDonation">{{ __('general.Show_Donation') }}</label>
-                        <select class="form-select" name="showdonation" id="showDonation" aria-label="showDonation" required>
-                            @php $showdonation1 = ['YES', 'NO']; @endphp
-                            @foreach ($showdonation1 as $showdonation)
-                                <option value="{{ $showdonation }}" {{ $settings->showdonation === $showdonation ? 'selected' : '' }}>{{ __($showdonation) }}</option>
-                            @endforeach            
-                        </select>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- {{ __('general.Google_Analytic') }} -->
+        <!-- {{ __('general.Cron_Job') }} -->
         <div class="col-sm-12 col-md-6 mb-4">
             <div class="card text-start p-2">
-            <div class="input-group">
-            <label class="input-group-text text-success" for="googleAnalyticStatus">{{ __('general.Google_Analytic_Status') }}</label>
-            <select class="form-select" name="googleanalyticstatus" id="googleAnalyticStatus" aria-label="googleAnalyticStatus" required>
-                @php $googleanalyticstatus1 = ['Enabled', 'Disabled']; @endphp
-                @foreach ($googleanalyticstatus1 as $googleanalyticstatus)
-                    <option value="{{ $googleanalyticstatus }}" {{ $settings->googleanalyticstatus === $googleanalyticstatus ? 'selected' : '' }}>{{ __($googleanalyticstatus) }}</option>
-                @endforeach            
-            </select>
+                @include('setting.accordion')
             </div>
-            <label class="input-group-text text-success" for="googleAnalytic">{{ __('general.Google_Analytic_Code') }}</label>
-            @if($settings->googleanalyticstatus == 'Enabled')
-            <textarea type="textarea" name="googleanalytic" id="googleAnalytic" rows="10" class="form-control" placeholder="{{ __('<!-- Google tag (gtag.js) --><script async src=https://www.googletagmanager.com/gtag/js?id=your_ID_here></script>...') }}" aria-label="googleAnalytic">{{ $settings->googleanalytic }}</textarea>
-            </div>
-            @else
-            <textarea type="textarea" name="googleanalytic" id="googleAnalytic" rows="10" class="form-control" placeholder="{{ __('<!-- Google tag (gtag.js) --><script async src=https://www.googletagmanager.com/gtag/js?id=your_ID_here></script>...') }}" aria-label="googleAnalytic">{{ $settings->googleanalytic }}</textarea>
-            </div>
-            @endif
         </div>
 
         <!-- {{ __('general.Menu Show Stylesheet') }} -->

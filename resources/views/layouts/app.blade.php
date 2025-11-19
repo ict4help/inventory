@@ -26,17 +26,6 @@
             $showdescrstatus = Setting::orderBy('id', 'asc')->value('showdescr');
         }
     ?>
-    
-    <?php
-        if(Schema::hasTable('settings')){                    
-            $checkGoogleStatus = Setting::orderBy('id', 'desc')->value('googleanalyticstatus');
-            $googleAnalytic = Setting::orderBy('id', 'desc')->value('googleanalytic');
-
-            if ($checkGoogleStatus == 'Enabled') {
-                echo($googleAnalytic);
-            }else{}
-        }else{}
-    ?>
 
     <!-- Scripts -->
     @include('partials.stylesheets')

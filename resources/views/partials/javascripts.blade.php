@@ -32,7 +32,7 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
 <script type="text/javascript" src="{{ url('public/quickadmin/js/responsive') }}/3.0.2-dataTables.responsive.js"></script>
 <script type="text/javascript" src="{{ url('public/quickadmin/js/responsive') }}/3.0.2-responsive.bootstrap5.js"></script>
 
-<script type="text/javascript" src="{{ url('public/quickadmin/js') }}/timepicker.js"></script>
+<!-- <script type="text/javascript" src="{{ url('public/quickadmin/js') }}/timepicker.js"></script> -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script> <!-- Print as PDF with jsPDF -->
 
@@ -70,4 +70,7 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
 });
 </script>
 
+@yield('javascript')
 @yield('javascripts')
+@yield('js')
+@yield('scripts')
