@@ -41,6 +41,7 @@ return new class extends Migration
                 'imgheight' => '40',
                 'imgwidth' => '90',
                 'sitepath' => 'https://allinsidemarket.eu',
+                'cron_email' => 'inventory@localhost.com',
                 'showdoc' => 'YES',
                 'showdescr' => 'YES',
                 'timezone' => 'UTC',

@@ -165,29 +165,6 @@ class SettingsController extends Controller
             $isExpiringSoon = false;
         }
 
-        /*if (!$result['valid']) {
-            return response()->json([
-                'status' => 'invalid',
-                'message' => __('messages.license_invalid', [
-                    'status' => $result['status'] ?? 'Unknown',
-                    'message' => $result['message'] ?? 'License is not valid or expired.'
-                ]),
-            ], 403);
-        }*/
-
-        /*if (!$result['valid']) {
-            return response()->json([
-                'status' => 'Inactive',
-                'message' => __('messages.license_inactive', [
-                    'status' => $result['status'] ?? 'Unknown',
-                    // 'message' => $result['message'] ?? 'License is not valid or expired.'
-                    'message' => $result['message'] ?? __('messages.license_invalid_default'),
-                    'expired' => null,
-                    'expiring_soon' => null,
-                ]),
-            ], 200);
-        }*/
-
         if (!$result['valid']) {
             \Log::debug('License is Invalid');
             
