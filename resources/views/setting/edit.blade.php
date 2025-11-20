@@ -65,13 +65,9 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div>    
 
-    <form enctype="multipart/form-data" method="POST" action="{{ route('setting.update', $setting->id) }}">
-    @csrf
-    @method('PUT')
-
-    <div class="row p-3">
+    <div class="row text-center justify-content-center">
         <div class="col-sm-12 col-md-6 mb-4">
             <div class="card text-start p-2">
                 <div class="row">
@@ -158,40 +154,50 @@
                 </div>
             </div>
         </div>
-
-        <!-- {{ __('general.Cron_Job') }} -->
-        <div class="col-sm-12 col-md-6 mb-4">
-            <div class="card text-start p-2">
-                @include('setting.accordion')
-            </div>
-        </div>
-
-        <!-- {{ __('general.Menu Show Stylesheet') }} -->
-        <div class="col-sm-12 col-md-6 mb-4">
-            <div class="card text-start p-2" style="height: 470px;">
-            <div class="input-group">
-            <label class="input-group-text text-success" for="menuStylesheetShowStatus">{{ __('general.Menu_Show_Stylesheet_Status') }}</label>
-            <select class="form-select" name="menustylesheetshowstatus" id="menuStylesheetShowStatus" aria-label="statusItem" required>
-                @php $menustylesheetshowstatus1 = ['Enabled', 'Disabled']; @endphp
-                @foreach ($menustylesheetshowstatus1 as $menustylesheetshowstatus)
-                    <option value="{{ $menustylesheetshowstatus }}" {{ $setting->menustylesheetshowstatus === $menustylesheetshowstatus ? 'selected' : '' }}>{{ __($menustylesheetshowstatus) }}</option>
-                @endforeach            
-            </select>
-            </div>
-            <label class="input-group-text text-success" for="menuStylesheetShow">{{ __('general.Menu_Stylesheet_Code') }}</label>
-            @if($setting->menustylesheetshowstatus == 'Enabled')
-            <textarea type="textarea" name="menustylesheetshow" id="menuStylesheetShow" rows="17" class="form-control" aria-label="menuStylesheetShow" readonly>{{ $setting->menustylesheetshow }}</textarea>
-            </div>
-            @else
-            <textarea type="textarea" name="menustylesheetshow" id="menuStylesheetShow" rows="17" class="form-control" aria-label="menuStylesheetShow">{{ $setting->menustylesheetshow }}</textarea>
-            </div>
-            @endif
-        </div>
     </div>
 
-    <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Update') }}">
-    <a href="{{ route('setting.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
-    </form>
+    <div class="row text-center justify-content-center">
+        <div class="col-sm-6 col-md-6 mb-4">
+            <!-- {{ __('general.Cron_Job') }} -->
+            <div class="col-12 mb-4">
+                <div class="card text-start p-2">
+                    @include('setting.accordion')
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-6 mb-4">
+            
+
+            <!-- {{ __('general.Menu Show Stylesheet') }} -->
+            <div class="col-12 mb-4">
+                <form enctype="multipart/form-data" method="POST" action="{{ route('setting.update', $setting->id) }}">
+                    @csrf
+                    @method('PUT')
+                    <div class="card text-start p-2" style="height: 470px;">
+                    <div class="input-group">
+                        <label class="input-group-text text-success" for="menuStylesheetShowStatus">{{ __('general.Menu_Show_Stylesheet_Status') }}</label>
+                        <select class="form-select" name="menustylesheetshowstatus" id="menuStylesheetShowStatus" aria-label="statusItem" required>
+                            @php $menustylesheetshowstatus1 = ['Enabled', 'Disabled']; @endphp
+                            @foreach ($menustylesheetshowstatus1 as $menustylesheetshowstatus)
+                                <option value="{{ $menustylesheetshowstatus }}" {{ $setting->menustylesheetshowstatus === $menustylesheetshowstatus ? 'selected' : '' }}>{{ __($menustylesheetshowstatus) }}</option>
+                            @endforeach            
+                        </select>
+                        <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Update') }}">
+                    </div>
+                </form>
+                <label class="input-group-text text-success" for="menuStylesheetShow">{{ __('general.Menu_Stylesheet_Code') }}</label>
+                @if($setting->menustylesheetshowstatus == 'Enabled')
+                <textarea type="textarea" name="menustylesheetshow" id="menuStylesheetShow" rows="17" class="form-control" aria-label="menuStylesheetShow" readonly>{{ $setting->menustylesheetshow }}</textarea>
+                </div>
+                @else
+                <textarea type="textarea" name="menustylesheetshow" id="menuStylesheetShow" rows="17" class="form-control" aria-label="menuStylesheetShow">{{ $setting->menustylesheetshow }}</textarea>
+                </div>
+                @endif
+            </div>
+                            
+        </div>
+    </div>
     
 </div>
 @elseif(Setting::isUser())

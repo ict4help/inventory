@@ -25,8 +25,9 @@ return new class extends Migration
             $table->string('timezone', 45);
             $table->string('cronjobartisancommand', 3);
             $table->string('appversion', 45);
-            $table->string('menustylesheetshowstatus', 8)->nullable();
-            $table->longText('menustylesheetshow')->nullable();
+            $table->string('menustylesheetshowstatus', 8);
+            $table->longText('menustylesheetshow');
+            $table->longText('menustylesheetnotshow');
             $table->string('created_by', 4);
             $table->string('updated_by', 4)->nullable();
             $table->timestamps();
@@ -40,7 +41,7 @@ return new class extends Migration
                 'licenseserverpath' => 'http://pms.allinsidemarket.eu',
                 'imgheight' => '40',
                 'imgwidth' => '90',
-                'sitepath' => 'https://allinsidemarket.eu',
+                'sitepath' => 'https://localhost.com',
                 'cron_email' => 'inventory@localhost.com',
                 'showdoc' => 'YES',
                 'showdescr' => 'YES',

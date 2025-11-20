@@ -23,8 +23,6 @@ return new class extends Migration
             $table->string('status', 8);
             $table->string('created_by', 4);
             $table->string('updated_by', 4)->nullable();
-            $table->string('last_login_at', 4)->nullable();
-            $table->string('last_login_ip', 4)->nullable();
             $table->timestamps();
         });
 
@@ -34,24 +32,22 @@ return new class extends Migration
                 [
                 'role_id' => '1',
                 'name' => 'Admin',
-                'username' => 'admin',
                 'status' => 'Active',
                 'email' => 'admin@admin.com',
                 'password' => Hash::make('admin123456'),
+                'language' => 'en',
                 'created_by' => '1',
-                'last_login_at' => Carbon::now()->toDateTimeString(),
-                'last_login_ip' => $request->getClientIp(),
+                'updated_by' => '1',
                 ],
                 [
                 'role_id' => '2',
                 'name' => 'User',
-                'username' => 'user',
                 'status' => 'Active',
                 'email' => 'user@admin.com',
                 'password' => Hash::make('user123456'),
+                'language' => 'en',
                 'created_by' => '1',
-                'last_login_at' => Carbon::now()->toDateTimeString(),
-                'last_login_ip' => $request->getClientIp(),
+                'updated_by' => '1',
                 ],
             )
         );
