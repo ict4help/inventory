@@ -8,7 +8,7 @@
 
 <title>{{ __('general.Item | general.View') }}</title>
 
-<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
+<div class="shadow p-3 mt-2 bg-body-tertiary rounded">
 
     <div class="text-left fs-4"><b>📦 {{ __('general.Item')}}</b>
         <i class="bi bi-arrow-right-circle"></i>

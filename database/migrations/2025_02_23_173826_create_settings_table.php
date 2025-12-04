@@ -26,8 +26,6 @@ return new class extends Migration
             $table->string('cronjobartisancommand', 3);
             $table->string('appversion', 45);
             $table->string('menustylesheetshowstatus', 8);
-            $table->longText('menustylesheetshow');
-            $table->longText('menustylesheetnotshow');
             $table->string('created_by', 4);
             $table->string('updated_by', 4)->nullable();
             $table->timestamps();
@@ -49,51 +47,6 @@ return new class extends Migration
                 'cronjobartisancommand' => 'NO',
                 'appversion' => '2.1.0',
                 'menustylesheetshowstatus' => 'Enabled',
-                'menustylesheetshow' => '<style type="text/css">
-                @media (min-width: 768px) {
-                #sidebar-nav {
-                    width: 200px;
-                    transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease-in-out;
-                    opacity: 1;
-                    overflow: hidden;
-                }
-
-                /* Full width for larger screens */
-                @media (min-width: 768px) {
-                    #sidebar-nav {
-                        width: 200px; /* Wide sidebar */
-                        display: block !important; /* Always visible */
-                        opacity: 1;
-                    }
-
-                    #sidebar-nav.collapse:not(.show) {
-                        width: 200px; /* Prevent hiding on large screens */
-                        overflow: visible;
-                        opacity: 1;
-                    }
-                }</style>',
-                'menustylesheetnotshow' => '<style type="text/css">\n
-                #sidebar-nav {
-                    width: 200px;
-                    transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease-in-out;
-                    opacity: 1;
-                    overflow: hidden;
-                }
-
-                /* Full width for larger screens */
-                @media (min-width: 768px) {
-                    #sidebar-nav {
-                        width: 200px; /* Wide sidebar */
-                        /*display: block !important;*/ /* Always visible */
-                        opacity: 1;
-                    }
-
-                    #sidebar-nav.collapse:not(.show) {
-                        width: 200px; /* Prevent hiding on large screens */
-                        overflow: visible;
-                        opacity: 1;
-                    }
-                }</style>',
                 'created_by' => '1',
                 'created_at' => Now()
             )

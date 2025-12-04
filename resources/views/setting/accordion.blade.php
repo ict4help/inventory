@@ -1,4 +1,4 @@
-<div class="card shadow p-4 mb-4 border-left-success">
+<div class="card shadow p-4 mb-4">
     <div class="h4 p-2 text-success text-center border-bottom border-danger">
     	{{ __('general.Updates') }}
     </div>

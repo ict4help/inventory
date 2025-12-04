@@ -1,14 +1,3 @@
-<?php 
-    use App\Models\Setting as Setting;
-?>
-<?php    
-    if(Schema::hasTable('settings')){
-        $appname = Setting::orderBy('id', 'asc')->value('appname');
-        $showdocstatus = Setting::orderBy('id', 'asc')->value('showdoc');
-        $showdescrstatus = Setting::orderBy('id', 'asc')->value('showdescr');
-    }
-?>
-
 <div id="sidebar-nav" class="card text-dark sticky-top collapse bg-white rounded shadow">
     <div class="card-header navbar navbar-expand-md navbar-light">
 

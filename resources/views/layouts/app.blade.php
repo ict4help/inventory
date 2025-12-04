@@ -14,36 +14,32 @@
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
 
     <!-- Google Analytic Scripts -->
-    <?php
+    @php
         use App\Models\Setting;
         use App\Models\User;
-    ?>
+    @endphp
 
-    <?php    
+    @php
+        $checkMenuStatus = null;
+
         if(Schema::hasTable('settings')){
-            $appname = Setting::orderBy('id', 'asc')->value('appname');
-            $showdocstatus = Setting::orderBy('id', 'asc')->value('showdoc');
-            $showdescrstatus = Setting::orderBy('id', 'asc')->value('showdescr');
+            $setting = Setting::orderBy('id', 'desc')->first();
+            $appname = $setting->appname ?? null;
+            $showdocstatus = $setting->showdoc ?? null;
+            $showdescrstatus = $setting->showdescr ?? null;
+            $checkMenuStatus = $setting->menustylesheetshowstatus ?? null;
         }
-    ?>
+    @endphp
 
     <!-- Scripts -->
     @include('partials.stylesheets')
 
-    <?php
-        if(Schema::hasTable('settings')){                    
-            $checkMenuStatus = Setting::orderBy('id', 'desc')->value('menustylesheetshowstatus');
-            $menuStylesheetShow = Setting::orderBy('id', 'desc')->value('menustylesheetshow');
-            $menuStylesheetNotShow = Setting::orderBy('id', 'desc')->value('menustylesheetnotshow');
-            //dd($menuStylesheetShow);
+    @if($checkMenuStatus === 'Enabled')
+        @include('partials.stylesheets_show')
+    @else
+        @include('partials.stylesheets_notshow')
+    @endif
 
-            if ($checkMenuStatus == 'Enabled') {
-                echo($menuStylesheetShow);
-            }else{
-                echo($menuStylesheetNotShow);
-            }
-        }else{}
-    ?>
 
     @auth
         @php
@@ -60,12 +56,12 @@
         <div class="container-fluid">
             <div class="row">
                 @auth
-                <div class="col-auto px-0 mt-2 p-3">
+                <div class="col-auto px-0 collapse collapse-horizontal show border-end shadow mt-2">
                     @include('layouts.sidebarleft')
                 </div>
                 @else
                 @endauth
-                <main class="content col px-0 mt-2 ps-md-4 pt-2 p-2 shadow-sm">
+                <main class="col px-4 ps-md-4 ms-2 mt-2" id="content">
                     @include('partials.messagess')
                     @yield('content')
                 </main>

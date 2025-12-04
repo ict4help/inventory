@@ -7,7 +7,7 @@
                 @method('PUT')
                 <div class="mb-3">
                     <label class="form-label" for="logoSite">{{ __('Logo') }}</label>
-                    <input type="text" class="form-control" name="logoSite" value="{{ __('general.Site_Logo_Info') }}" disabled>
+                    <textarea class="form-control" name="logoSite" row="2" disabled>{{ __('general.Site_Logo_Info') }}</textarea>
                 </div>                            
             </form>
         </div>

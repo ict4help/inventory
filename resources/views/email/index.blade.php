@@ -4,7 +4,7 @@
 
 <?php use App\Models\EmailLog;?>
 
-@if(EmailLog::isUser() OR EmailLog::isAdmin())
+@if(EmailLog::isAdmin())
 
 <title>{{ __('general.Location') }} | {{ __('general.View') }}</title>
 

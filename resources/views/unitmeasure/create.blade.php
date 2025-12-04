@@ -4,7 +4,7 @@
 
 <?php use App\Models\UnitMeasure;?>
 
-@if(UnitMeasure::isUser() OR UnitMeasure::isAdmin())
+@if(UnitMeasure::isAdmin())
 
 <title>{{ __('general.UnitMeasure') }}</title>
 

@@ -12,17 +12,17 @@
       <div class="row modal-body">
         <div class="col-sm-12 mb-4">
             <label class="input-group mb-1" for="nameUser">{{ __('general.Name') }}</label>
-            <input type="text" minlength="6" maxlength="45" name="name" value="{{ $users->name }}" id="nameUser" class="form-control" aria-label="nameUser" required>
+            <input type="text" minlength="4" maxlength="45" name="name" value="{{ $users->name }}" id="nameUser" class="form-control" aria-label="nameUser" pattern="^[a-zA-Z\s]+$" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')" title="{{ __('general.Only_Letters') }}" placeholder="{{ __('general.Only_Letters') }}" required>
         </div>
 
         <div class="col-sm-12 mb-4">
             <label class="input-group mb-1" for="userName">{{ __('general.Username') }}</label>
-            <input type="text" minlength="6" maxlength="10" name="username" value="{{ $users->username }}" id="userName" class="form-control" aria-label="userName" pattern="^\S+$" title="{{ __('general.One_Word') }}" placeholder="{{ __('general.One_Word') }}" required>
+            <input type="text" minlength="4" maxlength="10" name="username" value="{{ $users->username }}" id="userName" class="form-control" aria-label="userName" pattern="^[a-z]+$" oninput="this.value = this.value.toLowerCase().replace(/[^a-z]/g, '')" title="{{ __('general.One_Word') }}" placeholder="{{ __('general.One_Word') }}" required>
         </div>
 
         <div class="col-sm-12 mb-4">
             <label class="input-group mb-1" for="emailUser">{{ __('general.Email') }}</label>
-            <input type="text" minlength="6" maxlength="45" name="email" value="{{ $users->email }}" id="emailUser" class="form-control" aria-label="emailUser" pattern="^\S+$" title="{{ __('general.One_Word') }}" placeholder="{{ __('general.One_Word') }}" required>
+            <input type="text" minlength="6" maxlength="45" name="email" value="{{ $users->email }}" id="emailUser" class="form-control" aria-label="emailUser" oninput="this.value = this.value.toLowerCase().replace(/\s/g, '')" title="{{ __('general.One_Word') }}" placeholder="{{ __('general.One_Word') }}" required>
         </div>
 
         <div class="col-sm-12 mb-4">

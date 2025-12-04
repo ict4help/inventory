@@ -39,13 +39,16 @@
                             <td>{!! $group->groupUserName['name'] ?? ''!!}</td>
                             <td>
                                 <div class="input-group">
-                                    <a href="{{ route('group.show',[$group->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Show')}}"><div class="{{ $iconview }}"></div></img></a>
-                                    <a href="{{ route('group.edit',[$group->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}"><div class="{{ $iconedit }}"></div></img></a>
+                                    <a href="{{ route('group.show',[$group->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Show')}}"><div class="{{ $iconview }}"></div></a>
+                                    <a href="{{ route('group.edit',[$group->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}"><div class="{{ $iconedit }}"></div></a>
+                                    @if(Group::isAdmin())
                                     <a href="{{ route('group.copy', $group->id) }}" class="btn btn-sm btn-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Copy')}}" onclick="return confirm('{{__('general.Copy_Confirm')}}');"><i class="bi bi-copy"></i></a>
+                                    @else
+                                    @endif
                                     <form method="POST" action="{{ route('group.destroy',[$group->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
                                     @csrf
                                     @method ('DELETE')
-                                    <button class="btn btn-sm btn-outline-danger" type="submit"><div class="{{ $icondelete }}" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Delete')}}"></div></img></button>
+                                    <button class="btn btn-sm btn-outline-danger" type="submit"><div class="{{ $icondelete }}" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Delete')}}"></div></button>
                                     </form>
                                 </div>
                             </td>

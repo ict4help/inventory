@@ -275,6 +275,7 @@ return [
     'Role' => "Role",
     'Username' => "Username",
     'One_Word' => 'Please enter only one word!',
+    'Only_Letters' => 'Only letters!',
 
     //UserAction
     'UserAction' => 'UserAction',

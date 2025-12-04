@@ -275,6 +275,7 @@ return [
     'Role' => "Rol",
     'Username' => "Nume scurt",
     'One_Word' => 'Trebuie sa fie un singur cuvant!',
+    'Only_Letters' => 'Numai litere!',
 
     //UserAction
     'UserAction' => 'User Activitate',

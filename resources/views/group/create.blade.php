@@ -4,7 +4,7 @@
 
 <?php use App\Models\Group;?>
 
-@if(Group::isUser() OR Group::isAdmin())
+@if(Group::isAdmin())
 
 <title>{{ __('general.Group') }}</title>
 

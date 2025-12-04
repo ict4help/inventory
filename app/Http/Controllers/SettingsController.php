@@ -104,29 +104,6 @@ class SettingsController extends Controller
     public function update(Request $request, Setting $setting)
     {
         //
-        /*$request = Setting::findOrFail($id);
-
-        Request::validate([
-            'cron_email' => ['required', 'string', 'lowercase', 'email', 'min:4', 'max:45'],
-        ]);
-
-        $request->appname = Request::get('appname'); 
-        $request->license = Request::get('license');
-        $request->licenseserverpath = Request::get('licenseserverpath');
-        $request->imgheight = Request::get('imgheight'); 
-        $request->imgwidth = Request::get('imgwidth');
-        $request->sitepath = Request::get('sitepath');
-        $request->cron_email = Request::get('cron_email');
-        $request->showdoc = Request::get('showdoc'); 
-        $request->showdescr = Request::get('showdescr');
-        $request->menustylesheetshowstatus = Request::get('menustylesheetshowstatus');
-        $request->menustylesheetshow = Request::get('menustylesheetshow');
-        $request->updated_by = Auth::user()->id;
-
-        //dd($request->license);
-
-        $request->save();*/
-
         $data = $request::only(['appname', 'license', 'licenseserverpath', 'imgheight', 'imgwidth', 'sitepath', 'cron_email', 'showdoc', 'showdescr', 'timezone', 'cronjobartisancommand', 'appversion', 'menustylesheetshowstatus']);
 
         foreach ($data as $key => $value) {
@@ -137,7 +114,7 @@ class SettingsController extends Controller
 
         $setting->save();
 
-        return redirect()->back()->with('success', __('Setting.Record_Updated'));
+        return redirect()->back()->with('success', __('general.Record_Updated'));
     }
 
     /**

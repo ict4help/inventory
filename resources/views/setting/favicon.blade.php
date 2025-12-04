@@ -4,7 +4,7 @@
         <div class="card-body">
             <div class="mb-3">
                 <label class="form-label" for="siteFavicon">{{ __('Favicon') }}</label>
-                <input type="text" class="form-control" name="siteFavicon" value="{{ __('general.Site_Favicon_Info') }}" disabled>
+                <textarea class="form-control" name="siteFavicon" row="2" disabled>{{ __('general.Site_Favicon_Info') }}</textarea>
             </div>                            
         </div>
     </div>

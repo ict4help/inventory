@@ -4,7 +4,7 @@
 
 <?php use App\Models\ItemLocation;?>
 
-@if(ItemLocation::isUser() OR ItemLocation::isAdmin())
+@if(ItemLocation::isAdmin())
 
 <title>{{ __('general.Location') }}</title>
 
