@@ -8,6 +8,7 @@ $baseDir = dirname($vendorDir);
 return array(
     'App\\Console\\Commands\\CheckStockAlerts' => $baseDir . '/app/Console/Commands/CheckStockAlerts.php',
     'App\\Console\\Commands\\CleanupUpdates' => $baseDir . '/app/Console/Commands/CleanupUpdates.php',
+    'App\\Console\\Commands\\CronJobAll' => $baseDir . '/app/Console/Commands/CronJobAll.php',
     'App\\Console\\Commands\\RunArtisanCommands' => $baseDir . '/app/Console/Commands/RunArtisanCommands.php',
     'App\\Exports\\ItemsTemplateExport' => $baseDir . '/app/Exports/ItemsTemplateExport.php',
     'App\\Helpers\\AppVersionHelper' => $baseDir . '/app/Helpers/AppVersionHelper.php',
@@ -59,6 +60,7 @@ return array(
     'App\\Observers\\UserActionsObserver' => $baseDir . '/app/Observers/UserActionsObserver.php',
     'App\\Providers\\AppServiceProvider' => $baseDir . '/app/Providers/AppServiceProvider.php',
     'App\\Providers\\EventServiceProvider' => $baseDir . '/app/Providers/EventServiceProvider.php',
+    'App\\Providers\\ScheduleServiceProvider' => $baseDir . '/app/Providers/ScheduleServiceProvider.php',
     'Attribute' => $vendorDir . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
     'Barryvdh\\DomPDF\\Facade\\Pdf' => $vendorDir . '/barryvdh/laravel-dompdf/src/Facade/Pdf.php',
     'Barryvdh\\DomPDF\\PDF' => $vendorDir . '/barryvdh/laravel-dompdf/src/PDF.php',

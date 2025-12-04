@@ -35,19 +35,25 @@ class CleanupUpdates extends Command
         // Delete update.log if exists
         if (File::exists($logFile)) {
             File::delete($logFile);
-            $this->info('Deleted update.log');
+            $this->info('-------------------------------------');
+            $this->info(now() . ' - Deleted update.log');
+            $this->info('-------------------------------------');
         }
 
         // Delete laravel.log if exists
         if (File::exists($laravelLogs)) {
             File::delete($laravelLogs);
-            $this->info('Deleted laravel.log');
+            $this->info('-------------------------------------');
+            $this->info(now() . ' - Deleted laravel.log');
+            $this->info('-------------------------------------');
         }
 
         // Delete cron.log if exists
         if (File::exists($cronLogs)) {
             File::delete($cronLogs);
-            $this->info('Deleted cron.log');
+            $this->info('-------------------------------------');
+            $this->info(now() . ' - Deleted cron.log');
+            $this->info('-------------------------------------');
         }
 
         $this->info('Updates Backups/Logs & Laravel Logs cleanup completed.');

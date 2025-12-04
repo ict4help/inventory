@@ -635,6 +635,7 @@ class ComposerStaticInit88970a0117c062eed55fa8728fc43833
     public static $classMap = array (
         'App\\Console\\Commands\\CheckStockAlerts' => __DIR__ . '/../..' . '/app/Console/Commands/CheckStockAlerts.php',
         'App\\Console\\Commands\\CleanupUpdates' => __DIR__ . '/../..' . '/app/Console/Commands/CleanupUpdates.php',
+        'App\\Console\\Commands\\CronJobAll' => __DIR__ . '/../..' . '/app/Console/Commands/CronJobAll.php',
         'App\\Console\\Commands\\RunArtisanCommands' => __DIR__ . '/../..' . '/app/Console/Commands/RunArtisanCommands.php',
         'App\\Exports\\ItemsTemplateExport' => __DIR__ . '/../..' . '/app/Exports/ItemsTemplateExport.php',
         'App\\Helpers\\AppVersionHelper' => __DIR__ . '/../..' . '/app/Helpers/AppVersionHelper.php',
@@ -686,6 +687,7 @@ class ComposerStaticInit88970a0117c062eed55fa8728fc43833
         'App\\Observers\\UserActionsObserver' => __DIR__ . '/../..' . '/app/Observers/UserActionsObserver.php',
         'App\\Providers\\AppServiceProvider' => __DIR__ . '/../..' . '/app/Providers/AppServiceProvider.php',
         'App\\Providers\\EventServiceProvider' => __DIR__ . '/../..' . '/app/Providers/EventServiceProvider.php',
+        'App\\Providers\\ScheduleServiceProvider' => __DIR__ . '/../..' . '/app/Providers/ScheduleServiceProvider.php',
         'Attribute' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
         'Barryvdh\\DomPDF\\Facade\\Pdf' => __DIR__ . '/..' . '/barryvdh/laravel-dompdf/src/Facade/Pdf.php',
         'Barryvdh\\DomPDF\\PDF' => __DIR__ . '/..' . '/barryvdh/laravel-dompdf/src/PDF.php',

@@ -40,7 +40,9 @@ class RunArtisanCommands extends Command
             \Artisan::call('optimize:clear');
             // \Artisan::call('key:generate');
 
-            $this->info('Cron executed...');
+            $this->info('-------------------------------------');
+            $this->info(now() . ' - Artisan commands - Cron executed...');
+            $this->info('-------------------------------------');
 
         }else{
             $this->info('Cron not executed...');

@@ -21,7 +21,9 @@ class CheckStockAlerts extends Command
         $cron_email1 = Setting::orderBy('id', 'desc')->value('cron_email');
 
         if ($criticalItems->isEmpty()) {
-            $this->info('No critical items found.');
+            $this->info('-------------------------------------');
+            $this->info(now() . ' - No critical items found.');
+            $this->info('-------------------------------------');
                 EmailLog::create([
                 'to_email' => $cron_email1,
                 'subject' => 'No critical items found',
@@ -42,7 +44,9 @@ class CheckStockAlerts extends Command
             'sent_at' => now(),
         ]);
 
-        $this->info('Critical stock notifications sent.');
+            $this->info('-------------------------------------');
+            $this->info(now() . ' - Critical stock notifications sent.');
+            $this->info('-------------------------------------');
     }
 
     // This sends email to the admin user address

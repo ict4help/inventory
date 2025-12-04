@@ -73,7 +73,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/license-check', [App\Http\Controllers\SettingsController::class, 'licenseCheck'])->name('license.check'); // For some reason license/check is not working
     Route::post('/update/import', [App\Http\Controllers\SettingsController::class, 'importUpdate'])->name('update.import');
     Route::get('/update/logs', [App\Http\Controllers\SettingsController::class, 'showUpdateLogs'])->name('update.logs');
-    Route::post('/run-update-cleanup', [\App\Http\Controllers\SettingsController::class, 'runCleanup'])->name('update.cleanup');
+    Route::post('/run-cronjob-all', [\App\Http\Controllers\SettingsController::class, 'runCronJobsAll'])->name('update.cronjoball');
     Route::get('/update/download', [\App\Http\Controllers\SettingsController::class, 'downloadZip'])->name('update.download');
 
     //Company
@@ -130,10 +130,16 @@ Route::middleware('auth')->group(function () {
     //Email Log
     Route::resource('emaillog', 'App\Http\Controllers\EmailLogsController');
     Route::get('emaillog_deleteall', [EmailLogsController::class, 'DeleteAll'])->name('emaillog.DeleteAll');
-    /*Route::get('/emaillogs', function () {
-        $emaillogs = \App\Models\EmailLog::latest()->take(10)->get();
-        return view('email.index', compact('emaillogs'));
-    })->name('email.logs');*/
+    Route::get('cronjoball', function () {
+        if (Auth::user()->role_id == 1) {
+            Artisan::call('run:updatecleanup');
+            Artisan::call('run:artisancommands');
+            Artisan::call('check:stock-alerts');
+            return redirect()->back()->with('success', __('general.Completed_With_Success'));
+        }else{
+            return redirect()->back()->with('error', __('general.This_ommand_Is_Prohibited'));
+        }
+    })->middleware(['auth', 'verified'])->name('cronjoball');
     Route::get('emailstockalert', function () {
         if (Auth::user()->role_id == 1) {
             Artisan::call('check:stock-alerts'); // Run the command

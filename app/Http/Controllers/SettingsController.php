@@ -358,12 +358,13 @@ class SettingsController extends Controller
         return view('settings.update-logs', compact('logs'));
     }
 
-    public function runCleanup(Request $request)
+    public function runCronJobsAll(Request $request)
     {
         Artisan::call('run:updatecleanup');
         Artisan::call('run:artisancommands');
+        Artisan::call('check:stock-alerts');
 
-        return back()->with('success', '✅ Cleanup completed successfully.');
+        return back()->with('success', '✅ Completed successfully.');
     }
 
     public function downloadZip()
