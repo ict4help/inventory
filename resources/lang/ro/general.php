@@ -158,7 +158,7 @@ return [
     'Items_Imported_Successfully' => 'Produsele au fost importate cu succes!',
     'Upload_Items' => 'Incarca',
     'Download_Excel_Template' => 'Descarca sablon excel',
-    'Upload_Template_Information' => "Mai întai descarcati sablonul excel și completați randurile cu detaliile articolelor. Pentru coloanele <group_id>, <unit_id>, <item_sold_to> si <location_id>, puteti gasi ID-urile în coloana numită ID din meniurile Grupuri si Articole. Campurile <warranty> si <warranty_lifetime> vor fi completatea cu <on> sau lasate goale.Campurile <warranty_expires> va avea data in fornmat <yyyy-mm-dd> iar <item_sold_price> va fi de lungimea a 15 cifre si punct in loc de virgula (ex. 2.5 ron in loc de 2,5)",
+    'Upload_Template_Information' => "Mai întai descarcati sablonul excel și completați randurile cu detaliile articolelor. Pentru coloanele <group_id>, <unit_id>, <item_producer> si <location_id>, puteti gasi ID-urile în coloana numită ID din meniurile Grupuri, Articole, Unitati, Companie si Locatii. Campurile <warranty> si <warranty_lifetime> vor fi completatea cu <on> sau lasate goale. Campurile <warranty_expires> va avea data in fornmat <yyyy-mm-dd> iar <price> poate contine 15 cifre si punct in loc de virgula (ex. 2.5 ron in loc de 2,5)",
 
     //Index Page
     'Status' => "Status",

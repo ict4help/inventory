@@ -158,7 +158,7 @@ return [
     'Items_Imported_Successfully' => 'Items imported successfully!',
     'Upload_Items' => 'Upload Items',
     'Download_Excel_Template' => 'Download Excel Template',
-    'Upload_Template_Information' => "First download the excel template and fill up the rows with the items details data. For <group_id>, <unit_id>, <item_sold_to> and <location_id> columns you can find the IDs on the column named ID under the Groups and Items menus. The <warranty> and <warranty_lifetime> fields will be filled with <on> or left empty. The <warranty_expires> fields will have the date in the format <yyyy-mm-dd> and <item_sold_price> will be 15 digits long and a period instead of a comma (e.g. 2.5 instead of 2,5)",
+    'Upload_Template_Information' => "First download the excel template and fill up the rows with the items details data. For <group_id>, <unit_id>, <item_producer> and <location_id> columns you can find the IDs on the column named ID under the Groups, Items, Unit, Companies and Locations menus. The <warranty> and <warranty_lifetime> fields will be filled with <on> or leave empty. The <warranty_expires> fields will have the date in the format <yyyy-mm-dd> and <price> can be max 15 digits long and contain period instead of a comma (e.g. 2.5 instead 2,5)",
 
     //Index Page
     'Status' => "Status",
