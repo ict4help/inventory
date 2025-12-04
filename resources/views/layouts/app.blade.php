@@ -20,14 +20,21 @@
     @endphp
 
     @php
-        $checkMenuStatus = null;
-
-        if(Schema::hasTable('settings')){
-            $setting = Setting::orderBy('id', 'desc')->first();
-            $appname = $setting->appname ?? null;
-            $showdocstatus = $setting->showdoc ?? null;
-            $showdescrstatus = $setting->showdescr ?? null;
-            $checkMenuStatus = $setting->menustylesheetshowstatus ?? null;
+        // Check if the app is installed before touching the DB
+        if (file_exists(storage_path('installed.lock'))) {
+            if(Schema::hasTable('settings')){
+                $setting = Setting::orderBy('id', 'desc')->first();
+                $appname = $setting->appname ?? null;
+                $showdocstatus = $setting->showdoc ?? null;
+                $showdescrstatus = $setting->showdescr ?? null;
+                $checkMenuStatus = $setting->menustylesheetshowstatus ?? null;
+            }
+        }else{
+            $appname = null;
+            $showdocstatus = null;
+            $showdocstatus = null;
+            $showdescrstatus = null;
+            $checkMenuStatus = null;
         }
     @endphp
 
