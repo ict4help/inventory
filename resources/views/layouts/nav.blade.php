@@ -1,7 +1,7 @@
 <nav class="navbar navbar-expand-md navbar-light sticky-top bg-white shadow">
     <div class="container">
         <a class="navbar-brand" href="{{ url('/') }}">
-            {{ config('app.name', 'Laravel') }}
+            {{$appname}}
         </a>
 
         @include('components.language-switch')

@@ -34,7 +34,7 @@ return new class extends Migration
         // Insert some stuff
         DB::table('settings')->insert(
             array(
-                'appname' => 'Project Management System',
+                'appname' => 'Inventory',
                 'license' => '0',
                 'licenseserverpath' => 'http://pms.allinsidemarket.eu',
                 'imgheight' => '40',
