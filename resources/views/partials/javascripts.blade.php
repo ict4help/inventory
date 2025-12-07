@@ -52,6 +52,69 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
 
 </script>
 
+<script>
+    const timezone = @json($timezone);
+    const lang = @json($locale);
+
+    function capitalize(str) {
+        return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function updateClock() {
+        const now = new Date();
+
+        // ───────────────────────────────
+        //  WEEKDAY (with RO capitalization)
+        // ───────────────────────────────
+        let weekday = now.toLocaleDateString(lang === "ro" ? "ro-RO" : "en-GB", {
+            timeZone: timezone,
+            weekday: "long",
+        });
+
+        if (lang === "ro") {
+            weekday = capitalize(weekday);
+        }
+
+        // ───────────────────────────────
+        //  DATE + TIME
+        // ───────────────────────────────
+        let dateTime;
+
+        const date = new Date(
+            now.toLocaleString("en-US", { timeZone: timezone })
+        );
+
+        if (lang === "en") {
+            // CUSTOM EN FORMAT: yyyy/mm/dd HH:MM:SS
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, "0");
+            const d = String(date.getDate()).padStart(2, "0");
+
+            const hh = String(date.getHours()).padStart(2, "0");
+            const mm = String(date.getMinutes()).padStart(2, "0");
+            const ss = String(date.getSeconds()).padStart(2, "0");
+
+            dateTime = `${y}-${m}-${d} ${hh}:${mm}:${ss}`;
+        } else {
+            // RO — LOCAL FORMAT
+            dateTime = date.toLocaleString("ro-RO", {
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+            });
+        }
+
+        document.getElementById("weekday").innerHTML = weekday;
+        document.getElementById("live-clock").innerHTML = dateTime;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+</script>
+
 <script type="text/javascript" >
 
     $('#example').DataTable({

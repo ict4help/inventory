@@ -2,11 +2,11 @@
 
 @section('content')
 
+@section('title', __('general.ItemLocation'))
+
 <?php use App\Models\ItemLocation;?>
 
 @if(ItemLocation::isUser() OR ItemLocation::isAdmin())
-
-<title>{{ __('general.Location') }}</title>
 
 <div class="shadow p-2 text-start px-4"> 
 

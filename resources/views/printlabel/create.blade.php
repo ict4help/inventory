@@ -2,11 +2,11 @@
 
 @section('content')
 
+@section('title', __('general.PrintLabel'))
+
 <?php use App\Models\PrintLabel;?>
 
 @if(PrintLabel::isUser() OR PrintLabel::isAdmin())
-
-<title>{{ __('general.Label_Designer') }}</title>
     <style>
         body /*{ display: flex; gap: 20px; padding: 20px; }*/
         .column { flex: 1; border: 1px solid black; padding: 10px; height: 500px; overflow-y: auto; display: flex; flex-direction: column; }

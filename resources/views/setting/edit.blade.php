@@ -2,11 +2,11 @@
 
 @section('content')
 
+@section('title', __('general.Setting'))
+
 <?php use App\Models\Setting;?>
 
 @if(Setting::isAdmin())
-
-<title>{{ __('general.Setting') }}</title>
 
 <div class="shadow p-2 text-start px-4"> 
 

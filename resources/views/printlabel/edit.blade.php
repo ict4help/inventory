@@ -2,11 +2,11 @@
 
 @section('content')
 
+@section('title', __('general.PrintLabel'))
+
 <?php use App\Models\PrintLabel;?>
 
 @if(PrintLabel::isUser() OR PrintLabel::isAdmin())
-
-<title>{{ __('Edit Label') }}</title>
 
 <style>
     .section { flex: 1; margin-bottom: 20px; padding: 10px; border: 2px dashed green; }

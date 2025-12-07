@@ -2,11 +2,11 @@
 
 @section('content')
 
+@section('title', __('general.Label'))
+
 <?php use App\Models\Label;?>
 
 @if(Label::isUser() OR Label::isAdmin())
-
-<title>{{ __('general.Label') }}</title>
 
 <style>
     .label {

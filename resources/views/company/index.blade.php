@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
+@section('title', __('general.Company'))
+
 @section('content')
 
 <?php use App\Models\Company;?>
 
 @if(Company::isUser() OR Company::isAdmin())
-
-<title>{{ __('general.Company') }} | {{ __('general.Create') }}</title>
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 

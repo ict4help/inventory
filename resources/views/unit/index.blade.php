@@ -2,11 +2,11 @@
 
 @section('content')
 
+@section('title', __('general.Unit'))
+
 <?php use App\Models\Unit;?>
 
 @if(Unit::isUser() OR Unit::isAdmin())
-
-<title>{{ __('general.Unit') }}  {{ __('general.View') }}</title>
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 

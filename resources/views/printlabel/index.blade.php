@@ -2,11 +2,11 @@
 
 @section('content')
 
+@section('title', __('general.PrintLabel'))
+
 <?php use App\Models\PrintLabel;?>
 
 @if(PrintLabel::isUser() OR PrintLabel::isAdmin())
-
-<title>{{ __('general.PrintLabel') }} {{ __('general.View') }}</title>
 
 <div class="container-fluid shadow p-2 mt-2 bg-body-tertiary rounded">
 

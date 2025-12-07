@@ -2,11 +2,11 @@
 
 @section('content')
 
+@section('title', __('general.UnitMeasure'))
+
 <?php use App\Models\UnitMeasure;?>
 
 @if(UnitMeasure::isAdmin())
-
-<title>{{ __('general.UnitMeasure') }}</title>
 
 <div class="shadow p-2 text-start px-4">
 

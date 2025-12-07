@@ -2,11 +2,11 @@
 
 @section('content')
 
+@section('title', __('general.Group'))
+
 <?php use App\Models\Group;?>
 
 @if(Group::isUser() OR Group::isAdmin())
-
-<title>{{ __('general.Group') }}</title>
 
 <div class="shadow p-2 text-start px-4"> 
 

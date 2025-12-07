@@ -7,16 +7,17 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Laravel') }}</title>
+    <!-- <title>{{ config('app.name', 'Laravel') }}</title> -->
+    <title>@yield('title', config('app.name'))</title>
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
 
-    <!-- Google Analytic Scripts -->
     @php
         use App\Models\Setting;
         use App\Models\User;
+        use Carbon\Carbon;
     @endphp
 
     @php
@@ -25,12 +26,18 @@
             if(Schema::hasTable('settings')){
                 $setting = Setting::orderBy('id', 'desc')->first();
                 $appname = $setting->appname ?? null;
+                $timezone = $setting->timezone ?? null;
+                $locale = app()->getLocale(); 
+                $now = Carbon::now($timezone);
                 $showdocstatus = $setting->showdoc ?? null;
                 $showdescrstatus = $setting->showdescr ?? null;
                 $checkMenuStatus = $setting->menustylesheetshowstatus ?? null;
             }
         }else{
             $appname = null;
+            $timezone = null;
+            $locale = null;
+            $now = null;
             $showdocstatus = null;
             $showdocstatus = null;
             $showdescrstatus = null;

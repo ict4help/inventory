@@ -2,11 +2,11 @@
 
 @section('content')
 
+@section('title', __('general.Company'))
+
 <?php use App\Models\Company;?>
 
 @if(Company::isAdmin())
-
-<title>{{ __('general.Company') }}</title>
 
 <div class="shadow p-2 text-start px-4"> 
 

@@ -76,11 +76,11 @@
                 @elseif(Schema::hasTable('settings') AND $showdocstatus == 'NO' AND $showdescrstatus == 'YES')
                     <a href="{{url('description')}}">{{ __('general.Description') }}</a><hr>
                 @else 
-                    <hr><div class="text-center"><a href="{{route('home')}}">Copyright &copy; {{ date('Y') }} <p>{{$appname}}</p></a></div>
                 @endif
+                <div class="text-center text-secondary" id="weekday"></div>
+                <div class="text-center text-secondary" id="live-clock"></div><hr>
+                <!-- <div id="live-clock" class="text-center">{{ $now->format('Y-m-d H:i:s') }}</div> -->
                 <div class="text-center"><a href="{{route('home')}}">Copyright &copy; {{ date('Y') }} <p>{{$appname}}</p></a></div><hr>
-                <div class="text-center">{{date(NOW())}}</div>
-                <hr>
             </ul>
         @else
         @endauth

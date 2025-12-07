@@ -2,11 +2,11 @@
 
 @section('content')
 
+@section('title', __('general.UserAction'))
+
 <?php use App\Models\UserAction;?>
 
 @if(UserAction::isAdmin())
-
-<title>{{ __('general.UserAction') }}  {{ __('general.View') }}</title>
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 

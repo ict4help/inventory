@@ -139,11 +139,11 @@ class ItemsController extends Controller
     public function create()
     {
         //
-        $companies = Company::orderBy('id', 'desc')->get();
-        $units = Unit::orderBy('id', 'desc')->get();
-        $unitmeasures = UnitMeasure::orderBy('id', 'desc')->get();
-        $groups = Group::orderBy('id', 'desc')->get();
-        $itemlocations = ItemLocation::orderBy('id', 'desc')->get();
+        $companies = Company::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $units = Unit::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $unitmeasures = UnitMeasure::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $groups = Group::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $itemlocations = ItemLocation::where('status', 'Active')->orderBy('id', 'desc')->get();
 
         return view('item.create', compact('companies', 'units', 'unitmeasures', 'groups', 'itemlocations'));
     }
@@ -315,11 +315,11 @@ class ItemsController extends Controller
     {
         //
         $item = Item::findOrFail($id);
-        $companies = Company::orderBy('id', 'desc')->get();
-        $units = Unit::orderBy('id', 'desc')->get();
-        $unitmeasures = UnitMeasure::orderBy('id', 'desc')->get();
-        $groups = Group::orderBy('id', 'desc')->get();
-        $itemlocations = ItemLocation::orderBy('id', 'desc')->get();
+        $companies = Company::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $units = Unit::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $unitmeasures = UnitMeasure::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $groups = Group::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $itemlocations = ItemLocation::where('status', 'Active')->orderBy('id', 'desc')->get();
 
         return view('item.edit', compact('item', 'companies', 'units', 'unitmeasures', 'groups', 'itemlocations'));
     }
