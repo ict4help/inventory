@@ -130,11 +130,11 @@ Route::middleware('auth')->group(function () {
     //Email Log
     Route::resource('emaillog', 'App\Http\Controllers\EmailLogsController');
     Route::get('emaillog_deleteall', [EmailLogsController::class, 'DeleteAll'])->name('emaillog.DeleteAll');
+
+    //Cron Jobs
     Route::get('cronjoball', function () {
         if (Auth::user()->role_id == 1) {
-            Artisan::call('run:updatecleanup');
-            Artisan::call('run:artisancommands');
-            Artisan::call('check:stock-alerts');
+            Artisan::call('run:cron-job-all');
             return redirect()->back()->with('success', __('general.Completed_With_Success'));
         }else{
             return redirect()->back()->with('error', __('general.This_ommand_Is_Prohibited'));

@@ -6,7 +6,7 @@
 
 @if(EmailLog::isAdmin())
 
-<title>{{ __('general.Location') }} | {{ __('general.View') }}</title>
+<title>{{ __('general.Email_Logs') }} | {{ __('general.View') }}</title>
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 

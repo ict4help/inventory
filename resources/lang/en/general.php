@@ -205,7 +205,7 @@ return [
     'Error_Parsing_Dropped_Data:' => "Error parsing dropped data:",
     'Show_Grid' => "Show Grid",
     'First_Select_The_Label' => "First select the label.",
-    'Container_Above_Other' => "Try don't arrange containers one above to the other.",
+    'Container_Above_Other' => "Try not arrange containers one above to the other.",
 
     //Company
     'Company' => "Company",
