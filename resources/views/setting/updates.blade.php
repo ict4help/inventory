@@ -30,7 +30,7 @@
                 </div>                
             </form>
             @foreach($updatelogs as $updatelog)
-                <div>{{ $updatelog }}</div>
+                <div class="text-start">{{ $updatelog }}</div>
             @endforeach
         </div>
     </div>
