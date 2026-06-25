@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('item_id', 4);
             $table->string('label_id', 4);
-            $table->unsignedInteger('created_by');
-            $table->unsignedInteger('updated_by')->nullable();
+            $table->string('created_by', 4);
+            $table->string('updated_by', 4)->nullable();
             $table->timestamps();
         });
     }

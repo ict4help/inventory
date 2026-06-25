@@ -71,7 +71,7 @@ class RegisterController extends Controller
             'password' => Hash::make($data['password']),
             'role_id' => '2',
             'status' => 'Active',
-            'created_by' => '2',
+            'created_by' => '0',
         ]);
     }
 }

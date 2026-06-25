@@ -91,7 +91,7 @@ class UsersController extends Controller
         //
         $user = User::findOrFail($id);
 
-        if (($user->username == 'admin' AND $user->role_id == '1') OR ($user->username == 'system' AND $user->role_id == '2') OR ($user->username == 'user' AND $user->role_id == '2')) {
+        if (($user->username == 'Admin' AND $user->role_id == '1') OR ($user->username == 'admin' AND $user->role_id == '1') OR ($user->username == 'user' AND $user->role_id == '1') OR ($user->name == 'User' AND $user->role_id == '2')) {
             return redirect()->back()->with('error', __('general.Update_Admin_User_Not_Allowed'));
 
         }else{
@@ -146,7 +146,7 @@ class UsersController extends Controller
         //
         $user = User::findOrFail($id);
 
-        if (($user->username == 'admin' AND $user->role_id == '1') OR ($user->username == 'system' AND $user->role_id == '2') OR ($user->username == 'user' AND $user->role_id == '2')) {
+        if (($user->name == 'Admin' AND $user->role_id == '1') OR ($user->username == 'admin' AND $user->role_id == '1') OR ($user->username == 'user' AND $user->role_id == '1') OR ($user->name == 'User' AND $user->role_id == '2')) {
             return redirect()->back()->with('error', __('general.Delete_Admin_User_Not_Allowed'));
 
         }else{
