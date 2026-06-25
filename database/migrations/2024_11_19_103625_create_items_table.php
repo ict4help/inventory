@@ -37,8 +37,8 @@ return new class extends Migration
             $table->decimal('stock_alert', 10, 2)->nullable();
             $table->string('item_note', 255)->nullable();
             $table->string('status', 8);
-            $table->unsignedInteger('created_by');
-            $table->unsignedInteger('updated_by')->nullable();
+            $table->string('created_by', 4);
+            $table->string('updated_by', 4)->nullable();
             $table->timestamps();
         });
     }
