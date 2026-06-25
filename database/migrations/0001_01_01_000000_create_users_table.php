@@ -3,6 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 
 return new class extends Migration
 {
@@ -13,7 +14,7 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('role_id', 2);
+            $table->unsignedInteger('role_id');
             $table->string('username', 10);
             $table->string('name', 45);
             $table->string('email', 45)->unique();
@@ -22,8 +23,8 @@ return new class extends Migration
             $table->rememberToken();
             $table->string('language', 45);
             $table->string('status', 8);
-            $table->string('created_by', 4);
-            $table->string('updated_by', 4)->nullable();
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
 
@@ -31,6 +32,7 @@ return new class extends Migration
         DB::table('users')->insert(
             array(
                 [
+                'id' => '1',
                 'role_id' => '1',
                 'name' => 'Admin',
                 'username' => 'admin',
@@ -38,10 +40,23 @@ return new class extends Migration
                 'email' => 'admin@admin.com',
                 'password' => Hash::make('admin123456'),
                 'language' => 'en',
-                'created_by' => '1',
-                'updated_by' => '1',
+                'created_by' => '2',
+                'updated_by' => '2',
                 ],
                 [
+                'id' => '2',
+                'role_id' => '2',
+                'name' => 'System',
+                'username' => 'system',
+                'status' => 'Inactive',
+                'email' => 'system@admin.com',
+                'password' => Hash::make(Str::random(100)),
+                'language' => 'en',
+                'created_by' => '2',
+                'updated_by' => '2',
+                ],
+                [
+                'id' => '3',
                 'role_id' => '2',
                 'name' => 'User',
                 'username' => 'user',
@@ -49,8 +64,8 @@ return new class extends Migration
                 'email' => 'user@admin.com',
                 'password' => Hash::make('user123456'),
                 'language' => 'en',
-                'created_by' => '1',
-                'updated_by' => '1',
+                'created_by' => '2',
+                'updated_by' => '2',
                 ],
             )
         );

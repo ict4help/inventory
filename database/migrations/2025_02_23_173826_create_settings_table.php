@@ -26,8 +26,8 @@ return new class extends Migration
             $table->string('cronjobartisancommand', 3);
             $table->string('appversion', 45);
             $table->string('menustylesheetshowstatus', 8);
-            $table->string('created_by', 4);
-            $table->string('updated_by', 4)->nullable();
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
 
