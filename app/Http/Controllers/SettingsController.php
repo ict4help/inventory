@@ -114,7 +114,7 @@ class SettingsController extends Controller
 
         $setting->save();
 
-        return redirect()->back()->with('success', __('Setting.Record_Updated'));
+        return redirect()->back()->with('success', __('general.Record_Updated'));
     }
 
     /**
