@@ -50,6 +50,7 @@ return array(
     'App\\Models\\ItemLocation' => $baseDir . '/app/Models/ItemLocation.php',
     'App\\Models\\Label' => $baseDir . '/app/Models/Label.php',
     'App\\Models\\PrintLabel' => $baseDir . '/app/Models/PrintLabel.php',
+    'App\\Models\\Role' => $baseDir . '/app/Models/Role.php',
     'App\\Models\\Setting' => $baseDir . '/app/Models/Setting.php',
     'App\\Models\\Timezone' => $baseDir . '/app/Models/Timezone.php',
     'App\\Models\\Unit' => $baseDir . '/app/Models/Unit.php',

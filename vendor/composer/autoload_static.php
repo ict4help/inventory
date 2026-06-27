@@ -677,6 +677,7 @@ class ComposerStaticInit88970a0117c062eed55fa8728fc43833
         'App\\Models\\ItemLocation' => __DIR__ . '/../..' . '/app/Models/ItemLocation.php',
         'App\\Models\\Label' => __DIR__ . '/../..' . '/app/Models/Label.php',
         'App\\Models\\PrintLabel' => __DIR__ . '/../..' . '/app/Models/PrintLabel.php',
+        'App\\Models\\Role' => __DIR__ . '/../..' . '/app/Models/Role.php',
         'App\\Models\\Setting' => __DIR__ . '/../..' . '/app/Models/Setting.php',
         'App\\Models\\Timezone' => __DIR__ . '/../..' . '/app/Models/Timezone.php',
         'App\\Models\\Unit' => __DIR__ . '/../..' . '/app/Models/Unit.php',
