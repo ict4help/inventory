@@ -39,11 +39,7 @@
                             <td>{{ $user->name }}</td>
                             <td>{{ $user->username }}</td>
                             <td>{{ $user->email }}</td>
-                            @if($user->role_id === '1')
-                            <td>Admin</td>
-                            @else
-                            <td>User</td>
-                            @endif
+                            <td>{!! $user->role['rolename'] ?? ''!!}</td>
                             <td>{{ $user->status }}</td>
                             <td>{!! $user->createdUserName['name'] ?? ''!!}</td>
                             <td>{!! $user->updatedUserName['name'] ?? ''!!}</td>

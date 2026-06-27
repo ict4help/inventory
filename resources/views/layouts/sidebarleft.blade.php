@@ -1,3 +1,7 @@
+@php
+    use App\Models\User;
+@endphp
+
 <div id="sidebar-nav" class="card text-dark sticky-top collapse bg-white rounded shadow">
     <div class="card-header navbar navbar-expand-md navbar-light">
 
@@ -61,12 +65,15 @@
                 <li><i class="bi bi-tag"></i><a href="{{route('label.index')}}" class="ms-2">{{ __('general.Labels') }}</a></li>
                 <li><i class="bi bi-tag"></i><a href="{{route('printlabel.index')}}" class="ms-2">{{ __('general.PrintLabels') }}</a></li>
                 <li><hr></li>
+                @if(User::isAdmin())
                 <li><i class="bi bi-gear"></i><a href="{{route('setting.index')}}" class="ms-2">{{ __('general.Settings') }}</a></li>
                 <li><i class="bi bi-person-bounding-box"></i><a href="{{route('useraction.index')}}" class="ms-2">{{ __('general.UserAction') }}</a></li>
                 <li><i class="bi bi-envelope"></i><a href="{{route('emaillog.index')}}" class="ms-2">{{ __('general.Email_Logs') }}</a></li>
-                <li><hr></li>
+                <li></li>
                 <li><i class="bi bi-people"></i><a href="{{route('user.index')}}" class="ms-2">{{ __('general.Users') }}</a></li>
                 <hr>
+                @else
+                @endif                
 
                 @if(Schema::hasTable('settings') AND $showdocstatus == 'YES' AND $showdescrstatus == 'YES')
                 <a href="{{url('documentation')}}">{{ __('general.Documentation') }}</a>        

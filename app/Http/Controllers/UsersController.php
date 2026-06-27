@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use App\Models\User;
+use App\Models\Role;
 use DB;
 use Auth;
 
@@ -73,14 +74,10 @@ class UsersController extends Controller
     public function show(string $id)
     {
         //
-        if (User::isAdmin()) {
-            $users = User::findOrFail($id);
-        }else{
-            $users = User::findOrFail(Auth::user()->id); //We push user to edit only his/her account
-        }
+        $user = User::findOrFail($id);
+        $roles = Role::orderBy('rolename', 'desc')->get();
         
-
-        return view('user.show', compact('users'));
+        return view('user.show', compact('user', 'roles'));
     }
 
     /**
@@ -90,19 +87,9 @@ class UsersController extends Controller
     {
         //
         $user = User::findOrFail($id);
+        $roles = Role::orderBy('rolename', 'desc')->get();
 
-        if (($user->username == 'admin' AND $user->role_id == '1') OR ($user->username == 'system' AND $user->role_id == '2') OR ($user->username == 'user' AND $user->role_id == '2')) {
-            return redirect()->back()->with('error', __('general.Update_Admin_User_Not_Allowed'));
-
-        }else{
-            if (User::isAdmin()) {
-                $users = User::findOrFail($id);
-            }else{
-                $users = User::findOrFail(Auth::user()->id); //We push user to edit only his/her account
-            }
-        }
-
-        return view('user.edit', compact('users'));
+        return view('user.edit', compact('user', 'roles'));
     }
 
     /**
@@ -153,14 +140,11 @@ class UsersController extends Controller
             if (Auth::user()->role_id == '1') {
                 
                 $user->delete();
+                return redirect()->route('user.index')->with('success', __('general.Record_Deleted'));
 
-            }else{
-            
+            }else{            
                 return redirect()->back()->with('error', __('general.Delete_Admin_User_Not_Allowed_If_No_Admin'));
-
             }
-        }
-
-        return redirect()->route('user.index')->with('success', __('general.Record_Deleted'));
+        }        
     }
 }

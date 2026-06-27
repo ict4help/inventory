@@ -12,7 +12,7 @@
 
     <div class="text-left fs-4"><b>{{ __('general.User') }} | {{ __('general.Edit') }}</b></div><hr>
 
-    <form enctype="multipart/form-data" method="POST" action="{{ route('user.update', $users->id) }}">
+    <form enctype="multipart/form-data" method="POST" action="{{ route('user.update', $user->id) }}">
     @csrf
     @method('PUT')
         
@@ -22,30 +22,29 @@
 
             <div class="col-sm-7 mb-4">
                 <label class="input-group mb-1" for="nameUser">{{ __('general.Name') }}</label>
-                <input type="text" minlength="4" maxlength="45" name="name" value="{{ $users->name }}" id="nameUser" class="form-control" aria-label="nameUser" pattern="^[a-zA-Z\s]+$" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')" title="{{ __('general.Only_Letters') }}" placeholder="{{ __('general.Only_Letters') }}" required>
+                <input type="text" minlength="4" maxlength="45" name="name" value="{{ $user->name }}" id="nameUser" class="form-control" aria-label="nameUser" pattern="^[a-zA-Z\s]+$" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')" title="{{ __('general.Only_Letters') }}" placeholder="{{ __('general.Only_Letters') }}" required>
             </div>
 
             <div class="col-sm-3 mb-4">
                 <label class="input-group mb-1" for="userName">{{ __('general.Username') }}</label>
-                <input type="text" minlength="4" maxlength="10" name="username" value="{{ $users->username }}" id="userName" class="form-control" aria-label="userName" pattern="^[a-z]+$" oninput="this.value = this.value.toLowerCase().replace(/[^a-z]/g, '')" title="{{ __('general.One_Word') }}" placeholder="{{ __('general.One_Word') }}" required>
+                <input type="text" minlength="4" maxlength="10" name="username" value="{{ $user->username }}" id="userName" class="form-control" aria-label="userName" pattern="^[a-z]+$" oninput="this.value = this.value.toLowerCase().replace(/[^a-z]/g, '')" title="{{ __('general.One_Word') }}" placeholder="{{ __('general.One_Word') }}" required>
             </div>
 
             <div class="col-sm-2 mb-4">
                 <label class="input-group mb-1" for="roleId">{{ __('general.Role') }}</label>
-                <select class="form-select" name="role_id" id="roleId" aria-label="roleId" required>
-                    @if($users->role_id == '1')
-                    <option value="{{ $users->role_id }}" selected>Admin</option>
-                    @elseif($users->role_id == '2')
-                    <option value="{{ $users->role_id }}" selected>User</option>
-                    @endif
-                    <option value="2">{{ __('User') }}</option>
-                    <option value="1">{{ __('Admin') }}</option>                    
+                <select class="form-select" name="role_id" id="roleId" required>
+                    @foreach($roles as $role)
+                        <option value="{{ $role->id }}"
+                            {{ $role->id == $user->role_id ? 'selected' : '' }}>
+                            {{ $role->rolename }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
 
             <div class="col-sm-3 mb-4">
                 <label class="input-group mb-1" for="emailUser">{{ __('general.Email') }}</label>
-                <input type="text" minlength="6" maxlength="45" name="email" value="{{ $users->email }}" id="emailUser" class="form-control" aria-label="emailUser" oninput="this.value = this.value.toLowerCase().replace(/\s/g, '')" title="{{ __('general.One_Word') }}" placeholder="{{ __('general.One_Word') }}" required>
+                <input type="text" minlength="6" maxlength="45" name="email" value="{{ $user->email }}" id="emailUser" class="form-control" aria-label="emailUser" oninput="this.value = this.value.toLowerCase().replace(/\s/g, '')" title="{{ __('general.One_Word') }}" placeholder="{{ __('general.One_Word') }}" required>
             </div>
 
             <div class="col-sm-3 mb-4">
@@ -54,11 +53,16 @@
             </div>
 
             <div class="col-sm-2 mb-4">
-                <label class="input-group mb-1" for="userStatus">{{ __('general.Status') }}</label>
-                <select class="form-select" name="status" id="userStatus" aria-label="userStatus" required>
-                    <option value="{{ $users->status }}" selected>{{ $users->status }}</option>
-                    <option value="Active">{{ __('Active') }}</option>
-                    <option value="Inactive">{{ __('Inactive') }}</option>
+                <label class="input-group mb-1" for="usertatus">{{ __('general.Status') }}</label>
+                <select class="form-select" name="status" id="usertatus" aria-label="usertatus" required>
+                    @php
+                        $status1 = ['Active', 'Inactive'];
+                    @endphp
+                    @foreach ($status1 as $status)
+                        <option value="{{ $status }}" {{ $user->status === $status ? 'selected' : '' }}>
+                            {{ $status }}
+                        </option>
+                    @endforeach            
                 </select>
             </div>
 

@@ -82,6 +82,7 @@ return [
     'Records_Deleted' => "Records Deleted!",
     'Record_Copied' => "Record Copied!",
     'Delete_Not_Allowed' => "Delete record is not allowed if is not created by you!",
+    'Copy_Not_Allowed' => "Copy record is not allowed if you are not Admin!",
     'Available' => "Available",
     'Preview' => "Preview",
     'This_ommand_Is_Prohibited' => "This command is prohibited! Only Admin is allowed!",

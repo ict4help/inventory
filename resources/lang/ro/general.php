@@ -82,6 +82,7 @@ return [
     'Records_Deleted' => "Inregistrarile au fost sterse!",
     'Record_Copied' => "Inregistrarea a fost copiata!",
     'Delete_Not_Allowed' => "Stergerea inregistrarii nu este permisa daca nu este creata de dvs.!",
+    'Copy_Not_Allowed' => "Nu puteti copia inregistrarea daca nu sunteti Admin!",
     'Available' => "Disponibil(a)",
     'Preview' => "Previzualizare",
     'This_ommand_Is_Prohibited' => "Aceasta comanda este interzisa! Numai Admin este permis!",

@@ -93,10 +93,15 @@
 
                     <div class="col-sm-6 col-md-6 mb-4">
                         <label class="input-group mb-1" for="statuscompany">{{ __('general.Status') }}</label>
-                        <select class="form-select" name="status" value="{{$companies->status}}" id="statuscompany" aria-label="statuscompany" disabled="true">
-                            <option value="{{$companies->status}}" selected>{{$companies->status}}</option>
-                            <option value="Active">{{ __('Active') }}</option>
-                            <option value="Inactive">{{ __('Inactive') }}</option>
+                        <select class="form-select" name="status" id="statuscompany" aria-label="statuscompany" disabled>
+                            @php
+                                $status1 = ['Active', 'Inactive'];
+                            @endphp
+                            @foreach ($status1 as $status)
+                                <option value="{{ $status }}" {{ $companies->status === $status ? 'selected' : '' }}>
+                                    {{ $status }}
+                                </option>
+                            @endforeach            
                         </select>
                     </div>
                 </div>

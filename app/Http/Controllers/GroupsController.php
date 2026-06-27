@@ -130,7 +130,7 @@ class GroupsController extends Controller
 
         }else{
         
-            return redirect()->back()->with('error', __('Delete_Not_Allowed'));
+            return redirect()->back()->with('error', __('general.Delete_Not_Allowed'));
 
         }
 

@@ -19,15 +19,11 @@ class UserAction extends Model
 
     public static function isAdmin() {
 
-        $userperm = User::where('id', Auth::user()->id)->where('role_id', 1)->value('id');
-
-        return $userperm == Auth::user()->id;
+        return Auth::check() && Auth::user()->role_id == 1;
     }
 
     public static function isUser() {
 
-        $userperm = User::where('id', Auth::user()->id)->where('role_id', 2)->value('id');
-
-        return $userperm == Auth::user()->id;
+        return Auth::check() && Auth::user()->role_id == 2;
     }
 }

@@ -97,9 +97,14 @@
             <div class="col-sm-12 col-md-12 mb-4">
                 <label class="input-group mb-2" for="labelStatus">{{ __('general.Status') }}</label>
                 <select class="form-select" name="status" id="labelStatus" aria-label="labelStatus" required>
-                    <option value="{{ $labels->status }}" selected>{{ $labels->status }}</option>
-                    <option value="Active">{{ __('general.Active') }}</option>
-                    <option value="Inactive">{{ __('general.Inactive') }}</option>
+                    @php
+                        $status1 = ['Active', 'Inactive'];
+                    @endphp
+                    @foreach ($status1 as $status)
+                        <option value="{{ $status }}" {{ $labels->status === $status ? 'selected' : '' }}>
+                            {{ $status }}
+                        </option>
+                    @endforeach            
                 </select>
             </div>
 

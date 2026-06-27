@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
 use App\Models\ItemLocation;
+use App\Models\User;
 use DB;
 use Auth;
 
@@ -104,16 +105,20 @@ class ItemLocationsController extends Controller
         $itemlocation_name = $itemlocation->itemlocation_name . '_copied' . $maxid;
         $created_by = auth()->id();
 
-        ItemLocation::create([
-            'itemlocation_name' => $itemlocation_name,
-            'status' => $itemlocation->status,
-            'created_by' => $created_by,
-            'updated_by' => $created_by,
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
+        if (User::isAdmin()) {
+            ItemLocation::create([
+                'itemlocation_name' => $itemlocation_name,
+                'status' => $itemlocation->status,
+                'created_by' => $created_by,
+                'updated_by' => $created_by,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
 
-        return redirect()->back()->with('success', __('general.Record_Copied'));
+            return redirect()->back()->with('success', __('general.Record_Copied'));
+        }else{
+            return redirect()->back()->with('error', __('general.Copy_Not_Allowed'));
+        }        
     }
 
     /**
@@ -129,7 +134,7 @@ class ItemLocationsController extends Controller
 
         }else{
         
-            return redirect()->back()->with('error', __('Delete_Not_Allowed'));
+            return redirect()->back()->with('error', __('general.Delete_Not_Allowed'));
 
         }
 

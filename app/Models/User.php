@@ -66,6 +66,11 @@ class User extends Authenticatable
         return $this->belongsTo(User::class, 'id');
     }
 
+    public function role()
+    {
+        return $this->belongsTo(Role::class, 'role_id');
+    }
+
     public function createdUserName()
     {
         return $this->belongsTo(User::class, 'created_by');
@@ -76,24 +81,13 @@ class User extends Authenticatable
         return $this->belongsTo(User::class, 'updated_by');
     }
 
-    public static function isSuperAdmin() {
-
-        $userperm = User::where('id', Auth::user()->id)->where('role_id', 0)->value('id');
-
-        return $userperm == Auth::user()->id;
-    }
-
-    public static function isAdmin() {
-
-        $userperm = User::where('id', Auth::user()->id)->where('role_id', 1)->value('id');
-
-        return $userperm == Auth::user()->id;
+    public static function isAdmin()
+    {
+        return Auth::check() && Auth::user()->role_id == 1;
     }
 
     public static function isUser() {
 
-        $userperm = User::where('id', Auth::user()->id)->where('role_id', 2)->value('id');
-
-        return $userperm == Auth::user()->id;
+        return Auth::check() && Auth::user()->role_id == 2;
     }
 }

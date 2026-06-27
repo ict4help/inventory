@@ -41,7 +41,10 @@
                                 <div class="input-group">
                                     <a href="{{ route('itemlocation.show',[$itemlocation->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><div class="{{ $iconview }}"></div></img></a>
                                     <a href="{{ route('itemlocation.edit',[$itemlocation->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}"><div class="{{ $iconedit }}"></div></img></a>
+                                    @if(ItemLocation::isAdmin())
                                     <a href="{{ route('itemlocation.copy', $itemlocation->id) }}" class="btn btn-sm btn-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Copy')}}" onclick="return confirm('{{__('general.Copy_Confirm')}}');"><i class="bi bi-copy"></i></a>
+                                    @else
+                                    @endif
                                     <form method="POST" action="{{ route('itemlocation.destroy',[$itemlocation->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
                                     @csrf
                                     @method ('DELETE')
